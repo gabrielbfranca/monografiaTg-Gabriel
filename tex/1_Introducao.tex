@@ -18,8 +18,8 @@ A migração para o ROS~2~\cite{ros2} é, portanto, necessária. Essa nova gera�
 Contudo, o processo de transição ainda apresenta dificuldades relacionadas adaptação das aplicações existentes e insuficiência de documentação e tutoriais específicos para a migração~\cite{Portugal2025ROS2Adoption}.
 
 % NOTA: exemplo concreto adicionado para ilustrar o risco de perda de comportamento.
-% TODO: confirmar/ajustar o exemplo com um caso real observado na BSN.  (feito)
-A migração de sistemas legados é difícil porque a mudança de plataforma pode alterar comportamentos de forma silenciosa. Na BSN, por exemplo, a execução de testes comportamentais identificou dificuldades na recuperação da adaptação na implementação ROS~2, em que os comandos de redução da frequência dos sensores não eram observados após a recuperação das condições de confiabilidade. A investigação desse comportamento revelou defeitos nas interações entre os componentes responsáveis pela adaptação do sistema. Esse tipo de divergência evidencia a importância de investigar os comportamentos do sistema legado e estabelecer uma referência para a validação da implementação migrada.
+
+A migração de sistemas legados é difícil porque a mudança de plataforma pode alterar comportamentos de forma silenciosa, assim como preservar defeitos existentes na implementação de origem. Na BSN, por exemplo, foi identificado um defeito na implementação ROS~1 que utilizava intervalos fisiológicos para classificar índices de risco, em vez das faixas percentuais correspondentes. Embora o índice de risco fosse calculado corretamente, sua categoria poderia ser determinada incorretamente. Esse caso evidencia a importância de estabelecer uma referência comportamental fundamentada nos requisitos do sistema, evitando que comportamentos defeituosos sejam adotados como referência para a validação da implementação migrada.
 
 \section{Lacuna de pesquisa}
 

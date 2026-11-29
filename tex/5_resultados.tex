@@ -162,9 +162,10 @@ No recorte da BSN legada, os produtos identificáveis da Especificação Comport
 \section{Resultados da Identificação das Realizações dos Comportamentos}
 \label{sec:resultados-identificacao-realizacoes}
 
-A identificação das realizações dos comportamentos na BSN foi orientada pelos cenários BDD selecionados, pelas interfaces ROS utilizadas nos testes e pela inspeção do código-fonte da implementação legada. Os grafos apresentados na Seção~\ref{sec:compreensao-res} auxiliaram a localização das entidades de implementação. O resultado consiste no mapeamento entre os comportamentos, as entidades identificadas e suas responsabilidades, utilizado para delimitar o escopo de investigação das transformações de migração.
+A identificação das realizações dos comportamentos na BSN foi orientada pelos cenários BDD selecionados, pelas interfaces ROS utilizadas nos testes e pela inspeção do código-fonte da implementação legada, complementada pela observação dos métodos exercitados durante os testes. Os grafos apresentados na Seção~\ref{sec:compreensao-res} auxiliaram a localização das entidades de implementação. O resultado consiste no mapeamento entre os comportamentos, as entidades identificadas e suas responsabilidades, utilizado para delimitar o escopo de investigação das transformações de migração.
 
-% TODO: Registrar a versão (commit) da implementação legada efetivamente investigada. Os métodos citados foram conferidos no branch revisao/pytest-bdd-agrupado-20261126 de https://github.com/richardjlv/bsn_. Conferir a correspondência com a versão utilizada nas execuções próprias. O mapeamento é retrospectivo, baseado em inspeção de código e interfaces; não constitui rastreamento individual de chamadas.
+% Fontes da inspeção conferidas no ROS 1: https://github.com/gabrielbfranca/bsn/blob/4157025a4647bc2a47b83ad0a8432798f110f218/src/sa-bsn/target_system/components/component/src/
+% Fontes das execuções em bf8714a89c5d5cdf410afbc72ca3a0b7acf15e05; artefatos publicados em 4157025a4647bc2a47b83ad0a8432798f110f218. As contagens não constituem trace temporal individual de chamadas.
 
 \subsection{Comportamentos e interfaces selecionadas}
 \label{subsec:res-identificacao-contratos}
@@ -203,7 +204,40 @@ O método \texttt{Sensor::body()} coordena as operações de coleta, processamen
 \label{fig:res-bdd03-sequencia}
 \end{figure}
 
-% TODO: Conferir a figura com o código e a versão utilizada. A sequência representa relações reconstruídas por inspeção, não uma sequência de chamadas registrada durante a execução de BDD03.
+Para complementar a identificação das realizações de BDD03, foi executado individualmente o caso referente ao termômetro, utilizando a instrumentação do LLVM. As contagens de execução dos métodos identificados na inspeção do código-fonte são apresentadas na Tabela~\ref{tab:res-bdd03-metodos}.
+
+\begin{table}[htbp]
+\centering
+\caption{Contagens de execução dos métodos associados a BDD03 no ROS~1}
+\label{tab:res-bdd03-metodos}
+\small
+\begin{tabularx}{\textwidth}{@{}Xr@{}}
+\toprule
+\textbf{Método} & \textbf{Contagem de execução} \\
+\midrule
+\texttt{Sensor::body()} & 20 \\
+\texttt{G3T1\_3::collect()} & 20 \\
+\texttt{G3T1\_3::process()} & 20 \\
+\texttt{G3T1\_3::transfer()} & 20 \\
+\texttt{CentralHub::run()} & 1 \\
+\texttt{G4T1::collect()} & 99 \\
+\texttt{G4T1::process()} & 12 \\
+\texttt{G4T1::transfer()} & 12 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\footnotesize\textbf{Fonte:} elaboração própria a partir dos relatórios de execução de funções do LLVM~\cite{BSN_ROS1_EXPERIMENTOS}.}
+\end{table}
+
+Os métodos identificados para a realização de BDD03 foram exercitados durante a execução do cenário. As contagens incluem as operações realizadas durante a inicialização, execução e encerramento dos componentes. Em particular, as operações do CentralHub também abrangem o processamento de dados dos demais sensores. Portanto, essas evidências complementam as associações identificadas pela inspeção do código-fonte, sem estabelecer a participação exclusiva de cada chamada na realização do comportamento ou sua ordem temporal. A coleta foi estendida aos métodos associados aos demais cenários selecionados, cujos resultados estão disponíveis no repositório.
+
+% Fonte primária: https://github.com/gabrielbfranca/bsn/blob/4157025a4647bc2a47b83ad0a8432798f110f218/reports/ros1_experiments/sample-evidence.tar.gz
+% Após extração: trace_01/methods/01-component-test_check_bsn-g3t1_3.json, /data/0/functions/{297,334,335,336}/count = {20,20,20,20}.
+% trace_01/methods/01-component-test_check_bsn-g4t1.json, /data/0/functions/{188,322,323,325}/count = {1,99,12,12}.
+% Vínculos de PID/perfil: trace_01/methods/manifest.json. Demais casos: sample_coverage_01/methods/methods.csv; exports LLVM na mesma pasta.
+
+
+% Figura conferida com as entidades da implementação ROS 1 utilizada. A sequência representa relações reconstruídas por inspeção, não uma sequência temporal de chamadas registrada durante a execução de BDD03.
 % Fontes consultadas no branch revisao/pytest-bdd-agrupado-20261126 de https://github.com/richardjlv/bsn_:
 % src/sa-bsn/target_system/components/component/src/Sensor.cpp
 % src/sa-bsn/target_system/components/component/src/g3t1_3/G3T1_3.cpp
@@ -215,7 +249,7 @@ O método \texttt{Sensor::body()} coordena as operações de coleta, processamen
 % src/sa-bsn/logging_infrastructure/logger/src/Logger.cpp
 % Definições de passos e cenários: src/sa-bsn/target_system/components/component/test/test_bdd/
 
-O mesmo procedimento de inspeção permitiu identificar entidades associadas aos demais comportamentos. A Tabela~\ref{tab:res-mapeamento-bdd} relaciona os cenários às entidades identificadas e às responsabilidades desempenhadas. Essas associações decorrem da análise das interfaces e do código-fonte, não da observação individual dos métodos executados pelos testes.
+O mesmo procedimento de inspeção permitiu identificar entidades associadas aos demais comportamentos. A Tabela~\ref{tab:res-mapeamento-bdd} relaciona os cenários às entidades identificadas e às responsabilidades desempenhadas. Essas associações foram estabelecidas pela análise das interfaces e do código-fonte e complementadas pela observação dos métodos exercitados durante a execução individual dos cenários BDD.
 
 \begin{table}[htbp]
 \centering
@@ -698,7 +732,7 @@ Essa transformação representa uma adaptação ao modelo de ciclo de vida do RO
 
 No ROS~1, \texttt{Probe} recebe eventos, estados e informações de energia e os encaminha ao sistema de registro. No ROS~2, \texttt{SystemMonitor} mantém essa responsabilidade e incorpora o acompanhamento do estado operacional dos nós, registrando informações sobre sua ativação, desativação, operações realizadas e estado de recarga.
 
-O recebimento de mensagens de estado e de eventos também permite monitorar a comunicação dos nós por meio de \textit{heartbeats}. A implementação incorpora ainda solicitações de consulta ao estado de ciclo de vida dos nós pelo serviço \texttt{GetState}. Quando um nó considerado ativo permanece sem comunicação por um intervalo superior ao limite estabelecido, o monitor prevê a emissão de um aviso. Os estados monitorados também são publicados periodicamente no tópico \texttt{log\_status}.
+A implementação faz o monitoramento da comunicação dos nós por meio do recebimento de mensagens de estado e de eventos como \textit{heartbeats}. A implementação incorpora ainda solicitações de consulta ao estado de ciclo de vida dos nós pelo serviço \texttt{GetState}. Quando um nó considerado ativo permanece sem comunicação por um intervalo superior ao limite estabelecido, o monitor prevê a emissão de um aviso. A implementação também faz a publicação periódica dos estados monitorados no tópico \texttt{log\_status}.
 
 A transformação T2 caracteriza uma evolução funcional da responsabilidade de monitoramento. O encaminhamento das informações permanece associado ao comportamento existente no ROS~1, enquanto a supervisão da atividade dos nós e a detecção da ausência de \textit{heartbeats} constituem funcionalidades adicionais identificadas no ROS~2.
 
@@ -824,7 +858,7 @@ A Tabela~\ref{tab:res-migration-record} constitui o \textit{Migration Transforma
 
 Esta seção reúne os resultados do Estabelecimento da \textit{Ground Truth} Comportamental e da Validação Comportamental. A primeira etapa estabelece uma referência a partir dos critérios de aceitação dos cenários BDD e dos resultados de sua execução no ROS~1, enquanto a segunda confronta essa referência com os comportamentos observados na implementação em ROS~2. A análise considera as asserções implementadas, as condições de execução e as observações disponíveis para cada cenário.
 
-% TODO: Os resultados de execução utilizados nesta seção são provenientes do repositório bsn_traces de Viana. Substituir pelos resultados das execuções próprias no ROS 1 e no ROS 2, conferir os oráculos nas versões executadas e atualizar as fontes e interpretações.
+% As execuções atuais nas duas plataformas substituem os resultados históricos nesta seção; os registros históricos permanecem nos comentários. ROS 1: baseline_04 (sem cobertura). ROS 2: 20261128T170319Z-c1ca1b43 e confirmação de dois casos em 20261128T183645Z-bdbb8e9c (sem cobertura).
 
 \begin{comment}
 Esta seção reúne os resultados do Estabelecimento da \textit{Ground Truth} Comportamental e da Validação Comportamental. A primeira etapa estabelece uma referência a partir dos critérios BDD, dos testes e das observações do ROS~1 enquanto a segunda confronta essa referência com a implementação migrada em ROS~2
@@ -834,9 +868,11 @@ A reconstrução utiliza os resultados os resultados preservados no repositório
 \subsection{Preparação dos testes e delimitação dos comportamentos}
 \label{subsec:gt-validacao-preparacao}
 
-Os cenários BDD apresentados na etapa de Especificação Comportamental possuem definições de passos que preparam as condições de execução e observam o comportamento da BSN por meio das interfaces ROS. Na infraestrutura de testes examinada, o ROS~1 utiliza \texttt{pytest-bdd} integrado ao \texttt{rostest}, enquanto o ROS~2 utiliza \texttt{pytest-bdd} integrado ao \texttt{launch\_testing}. Os arquivos de inicialização do ROS~1 e os executores de teste do ROS~2 permitem executar os grupos de cenários separadamente, com a inicialização dos componentes necessários a cada grupo.\footnote{Infraestrutura de testes consultada: \url{https://github.com/richardjlv/bsn_} e \url{https://github.com/richardjlv/bsn2}.}
+Os cenários BDD apresentados na etapa de Especificação Comportamental possuem definições de passos que preparam as condições de execução e observam o comportamento da BSN por meio das interfaces ROS. Neste trabalho, as execuções foram realizadas utilizando as infraestruturas de testes disponíveis nas duas plataformas. O ROS~1 utiliza \texttt{pytest-bdd} integrado ao \texttt{rostest}, enquanto o ROS~2 utiliza \texttt{pytest-bdd} integrado ao \texttt{launch\_testing}. Os arquivos de inicialização do ROS~1 e os executores de teste do ROS~2 permitem executar os grupos de cenários separadamente, com a inicialização dos componentes necessários a cada grupo. Os relatórios internos dos executores registram os resultados por caso BDD, e os procedimentos de replicação estão disponíveis nos repositórios experimentais da BSN~\cite{BSN_ROS1_EXPERIMENTOS,BSN_ROS2_EXPERIMENTOS}.
 
-% TODO: Registrar os branches, commits, comandos, configurações e caminhos dos relatórios efetivamente produzidos nas duas plataformas. A infraestrutura examinada não constitui evidência de uma nova execução.
+% Preparação ROS 1: metrics + pytest-bdd; procedimentos em https://github.com/gabrielbfranca/bsn/blob/4157025a4647bc2a47b83ad0a8432798f110f218/README.md
+% Preparação ROS 2: integração metrics + unit_tests em 4efc19bf1f8ba2c331e0457e469bb1f54af4b36b; referência em 9c7a955a287320a49717a63f4093c5284e528f67; reexecução em 6dc0b4eaa9eae05efef04734ff92f0ea86a4c54f.
+% Procedimentos e preservação das asserções: https://github.com/rdinizcal/bsn2/blob/425ebe974e4b263111aed35845c346e0b681327c/README.md
 
 A amostra foi delimitada aos grupos \texttt{check\_bsn} e \texttt{health\_status} e ao cenário BDD15 do grupo \texttt{managing\_system}. Os cenários selecionados abrangem a transmissão de leituras, a propagação de risco, a disponibilização do estado de saúde do paciente, a indisponibilidade do CentralHub e a comunicação entre os componentes de monitoramento e registro. A seleção considera as responsabilidades de implementação associadas às transformações T1, T2 e T3. Em particular, BDD15 investiga as interfaces de encaminhamento dos registros de eventos, estados operacionais e energia, associadas ao \texttt{Probe} no ROS~1 e ao \texttt{SystemMonitor} no ROS~2. A Tabela~\ref{tab:cenarios-amostra-comportamental} apresenta os contratos selecionados.
 
@@ -1018,7 +1054,7 @@ no repositório~\cite{Viana}.
 
 A interpretação dos resultados considera os critérios efetivamente verificados pelos testes nas duas implementações. A Tabela~\ref{tab:gt-validacao-oraculos} apresenta as asserções identificadas e os mecanismos utilizados para observar os comportamentos especificados. A comparação é necessária porque a correspondência entre cenários não implica que suas implementações de teste verifiquem exatamente as mesmas propriedades.
 
-% TODO: Conferir as asserções e a preparação dos testes nos commits utilizados nas novas execuções. A descrição abaixo considera as versões examinadas dos testes, não necessariamente todos os registros históricos.
+% Oráculos conferidos nas implementações efetivamente executadas; fontes primárias registradas junto à tabela.
 
 \begin{table}[htbp]
 \centering
@@ -1031,19 +1067,27 @@ A interpretação dos resultados considera os critérios efetivamente verificado
 \midrule
 BDD03 / BSN-C01 & Busca pelo menos uma correspondência entre valores capturados no tópico do sensor e no campo correspondente da saída do CentralHub, considerando uma diferença temporal inferior a 2~s na comparação implementada. & Busca valores coincidentes nas capturas do sensor e do CentralHub, sem a mesma restrição temporal na asserção examinada. \\
 \addlinespace
-BDD04 / BSN-P09 & Verifica a correspondência entre valores de risco e a presença de risco na faixa de 66 a 100. A condição de alto risco é preparada na inicialização do simulador. & Verifica a correspondência entre valores de risco e a presença de risco na faixa de 66 a 100. A condição de alto risco é estabelecida durante o teste por meio da configuração do simulador. \\
+BDD04 / BSN-P09 & Verifica a correspondência entre valores de risco ea presença de risco na faixa de 66 a 100. A condição de alto risco é preparada na inicialização do simulador. & Verifica a correspondência entre valores de risco e a presença de risco na faixa de 66 a 100. A condição de alto risco é estabelecida durante o teste por meio da configuração do simulador. \\
 \addlinespace
 BDD05 / BSN-C02 & Verifica a ausência de dados capturados na saída do CentralHub após sua interrupção. & Verifica a ausência de valores nos campos de risco capturados durante a indisponibilidade do CentralHub. \\
 \addlinespace
-BDD08 / BSN-P10 & Verifica a presença de leituras válidas do termômetro e de valores distintos de \texttt{patient\_status} entre 0 e 100. & Verifica os mesmos critérios na versão com oráculo revisado, utilizando as interfaces de captura do ROS~2. \\
+BDD08 / BSN-P10 & Verifica a presença de leituras válidas do termômetro e de valores distintos de \texttt{patient\_status} entre 0 e 100. & Verifica a presença de valores de \texttt{patient\_status} entre 0 e 100, sem exigir variação dos valores observados. \\
 \addlinespace
-BDD09 / BSN-C04 & Verifica a presença de leituras válidas do termômetro e a ausência de valores de \texttt{patient\_status}. & Verifica os mesmos critérios na versão com oráculo revisado, utilizando uma janela de captura limitada para observar a atividade do termômetro sem saída do CentralHub. \\
+BDD09 / BSN-C04 & Verifica a presença de leituras válidas do termômetro e a ausência de valores de \texttt{patient\_status}. & Verifica a presença de dados capturados do termômetro e a ausência de valores de \texttt{patient\_status}, sem aplicar o mesmo critério de validade das leituras utilizado no ROS~1. \\
 \addlinespace
-BDD15 / BSN-C07 & Verifica as inscrições e conexões de entrada do nó \texttt{/logger} nos três tópicos de registro. & Verifica a presença de publicadores no nó \texttt{/node\_monitor} e de assinaturas no nó \texttt{/logger} para os mesmos três tópicos. \\
+BDD15 / BSN-C07 & Verifica a presença dos tópicos de registro nas subscrições ou nas conexões de entrada do nó \texttt{/logger}. & Verifica a presença de publicadores no nó \texttt{/node\_monitor} e de assinaturas no nó \texttt{/logger} para os mesmos três tópicos. \\
 \bottomrule
 \end{tabularx}
 \par\smallskip
-{\footnotesize\textbf{Fonte:} elaboração própria a partir da inspeção dos testes da BSN e da documentação dos oráculos~\cite{Viana}.}
+{\footnotesize\textbf{Fonte:} elaboração própria a partir dos testes da BSN~\cite{BSN_ROS1_EXPERIMENTOS,BSN_ROS2_EXPERIMENTOS}.}
+% ROS 1: https://github.com/gabrielbfranca/bsn/blob/4157025a4647bc2a47b83ad0a8432798f110f218/src/sa-bsn/target_system/components/component/test/
+% BDD03/BDD04: test_bdd/test_check_bsn.py, count_and_get_matching_elements_with_time() (diferença <2000 ms), step_then_central_hub_receives_reading() e step_then_central_hub_classifies_high_risk() (count > 0 e risco coincidente em [66,100]). BDD05: bodyhub_not_process(), captura inteira vazia.
+% BDD08/BDD09: test_bdd/test_health_status.py chama health_status_oracle.py::assert_health_observation(): leituras numéricas/finitas; estados presentes em [0,100] com len(set(states)) > 1, ou ausentes em expect_output=False.
+% BDD15: conftest.py::then_subscribe_to_topic() não usa node_origin; asserts.py::is_node_receiving_multiple_topics() aceita subscrição OU conexão de entrada.
+% ROS 2: https://github.com/rdinizcal/bsn2/blob/425ebe974e4b263111aed35845c346e0b681327c/features/steps/
+% BDD03/BDD04/BDD05: test_check_bsn.py::hub_receives_reading(), hub_classifies_high_risk(), no_patient_risk_reported(); interseção de valores sem restrição temporal e ausência dos campos de risco.
+% BDD08/BDD09: test_health_status.py::patient_health_status_available() usa utils/asserts.py::is_valid_percentage(); no_new_health_status_produced() usa any(thermometer_data.values()) e ausência de patient_status. Não verifica a mesma validade numérica das leituras nem exige variação em BDD08.
+% BDD15: test_managing_system.py::system_log_subscribes_to_collector_topic() verifica publicador e subscritor esperados.
 \end{table}
 \FloatBarrier
 
@@ -1109,15 +1153,15 @@ A comparação evidencia que a correspondência entre cenários das duas impleme
 \subsection{Confronto das evidências de execução}
 \label{subsec:gt-validacao-execucoes}
 
-% TODO: Os resultados apresentados nesta subseção são provenientes do bsn_traces de Viana. Substituir pelas execuções próprias de check_bsn, health_status e dos três casos de BDD15 de managing_system em cada plataforma. Preservar os relatórios internos JUnit/XML e os valores capturados, incluindo eventuais falhas.
-% TODO: Os resultados apresentados a seguir são históricos, provenientes do bsn_traces de Viana. Substituir pelas execuções próprias de check_bsn, health_status e dos três casos de BDD15 de managing_system em cada plataforma. Registrar os resultados internos por caso, inclusive falhas, erros e casos não executados, e preservar os relatórios e logs em seus respectivos repositórios.
+% Amostra comportamental atual: seis cenários, treze casos em cada plataforma; somente execuções sem cobertura. Não somar as reexecuções de BDD03 aos treze casos.
+% Fontes atuais e seletores das capturas estão registrados junto à tabela; os blocos históricos não fundamentam os novos valores.
 
 A referência comportamental é constituída pelos resultados observados no ROS~1 para os cenários selecionados. A comparação com o ROS~2 considera as especificações comportamentais e os critérios de verificação apresentados na Tabela~\ref{tab:gt-validacao-oraculos}. Os relatórios internos JUnit/XML registram os resultados das asserções e, quando disponíveis, os valores capturados nas interfaces ROS.
 
 A Tabela~\ref{tab:gt-validacao-amostra} reúne as evidências de execução dos seis cenários selecionados. BDD03 é parametrizado pelos seis sensores da BSN e BDD15 pelos três canais de registro, totalizando treze casos de teste em cada plataforma. A tabela apresenta exemplos dos valores observados, a presença ou ausência das saídas investigadas e os resultados das verificações das interfaces de comunicação.
 
 \begin{comment}
-Fontes dos resultados apresentados na tabela (caminhos relativos à raiz de https://github.com/richardjlv/bsn_traces):
+Fontes históricas dos resultados anteriormente apresentados na tabela, preservadas para consulta; não são fontes dos novos valores (caminhos relativos à raiz de https://github.com/richardjlv/bsn_traces):
 
 BDD03, BDD04 e BDD05 — ROS 1 (26/10/2026):
 campanhas_traces/ros1_20261026T123929Z_check_bsn__zoxo9tz/test_results/component/rosunit-test_check_bsn.xml
@@ -1161,6 +1205,44 @@ Os três casos parametrizados acima são aprovados. Os outros três casos do XML
 \toprule
 \textbf{Cenário} & \textbf{Resultado observado no ROS~1} & \textbf{Resultado observado no ROS~2} \\
 \midrule
+BDD03 / BSN-C01 & Correspondência de leituras dos seis sensores com as saídas do CentralHub (6/6). & Correspondência de leituras dos seis sensores com as saídas do CentralHub (6/6), incluindo a confirmação dos casos reexecutados. \\
+\addlinespace
+BDD04 / BSN-P09 & Correspondência de riscos do oxímetro e do CentralHub (\texttt{PASS}). & Correspondência de riscos do oxímetro e do CentralHub, com 23 valores distintos coincidentes na faixa de risco alto (\texttt{PASS}). \\
+\addlinespace
+BDD05 / BSN-C02 & Dez leituras do oxímetro e captura vazia da saída do CentralHub indisponível (\texttt{PASS}). & Onze leituras do oxímetro e ausência de mensagens aceitas na captura da saída do CentralHub (\texttt{PASS}). \\
+\addlinespace
+BDD08 / BSN-P10 & Dez leituras do termômetro e dez valores de \texttt{patient\_status}, dos quais oito distintos (\texttt{PASS}). & Onze leituras do termômetro e 63 valores de \texttt{patient\_status}, dos quais 22 distintos (\texttt{PASS}). \\
+\addlinespace
+BDD09 / BSN-C04 & Dez leituras do termômetro e captura vazia da saída do CentralHub indisponível (\texttt{PASS}). & Quatro leituras do termômetro e captura sem mensagens aceitas na saída do CentralHub (\texttt{PASS}). \\
+\addlinespace
+BDD15 / BSN-C07 & Subscrições e conexões de entrada do \texttt{/logger} em \texttt{/log\_event}, \texttt{/log\_status} e \texttt{/log\_energy\_status}, sem tópicos ausentes (3/3). & Verificação da publicação pelo \texttt{SystemMonitor} e da subscrição pelo \texttt{logger} nos três tópicos (3/3). \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\footnotesize\textbf{Fonte:} elaboração própria a partir dos resultados experimentais da BSN~\cite{BSN_ROS1_EXPERIMENTOS,BSN_ROS2_EXPERIMENTOS}.}
+% ROS 1 sem cobertura: https://github.com/gabrielbfranca/bsn/blob/4157025a4647bc2a47b83ad0a8432798f110f218/reports/ros1_experiments/sample-evidence.tar.gz
+% Após extração, baseline_04/01-component-test_check_bsn/results/component/rosunit-test_check_bsn.xml: seis parâmetros de BDD03; correspondência de risco alto em BDD04; dez leituras e target_system_data={} em BDD05.
+% baseline_04/02-component-test_health_status/results/component/rosunit-test_health_status.xml: BDD08, system-out/context, sensor_data/thermometer_data/data (10), target_system_data/patient_status (10, 8 distintos após float). BDD09: 10 leituras e target_system_data={}.
+% baseline_04/03-component-test_managing_system/results/component/rosunit-test_managing_system.xml: os três parâmetros de BDD15, missing_topics=[] e is_receiving=True. Os três XML registram 13 PASS; não somar XML externos.
+% ROS 2 sem cobertura: https://github.com/rdinizcal/bsn2/blob/425ebe974e4b263111aed35845c346e0b681327c/reports/behavioral_validation/ros2/original/20261128T170319Z-c1ca1b43/native/
+% BDD03, BDD04, BDD05, BDD08, BDD09 e BDD15: inner/junit.xml e inner/observations.jsonl em cada diretório.
+% BDD04: assertion_input, interseção de sensor_data/oximeter.risk com target_system_data.oxi_risk: 23 valores distintos em [66,100].
+% BDD05: 11 sensor_datapoint e rows_accepted=0 no hub. BDD08: 11 sensor_datapoint e 63 patient_status, 22 distintos após float. BDD09: 4 sensor_datapoint e rows_accepted=0 no hub. BDD15: node_info de /node_monitor e /logger, três tópicos.
+% Reexecuções: https://github.com/rdinizcal/bsn2/blob/425ebe974e4b263111aed35845c346e0b681327c/reports/behavioral_validation/ros2/original/20261128T183645Z-bdbb8e9c/native/
+% BDD03-02 (ECG) e BDD03-05 (pressão diastólica): inner/junit.xml e inner/observations.jsonl; ambos PASS com as janelas previstas. Não utilizar valores das execuções instrumentadas nesta tabela.
+\end{table}
+
+\begin{comment}
+Tabela histórica anterior, de Viana, preservada para consulta; não utilizada como fonte dos novos resultados.
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Comparação dos resultados comportamentais no ROS~1 e no ROS~2}
+\label{tab:gt-validacao-amostra}
+\begin{tabularx}{\textwidth}{@{}p{0.18\textwidth}XX@{}}
+\toprule
+\textbf{Cenário} & \textbf{Resultado observado no ROS~1} & \textbf{Resultado observado no ROS~2} \\
+\midrule
 BDD03 / BSN-C01 & Correspondência de leituras dos seis sensores com as saídas do CentralHub (6/6). & Correspondência de leituras nas interfaces dos seis sensores e do CentralHub, segundo as asserções (6/6). \\
 \addlinespace
 BDD04 / BSN-P09 & Correspondência de riscos do oxímetro e do CentralHub (\texttt{PASS}). & Correspondência de riscos e presença de risco na faixa de 66 a 100, segundo as asserções (\texttt{PASS}). \\
@@ -1177,9 +1259,10 @@ BDD15 / BSN-C07 & Subscrições e conexões de entrada do \texttt{/logger} em \t
 \par\smallskip
 {\footnotesize\textbf{Fonte:} elaboração própria a partir dos relatórios de execução documentados no repositório \texttt{bsn\_traces}~\cite{Viana}.}
 \end{table}
+\end{comment}
 \FloatBarrier
 
-Os relatórios selecionados registraram treze casos aprovados em cada plataforma. Os resultados observados no ROS~1 constituem a referência comportamental utilizada na comparação com o ROS~2, considerando os critérios de aceitação efetivamente verificados e as diferenças entre os oráculos. A avaliação dessas evidências quanto à preservação comportamental é apresentada na Seção~\ref{sec:avaliacao-rq2}.
+Os relatórios selecionados registraram treze casos aprovados em cada plataforma. No ROS~2, os casos de ECG e pressão diastólica de BDD03 foram reexecutados devido às janelas abreviadas de captura, mantendo a aprovação. Em BDD08, a variação dos estados de saúde foi observada nas duas implementações, mas não constitui uma condição de aprovação do oráculo ROS~2. Os resultados observados no ROS~1 constituem a referência comportamental utilizada na comparação com o ROS~2, considerando os critérios de aceitação efetivamente verificados e as diferenças entre os oráculos. A avaliação dessas evidências quanto à preservação comportamental é apresentada na Seção~\ref{sec:avaliacao-rq2}.
 
 \begin{comment}
 Registros históricos de BDD15 (somente os três casos parametrizados de managing_system):

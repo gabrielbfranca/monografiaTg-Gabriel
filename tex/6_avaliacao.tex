@@ -9,9 +9,9 @@ A RQ1 examina a aplicabilidade da abordagem proposta a partir da reconstrução 
 
 \paragraph{C1 -- Viabilidade das atividades.}
 
-Os resultados do Capítulo~5 mostram que foi possível recuperar e reconstruir evidências correspondentes às atividades da abordagem. A Compreensão de Programas foi apoiada pelas visões estáticas e dinâmicas produzidas em trabalhos anteriores sobre a BSN, enquanto a Especificação Comportamental utilizou propriedades documentadas e cenários BDD disponíveis no legado. O Estabelecimento da \textit{Ground Truth} Comportamental foi examinado a partir dos testes disponíveis e das evidências de sua execução no ROS~1, considerando seus critérios de aceitação e os resultados observados.
+Os resultados do Capítulo~5 mostram que foi possível recuperar e reconstruir evidências correspondentes às atividades da abordagem. A Compreensão de Programas foi apoiada pelas visões estáticas e dinâmicas produzidas em trabalhos anteriores sobre a BSN, enquanto a Especificação Comportamental utilizou propriedades documentadas e cenários BDD disponíveis no legado. O Estabelecimento da \textit{Ground Truth} Comportamental foi realizado a partir dos testes disponíveis e das execuções realizadas neste trabalho no ROS~1, considerando seus critérios de aceitação e os resultados observados.
 
-Na fase de migração, a Identificação das Realizações dos Comportamentos foi sistematizada retrospectivamente por meio da inspeção do código-fonte, dos grafos de chamadas e das interfaces de comunicação. Essas informações permitiram relacionar cenários BDD com entidades e responsabilidades da implementação legada. A partir desse mapeamento, foram caracterizadas as transformações T1--T3, apresentadas na Seção~\ref{sec:resultados-planejamento-transformacoes}. A implementação existente no ROS~2 forneceu as evidências das mudanças realizadas, enquanto a Validação Comportamental foi examinada pela comparação dos testes, oráculos e resultados disponíveis nas duas versões.
+Na fase de migração, a Identificação das Realizações dos Comportamentos foi sistematizada retrospectivamente por meio da inspeção do código-fonte, dos grafos de chamadas e das interfaces de comunicação, complementada pelas contagens de execução dos métodos no ROS~1. Essas informações permitiram relacionar cenários BDD com entidades e responsabilidades da implementação legada. A partir desse mapeamento, foram caracterizadas as transformações T1--T3, apresentadas na Seção~\ref{sec:resultados-planejamento-transformacoes}. A implementação existente no ROS~2 forneceu as evidências das mudanças realizadas, enquanto a Validação Comportamental foi realizada pela comparação dos testes, oráculos e resultados das execuções realizadas neste trabalho nas duas versões.
 
 Entretanto, a viabilidade observada não corresponde à execução prospectiva de todas as atividades conforme a abordagem proposta, uma vez que a identificação das realizações e a caracterização das transformações foram sistematizadas posteriormente. Assim, os resultados demonstram a possibilidade de reconstruir e relacionar essas atividades no estudo de caso, mas não que tenham orientado a migração original.
 
@@ -19,7 +19,7 @@ Entretanto, a viabilidade observada não corresponde à execução prospectiva d
 
 A principal contribuição observada está nas relações estabelecidas entre os resultados das diferentes etapas. O conhecimento recuperado na Compreensão de Programas forneceu informações sobre a organização e as interfaces da BSN, utilizadas na interpretação dos comportamentos e na identificação de suas realizações. Os cenários BDD, por sua vez, estabeleceram contratos comportamentais que serviram tanto para construção da referência no ROS~1 quanto à delimitação das responsabilidades examinadas na implementação.
 
-O cenário BDD03 exemplifica essa relação. A especificação da recepção de leituras permitiu orientar a identificação das entidades envolvidas na comunicação entre sensores e \texttt{CentralHub}. O mapeamento resultante relacionou esse contrato com as responsabilidades de transmissão e recepção, posteriormente examinadas na transformação T3. Na análise comportamental, o mesmo contrato forneceu uma referência para comparar os oráculos e os resultados de execução nas duas implementações.
+O cenário BDD03 exemplifica essa relação. A especificação da recepção de leituras permitiu orientar a identificação das entidades envolvidas na comunicação entre sensores e \texttt{CentralHub}. O mapeamento resultante, complementado pelas contagens de execução dos métodos no ROS~1, relacionou esse contrato com as responsabilidades de transmissão e recepção, posteriormente examinadas na transformação T3. Na análise comportamental, o mesmo contrato forneceu uma referência para comparar os oráculos e os resultados de execução nas duas implementações.
 
 
 De modo semelhante, a investigação das interfaces associadas a BDD15 permitiu relacionar o contrato à responsabilidade de coleta e encaminhamento de registros exercida por \texttt{Probe}. Esse mapeamento forneceu uma referência para caracterizar T2, na qual \texttt{SystemMonitor} mantém essa responsabilidade e incorpora funcionalidades adicionais de supervisão no ROS~2. As correspondências entre responsabilidades e transformações foram consolidadas no registro apresentado na Tabela~\ref{tab:res-migration-record}.
@@ -30,8 +30,8 @@ Esses resultados mostram que os artefatos recuperados e os mapeamentos reconstru
 
 A aplicação da abordagem depende da disponibilidade de informações sobre o sistema legado. Na BSN, os trabalhos anteriores forneceram documentação e especificações comportamentais que facilitaram a reconstrução. Entretanto, não foram estabelecidos critérios objetivos para determinar a suficiência do conhecimento recuperado ou a abrangência dos contratos selecionados.
 
-A identificação das realizações dependeu da interpretação do código-fonte, dos grafos de chamadas e das interfaces de comunicação. As associações obtidas permitem localizar entidades relacionadas aos comportamentos, mas não constituem uma verificação dinâmica da participação de cada método na execução dos cenários BDD.
-% comentário sobre as limitações: Essa rastreabilidade pode ser feita quando reexecutar os testes. Com o BSN_traces do richard isso foi feito mas a partir do agrupamento de grupo de execução de testes. Se a validade não for suficiente para banca posso tentar inlcuir o feature location a partir dos meu próprios resultados. Na metdologia eu também inclui a ideia de feature location mas decidi remover depois porque na discussão que tive com o ricardo parece que representar os métodos envolvidos pelo diagrama de sequência é suficiente e não queria fugir muito do que foi feito
+A identificação das realizações foi apoiada pela interpretação do código-fonte, dos grafos de chamadas e das interfaces de comunicação, complementada pelas contagens de execução dos métodos obtidas com a instrumentação do LLVM. Embora essas contagens permitam observar os métodos exercitados durante os testes, a execução concorrente dos componentes limita a associação individual das chamadas aos estímulos dos cenários BDD.
+% As contagens por cenário estão documentadas na Seção 5.3; a limitação permanece na atribuição de cada chamada aos estímulos específicos, não na ausência de observação dinâmica.
 Na análise comportamental, os oráculos baseados nas interfaces ROS permitiram examinar comportamentos observáveis nas duas implementações, mas nem sempre estabelecer uma associação inequívoca entre os estímulos e os resultados observados. Essas limitações restringem as conclusões de preservação comportamental, discutidas na RQ2.
 
 Por fim, o caráter retrospectivo impediu a recuperação completa das decisões que orientaram a migração original. Além disso, a ausência de indicadores para avaliar sistematicamente a aplicação do processo limita sua mensurabilidade. 
@@ -55,7 +55,7 @@ A RQ2 examina quais evidências recuperadas permitem avaliar a preservação dos
 
 \paragraph{Correspondência entre os contratos.}
 
-A correspondência entre cenários BDD não implica a equivalência de seus oráculos. Em BDD03, a comparação de valores no ROS~1 incorpora uma restrição temporal que não está presente na asserção examinada do ROS~2. Em BDD05, o teste do legado verifica a ausência de dados na saída capturada do CentralHub, enquanto o teste do ROS~2 verifica a ausência de valores nos campos de risco. Essas diferenças delimitam os aspectos comparáveis dos comportamentos e impedem interpretar a aprovação dos testes como demonstração de equivalência integral dos contratos. A revisão dos oráculos de BDD08 e BDD09 estabelece critérios correspondentes, mas os relatórios históricos consultados não permitem confirmar a execução com essas versões revisadas dos testes.
+A correspondência entre cenários BDD não implica a equivalência de seus oráculos. Em BDD03 e BDD04, a comparação de valores no ROS~1 incorpora uma restrição temporal que não está presente nas asserções equivalentes do ROS~2. Em BDD05, o teste do legado verifica a ausência de dados na saída capturada do CentralHub, enquanto o teste do ROS~2 verifica a ausência de valores nos campos de risco. Em BDD08, o ROS~1 exige variação numérica dos estados de saúde, enquanto o ROS~2 verifica sua presença e faixa. Em BDD09, o ROS~2 não aplica o mesmo critério de validade das leituras do termômetro utilizado no ROS~1. Em BDD15, o ROS~1 verifica subscrições ou conexões de entrada, enquanto o ROS~2 também verifica a presença do publicador esperado. Essas diferenças, apresentadas na Tabela~\ref{tab:gt-validacao-oraculos}, delimitam os aspectos comparáveis dos comportamentos e impedem interpretar a aprovação dos testes como demonstração de equivalência integral dos contratos.
 
 
 \paragraph{Alcance das evidências de preservação.}
@@ -72,7 +72,7 @@ A Tabela~\ref{tab:avaliacao-rq2-contratos} sintetiza as evidências disponíveis
 \textbf{Contrato} & \textbf{Evidência disponível} & \textbf{Conclusão sustentada} \\
 \midrule
 BDD03 / BSN-C01 &
-Aprovação dos testes de recepção de leituras nas duas implementações, incluindo a revalidação no ROS~2. &
+Aprovação dos testes de recepção de leituras nas duas implementações, incluindo a confirmação dos casos reexecutados no ROS~2. &
 Evidências de preservação da transmissão e recepção de valores nas condições examinadas, sem associação inequívoca entre cada mensagem publicada e recebida. \\
 \addlinespace
 BDD04 / BSN-P09 &
@@ -84,12 +84,12 @@ Ausência de dados na saída capturada do CentralHub no ROS~1 e ausência de val
 Correspondência quanto à ausência dos resultados de risco nas condições investigadas, sem implicar equivalência de todas as saídas ou dos mecanismos de controle da execução. \\
 \addlinespace
 BDD08 / BSN-P10 &
-Aprovação do cenário de disponibilização do estado de saúde nos registros históricos das duas implementações. &
-Evidências de disponibilização do estado de saúde, sem confirmação, nos registros consultados, da execução com os oráculos harmonizados. \\
+Aprovação dos testes de disponibilização do estado de saúde, com valores válidos e distintos observados nas duas implementações. &
+Evidências de disponibilização e variação do estado de saúde nas condições examinadas, considerando que a variação dos valores não é exigida pelo oráculo ROS~2. \\
 \addlinespace
 BDD09 / BSN-C04 &
 Aprovação do cenário de ausência de estado de saúde durante a indisponibilidade do CentralHub nas duas implementações. &
-Evidências de ausência dessa informação nas condições examinadas, sujeitas à mesma ressalva sobre os oráculos revisados. \\
+Evidências de ausência dessa informação nas condições examinadas, considerando que o ROS~2 não aplica o mesmo critério de validade das leituras do termômetro utilizado no ROS~1. \\
 \addlinespace
 BDD15 / BSN-C07 &
 Aprovação das verificações das interfaces de comunicação entre o coletor de registros e o sistema de registro nas duas implementações. &
@@ -160,8 +160,45 @@ No ROS~2, a união dos testes de pacotes e BDD apresentou cobertura superior à 
 
 \paragraph{Abrangência estrutural dos testes comportamentais.}
 
-Embora a avaliação da preservação comportamental esteja restrita aos cenários selecionados, os relatórios de cobertura disponibilizados por Viana~\cite{BSN_TRACES} permitem caracterizar a abrangência estrutural de conjuntos mais amplos de testes da BSN. A Tabela~\ref{tab:rq2-cobertura} apresenta a cobertura geral do ROS~1 e a cobertura dos testes de pacotes, dos testes BDD e da união de ambos no ROS~2.
+Embora a avaliação da preservação comportamental esteja restrita aos cenários selecionados, os relatórios de cobertura das execuções realizadas neste trabalho permitem caracterizar a abrangência estrutural de conjuntos mais amplos de testes da BSN. A Tabela~\ref{tab:rq2-cobertura} apresenta a cobertura da amostra BDD, dos testes BDD, dos testes de pacotes e da união destes dois últimos conjuntos nas duas implementações.
 
+\begin{table}[htbp]
+\centering
+\caption{Cobertura estrutural das execuções de testes da BSN}
+\label{tab:rq2-cobertura}
+\small
+\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}
+\toprule
+\textbf{Execução} & \textbf{Linhas} & \textbf{Cob. linhas} & \textbf{Ramos} & \textbf{Cob. ramos} \\
+\midrule
+ROS~1 -- Amostra BDD & 2.855/4.263 & 66,97\% & -- & -- \\
+ROS~1 -- BDD & 2.996/4.263 & 70,28\% & -- & -- \\
+ROS~1 -- Pacotes & 2.754/4.263 & 64,60\% & -- & -- \\
+ROS~1 -- União & 3.434/4.263 & 80,55\% & -- & -- \\
+\addlinespace
+ROS~2 -- Amostra BDD & 2.064/3.140 & 65,73\% & 432/884 & 48,87\% \\
+ROS~2 -- BDD & 2.015/3.140 & 64,17\% & 419/884 & 47,40\% \\
+ROS~2 -- Pacotes & 2.485/3.140 & 79,14\% & 568/884 & 64,25\% \\
+ROS~2 -- União & 2.615/3.140 & 83,28\% & 608/884 & 68,78\% \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\footnotesize\textbf{Fonte:} elaboração própria a partir dos resultados experimentais da BSN~\cite{BSN_ROS1_EXPERIMENTOS,BSN_ROS2_EXPERIMENTOS}.}
+\end{table}
+% ROS 1: https://github.com/gabrielbfranca/bsn/blob/4157025a4647bc2a47b83ad0a8432798f110f218/reports/ros1_experiments/
+% sample-evidence.tar.gz: sample_coverage_01/llvm-report-production.txt. suite-evidence.tar.gz: {bdd_coverage_01,packages_coverage_01,joint_coverage_01}/llvm-report-production.txt.
+% Linha TOTAL do llvm-cov report: Lines=4263, Missed Lines={1408,1267,1509,829}; cobertas=4263-missed={2855,2996,2754,3434}. Não utilizar os totais brutos de llvm-export-production.json como cobertura de produção.
+% ROS 2: https://github.com/rdinizcal/bsn2/blob/425ebe974e4b263111aed35845c346e0b681327c/reports/behavioral_validation/coverage/
+% original/sample/20261128T183533Z-88e1683f/native/coverage/report.json
+% original/bdd/20261128T183532Z-9df4bd76/native/coverage/report.json
+% packages/20261128T172109Z-7c9c102f/native/coverage/report.json
+% original/union/20261128T184836Z-8d847860/native/report.json
+% Campos: totals.covered_lines/num_statements e covered_branches/num_branches, calculados separadamente. A união combina BDD e pacotes; não inclui uma nova execução.
+% ROS 1: suíte BDD, 45 PASS/4 FAIL/2 SKIP; montagem de managing_system com RLTestTimeoutException (120 s). Pacotes: 194 PASS/2 FAIL. Fontes: {bdd_coverage_01,packages_coverage_01}/experiments/*/results/*/rosunit-*.xml, packages_coverage_01/experiments/20-libbsn-gtest-run_test/results/libbsn/gtest-run_test.xml (91 PASS) e XML externo de managing_system.
+% ROS 2: suíte BDD, 31 PASS/1 FAIL/8 XFAIL, 11 NOT_RUN por ausência do enactor na prontidão; apenas 40 de 51 casos com JUnit interno. Fontes: original/bdd/20261128T183532Z-9df4bd76/native/*/inner/junit.xml; managing_system-topology/junit.xml e launch.log.
+
+\begin{comment}
+Cobertura histórica de Viana, preservada para consulta; não utilizada na tabela atual.
 \begin{table}[htbp]
 \centering
 \caption{Cobertura estrutural das execuções de testes da BSN}
@@ -200,19 +237,20 @@ Fonte: relatórios de cobertura preservados no repositório
 Os resultados correspondem às execuções e aos recortes de código de produção documentados no repositório.
 \end{minipage}
 \end{table}
+\end{comment}
 
-No ROS~2, a suíte BDD exercitou 75,25\% das linhas de código de produção consideradas na medição. A cobertura obtida pela união das duas suítes indica que os testes BDD exercitaram regiões da implementação não alcançadas pelos testes de pacotes. Esses resultados caracterizam a abrangência estrutural da suíte BDD para além da amostra selecionada neste estudo.
+Nas duas implementações, a união das execuções dos testes BDD e dos testes de pacotes apresentou cobertura superior à obtida por cada conjunto isoladamente. Esses resultados indicam a complementaridade das suítes na abrangência do código exercitado. Entretanto, a cobertura caracteriza a execução de elementos da implementação, sem demonstrar, isoladamente, a preservação dos comportamentos. As execuções mais abrangentes registraram falhas, casos não executados ou interrupções das montagens de teste, de modo que a cobertura não corresponde a suítes integralmente aprovadas; no ROS~2, apenas 40 dos 51 casos coletados foram executados, devido a problemas de preparação relacionados ao \texttt{enactor}. Esses resultados não permitem, por si só, caracterizar regressões de migração, e as diferenças de implementação, instrumentação e execução impedem interpretar as diferenças percentuais entre as plataformas como melhoria quantitativa da cobertura.
 
 
 \paragraph{Limitações da comparação.}
 
 As conclusões dependem da correspondência dos critérios de aceitação, dos oráculos e das condições de execução. Em particular, a comparação de valores nas interfaces permite verificar a transmissão de leituras, mas não a associação individual entre mensagens; a verificação das relações de comunicação em BDD15 não permite concluir que os registros tenham sido efetivamente encaminhados.
 
-A falha do caso do oxímetro na execução histórica do ROS~2 e sua aprovação posterior exigem distinguir os resultados das diferentes execuções, sem atribuir a falha a uma regressão sem investigação de sua causa. Também é necessário distinguir os resultados históricos de \texttt{health\_status} das execuções com os oráculos revisados. Essas diferenças limitam as conclusões sobre a preservação dos comportamentos selecionados.
+As capturas abreviadas de ECG e pressão diastólica na execução de referência do ROS~2 exigem diferenciar a aprovação dos testes da suficiência dos dados capturados; as reexecuções mantiveram a aprovação com as janelas previstas. Também é necessário distinguir a variação observada nos estados de saúde das condições de presença e faixa efetivamente verificadas em BDD08 no ROS~2. Essas diferenças limitam as conclusões sobre a preservação dos comportamentos selecionados.
 
 \paragraph{Síntese da RQ2.}
 
-Em resposta à RQ2, as evidências recuperadas sustentam conclusões delimitadas sobre a preservação da transmissão e recepção de leituras, da propagação de risco alto e da ausência de resultados de risco durante a indisponibilidade do CentralHub. Para a disponibilização do estado de saúde, os resultados históricos indicam correspondências, cuja interpretação depende da confirmação das versões dos oráculos. Em BDD15, as evidências sustentam a manutenção das interfaces de comunicação associadas ao encaminhamento de registros, mas não a preservação da entrega de seu conteúdo. A aprovação dos casos selecionados, portanto, não demonstra a equivalência comportamental integral das implementações.
+Em resposta à RQ2, as evidências recuperadas sustentam conclusões delimitadas sobre a preservação da transmissão e recepção de leituras, da propagação de risco alto e da ausência de resultados de risco durante a indisponibilidade do CentralHub. Para a disponibilização do estado de saúde, os resultados indicam correspondências nas condições examinadas, considerando as diferenças entre os oráculos apresentadas na Tabela~\ref{tab:gt-validacao-oraculos}. Em BDD15, as evidências sustentam a manutenção das interfaces de comunicação associadas ao encaminhamento de registros, mas não a preservação da entrega de seu conteúdo. A aprovação dos casos selecionados, portanto, não demonstra a equivalência comportamental integral das implementações.
 
 \begin{comment}
 Síntese anterior, dependente dos cenários e testes complementares retirados do recorte atual.
@@ -318,7 +356,7 @@ O WMC corresponde à soma das complexidades ciclomáticas dos métodos definidos
 
 Em T1, o controle da execução e da atividade dos componentes, anteriormente realizado por mecanismos internos de \texttt{Component}, \texttt{Sensor} e \texttt{CentralHub}, passou a utilizar uma infraestrutura compartilhada baseada no ciclo de vida do ROS~2. A classe \texttt{RosComponent} herda de \texttt{LifecycleNode}, enquanto \texttt{LifecycleManager} complementa o gerenciamento dos estados operacionais. Essa mudança caracteriza a adaptação da responsabilidade aos mecanismos da plataforma de destino. As métricas de \texttt{RosComponent} (WMC 8; CC máxima 2) e \texttt{LifecycleManager} (57; 7) descrevem a complexidade das classes, mas não permitem concluir que houve redução da complexidade dessa responsabilidade em relação ao ROS~1, pois sua realização foi distribuída entre diferentes entidades. Os cenários associados à indisponibilidade do CentralHub examinam resultados observáveis, sem verificar diretamente as transições de ciclo de vida.
 
-Em T2, a responsabilidade anteriormente associada a \texttt{Probe} foi mantida e ampliada em \texttt{SystemMonitor}. Além do encaminhamento de eventos, estados e informações de energia, a implementação ROS~2 incorpora a supervisão da atividade dos nós. Essa ampliação funcional não decorre necessariamente da substituição do \textit{framework}. BDD15 verifica a correspondência das interfaces de encaminhamento, mas não a entrega dos registros nem a supervisão acrescentada. O WMC de \texttt{Probe} é 8, com CC máxima de 1, enquanto \texttt{SystemMonitor} apresenta WMC de 33 e CC máxima de 8. Entretanto, esses valores não representam uma comparação de funcionalidades equivalentes, pois o componente migrado possui responsabilidades adicionais e o WMC de \texttt{Probe} não inclui os métodos herdados de \texttt{ROSComponent}.
+Em T2, a responsabilidade anteriormente associada a \texttt{Probe} foi mantida e ampliada em \texttt{SystemMonitor}. Além do encaminhamento de eventos, estados e informações de energia, a implementação ROS~2 incorpora a supervisão da atividade dos nós. Essa ampliação funcional não decorre necessariamente da substituição do \textit{framework}. BDD15 verifica a correspondência das interfaces de encaminhamento, mas não a entrega dos registros nem a supervisão acrescentada. Durante as execuções no ROS~2, foi identificada uma exceção no mecanismo de consulta ao estado dos nós do \texttt{SystemMonitor}, apesar da aprovação das verificações das interfaces em BDD15. Esse resultado evidencia a limitação do oráculo, que verifica as relações de comunicação, mas não o funcionamento da supervisão ou a entrega dos registros~\cite{BSN_ROS2_EXPERIMENTOS}. O WMC de \texttt{Probe} é 8, com CC máxima de 1, enquanto \texttt{SystemMonitor} apresenta WMC de 33 e CC máxima de 8. Entretanto, esses valores não representam uma comparação de funcionalidades equivalentes, pois o componente migrado possui responsabilidades adicionais e o WMC de \texttt{Probe} não inclui os métodos herdados de \texttt{ROSComponent}.
 
 Em T3, a transformação caracteriza-se pela redistribuição das responsabilidades de coleta, processamento, comunicação e avaliação de risco. No ROS~1, \texttt{Sensor::body()} coordena essas operações por meio de métodos virtuais implementados pelas subclasses, como \texttt{G3T1\_3}, caracterizando o padrão \textit{Template Method}. No ROS~2, \texttt{Sensor} mantém a coordenação da execução, mas delega operações a \texttt{DataProcessor}, \texttt{RiskManager} e outros componentes especializados. Da mesma forma, \texttt{CentralHub} utiliza \texttt{SensorDataHandler} e \texttt{DataFusionEngine} para recepção e processamento dos dados. Essa reorganização amplia a utilização de composição e delegação na realização das responsabilidades selecionadas.
 
@@ -352,7 +390,7 @@ A inspeção das implementações e as métricas estruturais complementaram a ca
 
 O caráter retrospectivo do estudo constitui uma limitação para a avaliação da abordagem proposta, uma vez que nem todas as atividades e decisões da migração original puderam ser reconstruídas a partir das evidências disponíveis. Embora tenha sido possível relacionar práticas realizadas, artefatos recuperados e procedimentos sistematizados posteriormente, os resultados não demonstram que a metodologia tenha orientado originalmente a migração, nem permitem avaliar seu impacto sobre a migração.
 
-A avaliação também foi limitada a uma amostra de comportamentos e responsabilidades da BSN. Na análise comportamental, as conclusões dependem dos critérios efetivamente verificados pelos oráculos e da comparabilidade das condições de execução entre ROS~1 e ROS~2. A predominância de testes orientados às interfaces de comunicação permite observar resultados sem depender da organização interna dos componentes, mas nem sempre estabelece uma correspondência inequívoca entre estímulos e respostas. Dessa forma, as evidências obtidas sustentam conclusões sobre os contratos selecionados, sem demonstrar a preservação comportamental integral do sistema. A identificação das realizações, baseada na inspeção do código-fonte, nos grafos de chamadas e nas interfaces, não permite confirmar dinamicamente a participação de cada entidade na execução dos cenários.
+A avaliação também foi limitada a uma amostra de comportamentos e responsabilidades da BSN. Na análise comportamental, as conclusões dependem dos critérios efetivamente verificados pelos oráculos e da comparabilidade das condições de execução entre ROS~1 e ROS~2. A predominância de testes orientados às interfaces de comunicação permite observar resultados sem depender da organização interna dos componentes, mas nem sempre estabelece uma correspondência inequívoca entre estímulos e respostas. Dessa forma, as evidências obtidas sustentam conclusões sobre os contratos selecionados, sem demonstrar a preservação comportamental integral do sistema. Embora a instrumentação do LLVM permita identificar métodos exercitados durante os cenários, as contagens incluem operações concorrentes e atividades de inicialização e encerramento dos componentes, limitando a associação das chamadas aos estímulos específicos de cada cenário.
 
 Na caracterização das transformações estruturais, as diferenças de linguagem, decomposição das responsabilidades e critérios de medição limitam a comparação quantitativa entre as implementações. Assim, as métricas utilizadas complementam a interpretação das transformações identificadas, mas não demonstram isoladamente uma melhoria global da modularidade. % Também foram feitas métricas relacionadas a coupling e cohesion mas com essa diferença decidir não incluir porque ela não teria nenhum valor comparativo pois a metodologia dessas métricas são distintas
 
