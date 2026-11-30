@@ -4,40 +4,40 @@ Este capítulo apresenta os resultados da reconstrução retrospectiva da migra�
 \section{Compreensão de Programas na BSN}
 \label{sec:compreensao-res}
 
-O processo de compreensão anteriormente aplicado à BSN por Couto~\cite{tgsamuelcouto} fornece uma aplicação concreta desses princípios. A investigação adotou aspectos de uma estratégia \textit{top-down}, partindo do conhecimento prévio sobre o propósito geral da BSN por meio de artigos e examinando progressivamente regiões mais específicas de sua implementação, para com o propósito de formular e verificar hipóteses sobre seu funcionamento. Embora Couto não descreva explicitamente esse procedimento como uma instanciação do \textit{Integrated Metamodel}, o processo também transita entre o conhecimento sobre o sistema em nível mais alto e as evidências no nível da implementação.
+O processo de compreensão anteriormente aplicado à BSN por Couto~\cite{tgsamuelcouto} fornece uma aplicação concreta desses princípios. A investigação adotou aspectos de uma estratégia \textit{top-down}, partindo do conhecimento prévio sobre o propósito geral da BSN, obtido por meio de artigos, e examinando progressivamente regiões mais específicas de sua implementação, com o propósito de formular e verificar hipóteses sobre seu funcionamento. Embora Couto não descreva explicitamente esse procedimento como uma instanciação do \textit{Integrated Metamodel}, o processo também transita entre o conhecimento sobre o sistema em nível mais alto e as evidências no nível da implementação.
 
 Para apoiar essa investigação, Couto construiu visões estáticas e dinâmicas complementares da BSN. A visão estática expõe relações de implementação, como hierarquias de classes, composições, implementações de interfaces, chamadas de métodos e dependências. Na BSN, essa visão foi obtida a partir do código-fonte utilizando Doxygen e sua integração com GraphViz~\cite{tgsamuelcouto}. 
 
-Sob essa perspectiva, podemos verificar o funcionamento de alguns dos principais componentes da BSN ligados ao módulo de \textit{target system}. A figura \ref{fig:sensor} demonstra um exemplo do GraphViz do componente Sensor. Ela guia o entendimento dos principais componentes a partir de chamadas, onde por exemplo, nessa imagem a execução principal da instância de um sensor, ao iniciar a execução com \texttt{run}, chama uma série de métodos do sistema onde podemos ver supor interações ligadas a comunicação à parte adaptativa do sistema como \textit{sendEnergyStatus}, \textit{sendStatus, sendEvent}, o tratamento de energia, \textit{recharge, generate} e o pipeline que envia os dados para o Bodyhub, \textit{collect, process, transfer}.
+Sob essa perspectiva, é possível examinar o funcionamento de alguns dos principais componentes da BSN ligados ao módulo \textit{target system}. A Figura~\ref{fig:sensor} apresenta o grafo de chamadas do componente Sensor, gerado com GraphViz, em que podemos identificar interações entre os métodos. Ao iniciar sua execução com \texttt{run}, a instância de um sensor chama uma série de métodos associados à comunicação com a parte adaptativa do sistema, como \textit{sendEnergyStatus}, \textit{sendStatus} e \textit{sendEvent}; ao gerenciamento de energia, como \textit{recharge} e \textit{generate}; e ao fluxo de coleta, processamento e transferência de dados para o Bodyhub, composto por \textit{collect}, \textit{process} e \textit{transfer}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\textwidth]{img/sensorBSN.png}
-    \caption{call graph do sensor}
+    \caption{Grafo de chamadas do sensor}
     \label{fig:sensor}
 \end{figure}
 
-também podemos verificar o call graph do CentralHub na figura \ref{fig:bodyhub} onde é possível observar chamadas de método similares ao sensores por herdarem de classes comuns, a execução do pipeline que coleta os dados do sensores por callback \textit{collect}, o pipeline do \textit{body} ligado ao gerenciamento de bateria, processamento de dados e transferência para o repositório de conhecimento.
+O grafo de chamadas do CentralHub, apresentado na Figura~\ref{fig:bodyhub}, também permite observar chamadas de métodos similares às dos sensores, pois esses componentes herdam de classes comuns. O grafo mostra a coleta dos dados dos sensores por meio do \textit{callback collect} e o fluxo de execução de \textit{body}, associado ao gerenciamento de bateria, ao processamento de dados e à transferência para o repositório de conhecimento.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{img/centralhubrun.png}
-    \caption{ call graph do CentralHub}
+    \caption{Grafo de chamadas do CentralHub}
     \label{fig:bodyhub}
 \end{figure}
 
 A visão dinâmica complementa essas informações estruturais ao expor a topologia de comunicação do sistema em execução. Couto utilizou \texttt{rqt\_graph} para visualizar os nós ROS ativos durante a execução, os tópicos publicados e assinados e as relações de comunicação estabelecidas entre eles~\cite{tgsamuelcouto}. 
 
-Essa visão fornece evidências de execução que não são diretamente observáveis na estrutura estática do código-fonte. Nessa visão, podemos observar nós que encaixam na descrição arquitetural da figura \ref{fig:arquitetura} conectado por fluxo de dados chamado de \textit{tópicos}. Componentes caracterizado como /g3t\_n significam sensores enquanto /g4t1 significa CentralHub. Essa nomeclatura foi escolhida devido a abordagem do sistema orientado a \textit{Goal Model }. Para outros módulos, podemos observar o injetor de incertezas pelo /injector,a simulação pelo /patient a partir de serviços,  o a ponte para a adaptação pelo /logger e /collector, o repositório de conhecimento sendo representado pelo /data\_access e o sistema gerenciador relacionado pelo /enactor e /reli\_engine.
+Essa visão fornece evidências de execução que não são diretamente observáveis na estrutura estática do código-fonte. Nela, é possível observar nós que correspondem à descrição arquitetural da Figura~\ref{fig:arquitetura}, conectados por fluxos de dados organizados em \textit{tópicos}. Os componentes identificados como /g3t\_n representam os sensores, enquanto /g4t1 representa o CentralHub. Essa nomenclatura decorre da abordagem do sistema orientada a \textit{Goal Model}. Nos demais módulos, /injector representa o injetor de incertezas; /patient, a simulação acessada por meio de serviços; /logger e /collector, a ponte para a adaptação; /data\_access, o repositório de conhecimento; e /enactor e /reli\_engine, os componentes do sistema gerenciador.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{img/rqtgraph.png}
-    \caption{visão dinâmica da BSN}
+    \caption{Visão dinâmica da BSN}
     \label{fig:graviz}
 \end{figure}
 
-Em suma, a visão estática contribui com evidências sobre a estrutura de implementação e suas dependências, enquanto a visão dinâmica contribui com evidências sobre a comunicação entre nós ROS em tempo de execução. Essas observações são interpretadas em conjunto com a documentação existente e o conhecimento do domínio para melhorar a compreensão do sistema legado do \textit{recoverer}. Esse conhecimento é levado adiante para a Especificação Comportamental, na qual ajuda a mapear propriedades existentes no contexto da BSN em execução, e permanece disponível durante a Identificação das Realizações Comportamentais, na qual evidências de implementação específicas dos cenários são posteriormente interpretadas em termos de componentes e responsabilidades do sistema.
+A visão estática contribui com evidências sobre a estrutura de implementação e suas dependências, enquanto a visão dinâmica contribui com evidências sobre a comunicação entre nós ROS em tempo de execução. Essas observações são interpretadas em conjunto com a documentação existente e o conhecimento do domínio para aprimorar a compreensão que o \textit{recoverer} tem do sistema legado. Esse conhecimento apoia a Especificação Comportamental, na qual ajuda a mapear propriedades existentes no contexto da BSN em execução, e permanece disponível durante a Identificação das Realizações Comportamentais, na qual evidências de implementação específicas dos cenários são posteriormente interpretadas em termos de componentes e responsabilidades do sistema.
 
 \section{Especificação Comportamental na BSN}
 \label{sec:resultados-especificacao-bsn}
@@ -1067,7 +1067,7 @@ A interpretação dos resultados considera os critérios efetivamente verificado
 \midrule
 BDD03 / BSN-C01 & Busca pelo menos uma correspondência entre valores capturados no tópico do sensor e no campo correspondente da saída do CentralHub, considerando uma diferença temporal inferior a 2~s na comparação implementada. & Busca valores coincidentes nas capturas do sensor e do CentralHub, sem a mesma restrição temporal na asserção examinada. \\
 \addlinespace
-BDD04 / BSN-P09 & Verifica a correspondência entre valores de risco ea presença de risco na faixa de 66 a 100. A condição de alto risco é preparada na inicialização do simulador. & Verifica a correspondência entre valores de risco e a presença de risco na faixa de 66 a 100. A condição de alto risco é estabelecida durante o teste por meio da configuração do simulador. \\
+BDD04 / BSN-P09 & Verifica a correspondência entre valores de risco e a presença de risco na faixa de 66 a 100. A condição de alto risco é preparada na inicialização do simulador. & Verifica a correspondência entre valores de risco e a presença de risco na faixa de 66 a 100. A condição de alto risco é estabelecida durante o teste por meio da configuração do simulador. \\
 \addlinespace
 BDD05 / BSN-C02 & Verifica a ausência de dados capturados na saída do CentralHub após sua interrupção. & Verifica a ausência de valores nos campos de risco capturados durante a indisponibilidade do CentralHub. \\
 \addlinespace
