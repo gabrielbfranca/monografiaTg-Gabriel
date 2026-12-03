@@ -311,9 +311,33 @@ A aprovação de testes nas duas implementações não demonstra, por si só, eq
 \section{Especificação da Avaliação}
 \label{sec:delineamento-avaliacao}
 
-A avaliação considera as três questões de pesquisa apresentadas na Introdução e utiliza documentação, código-fonte, especificações BDD, registros de execução e relatórios de cobertura, além das análises retrospectivas previstas no estudo de caso.
+A avaliação considera as três questões de pesquisa apresentadas na Introdução em que são examinadas as evidências das atividades realizadas durante a migração e de sua sistematização posterior. A avaliação combina a análise qualitativa dos artefatos, a comparação dos resultados comportamentais e a análise das transformações nas implementações da BSN.
 
-Para a RQ1, a avaliação considera três critérios qualitativos: C1 -- viabilidade das atividades, considerando a possibilidade de realização ou reconstrução dos procedimentos. C2 -- utilidade dos artefatos e resultados, examinando sua contribuição para as etapas posteriores e C3 -- limitações identificadas durante a aplicação ou reconstrução das atividades.
+\paragraph{RQ1 -- Aplicabilidade e limitações.}
 
-A RQ2 deve ser examinada pela comparação dos contratos comportamentais, das asserções implementadas e das evidências de execução disponíveis nas duas plataformas. Para a RQ3, devem ser analisadas as responsabilidades de implementação associadas aos comportamentos selecionados e suas transformações entre ROS~1 e ROS~2, complementadas por métricas estruturais das classes examinadas. Os resultados são apresentados no Capítulo~5, enquanto sua interpretação em relação às questões de pesquisa é desenvolvida no Capítulo~6.
+A avaliação considera três critérios qualitativos:
+
+\begin{itemize}
+    \item \textbf{C1 -- Viabilidade das atividades:} verificar a correspondência entre os procedimentos propostos, as atividades realizadas ou reconstruídas e os artefatos obtidos. A viabilidade é sustentada pela existência de evidências da realização dos procedimentos e da obtenção dos artefatos esperados, considerando também os procedimentos contemplados.
+
+    \item \textbf{C2 -- Utilidade dos artefatos e resultados:} examinar as relações entre os artefatos das diferentes etapas. A utilidade é evidenciada quando as informações de um artefato são utilizadas na realização de uma atividade posterior ou na obtenção de seus resultados.
+
+    \item \textbf{C3 -- Limitações identificadas:} identificar as restrições técnicas, metodológicas e documentais a partir dos procedimentos não contemplados, das dificuldades encontradas e das limitações dos artefatos obtidos, examinando suas consequências para os resultados da abordagem.
+\end{itemize}
+
+Esses critérios permitem examinar tanto a viabilidade das atividades individualmente quanto sua integração no processo de migração.
+
+\paragraph{RQ2 -- Preservação comportamental.}
+
+A avaliação utiliza como referência a \textit{Ground Truth} comportamental da BSN no ROS~1. A  comparação corresponde aos critérios de aceitação dos cenários BDD associados com as responsabilidades investigadas durante a migração.
+
+A avaliação utiliza os resultados das execuções dos casos de teste correspondentes nas duas implementações e a inspeção de seus oráculos. A utilização de testes orientados às interfaces ROS permite examinar os comportamentos observáveis sem exigir a manutenção de suas realizações internas. A inspeção dos oráculos, por sua vez, permite delimitar quais aspectos dos comportamentos são efetivamente comparáveis.
+
+Complementarmente, a cobertura de linhas e ramos permite caracterizar a abrangência estrutural das execuções da amostra BDD, da suíte BDD e dos testes de pacotes.
+
+\paragraph{RQ3 -- Caracterização das transformações de migração.}
+
+A avaliação parte da associação entre os comportamentos selecionados e as responsabilidades de implementação identificadas no ROS~1. Essa associação delimita as responsabilidades cujas realizações são comparadas entre as duas implementações, permitindo caracterizar as transformações de migração no contexto dos comportamentos investigados.
+
+A comparação considera os mecanismos utilizados para realizar essas responsabilidades, sua distribuição entre as entidades de implementação e sua eventual ampliação. As métricas de complexidade ciclomática e \textit{Weighted Methods per Class} (WMC) complementam a caracterização estrutural das transformações, considerando as diferenças de linguagem e de decomposição das responsabilidades entre as implementações.
 
