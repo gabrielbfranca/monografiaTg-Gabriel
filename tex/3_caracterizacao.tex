@@ -1,22 +1,37 @@
-\subsection{ Body Sensor Network (BSN)}
+Este capítulo caracteriza o estudo de caso utilizado para examinar a abordagem proposta, apresentando a arquitetura da Body Sensor Network (BSN), o contexto de sua migração do ROS~1 para o ROS~2 e a delimitação da investigação.
 
-A BSN foi criada para servir como um estudo de caso para o modelo arquitetural VerAACiTY \cite{caldasMestrado}, um modelo de verificação de sistemas auto-adaptativos dividido em camadas. A compreensão dessa arquitetura é fundamental para entender como o programa se organiza e interage.
+\section{Body Sensor Network (BSN)}
+\label{sec:caracterizacao-bsn}
 
-A arquitetura da BSN, conforme ilustrado na Figura \ref{fig:arquitetura}, é composta por módulos principais, e o entendimento de cada um é vital para a compreensão do programa:
+A BSN foi criada para servir como estudo de caso para o modelo arquitetural VerAACiTY~\cite{caldasMestrado}, voltado à verificação de sistemas autoadaptativos. Desde então, tem sido utilizada em trabalhos que investigam suas propriedades comportamentais, sua arquitetura e seus mecanismos de implementação~\cite{Gil2021BodySN,Rodrigues_2018,tgsamuelcouto}.
+
+A arquitetura da BSN, ilustrada na Figura~\ref{fig:arquitetura}, é organizada nos seguintes módulos:
 
 \begin{figure}[htb]
 \centering
 \includegraphics[width=.5\textwidth]{img/arquitetura.png}
-\caption{Arquitetura da BSN \cite{Gil2021BodySN}}
+\caption{Arquitetura da BSN~\cite{Gil2021BodySN}}
 \label{fig:arquitetura}
 \end{figure}
 
 \begin{itemize}
-    \item \textbf{Sistema gerenciador}: Define e aplica estratégias de auto-adaptação com base na confiabilidade do sistema. Inclui o Strategy Manager, que estima confiabilidade e custo, e o Strategy Enactor, que ajusta a frequência dos componentes conforme as estratégias.
+    \item \textbf{Sistema gerenciador}: define e aplica estratégias de autoadaptação com base na confiabilidade do sistema. Inclui o \textit{Strategy Manager}, que estima confiabilidade e custo, e o \textit{Strategy Enactor}, que ajusta a frequência dos componentes conforme as estratégias.
 
-    \item \textbf{Sistema gerenciado}: É o próprio sistema da BSN, que coleta dados de sensores (termômetro, oxímetro, ECG) e os envia ao bodyhub (ou centralhub). O monitoramento ocorre via componentes probe (coleta) e param\_adapter (ação).
+    \item \textbf{Sistema gerenciado}: realiza a coleta de dados dos sensores, como termômetro, oxímetro e eletrocardiograma, e os encaminha ao CentralHub. A interação com o sistema gerenciador ocorre por meio dos componentes \texttt{probe}, responsável pela coleta de informações, e \texttt{param\_adapter}, responsável pela aplicação das adaptações.
 
-    \item \textbf{Repositório de conhecimento}: Armazena dados e fórmulas para o cálculo da confiabilidade, além dos objetivos do sistema e logs com informações sobre eventos, consumo e adaptação.
+    \item \textbf{Repositório de conhecimento}: armazena dados e fórmulas para o cálculo da confiabilidade, além dos objetivos do sistema e registros de eventos, consumo e adaptação.
 
-    \item \textbf{Simulação}: Injeta ruído nos sensores para simular falhas e testar a capacidade de adaptação do sistema em cenários com incerteza.
+    \item \textbf{Simulação}: injeta ruído nos sensores para simular falhas e testar a capacidade de adaptação do sistema em condições de incerteza.
 \end{itemize}
+
+A distribuição dessas responsabilidades entre componentes e suas dependências de comunicação e execução constituem aspectos relevantes para a migração da BSN, uma vez que a mudança de plataforma pode afetar tanto a implementação dos componentes quanto suas interações.
+
+\section{Contexto do estudo de caso}
+\label{sec:contexto-migracao-bsn}
+\label{sec:delimitacao-estudo-caso}
+
+A migração da BSN do ROS~1 Melodic em C++ para o ROS~2 Jazzy em Python constitui a base empírica para a proposição da abordagem. O estudo possui caráter parcialmente retrospectivo, pois contempla tanto as atividades realizadas durante a migração quanto sua sistematização posterior e o aprofundamento da investigação comportamental.
+
+Embora a migração contemple diferentes componentes da BSN, o estudo concentra-se nas responsabilidades associadas ao sensor, comunicação, avaliação de risco e ao monitoramento do sistema. Esse recorte permite investigar como a mudança de plataforma afetou a realização dos comportamentos esperados da BSN.
+
+Espera-se que o estudo de caso permita compreender como as responsabilidades de implementação da BSN foram transformadas durante a migração, avaliar a preservação de seus comportamentos e identificar as possibilidades e limitações da sistematização do processo de migração.
