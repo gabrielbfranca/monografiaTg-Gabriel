@@ -11,14 +11,14 @@
 #1\end{minipage}}%
 \\\vspace{\baselineskip}}%
 \label{cap:fundamentação}
-\section{ROS} 
+\section{Robot Operating System (ROS)} 
 O ROS \cite{ros1} é um framework amplamente utilizado no desenvolvimento de sistemas robóticos que compõe um conjunto de bibliotecas, ferramentas e convenções que facilitam a criação de aplicações robóticas modulares e distribuídas. Por meio de uma arquitetura baseada em nós (nodes) e tópicos (topics), o ROS permite a comunicação entre diferentes componentes do sistema, promovendo a reutilização de código e a integração de diversos sensores e atuadores. 
 
 No caso do \textit{ROS 2} \cite{ros2}, essa arquitetura foi reformulada para superar limitações da versão anterior, adotando o padrão \textit{DDS (Data Distribution Service)} como base para a comunicação entre processos. Essa mudança garante maior confiabilidade, escalabilidade e suporte a aplicações em tempo real, além de possibilitar o uso de políticas de Qualidade de Serviço (QoS) que permitem ajustar aspectos como latência, persistência e confiabilidade das mensagens. A comunicação no ROS 2 ocorre de forma totalmente distribuída, dispensando a presença de um nó mestre e favorecendo a robustez em sistemas heterogêneos. Nessa arquitetura, os nós permanecem como unidades computacionais fundamentais e podem publicar ou assinar mensagens em tópicos, realizar chamadas de serviços no modelo requisição-resposta, gerencia ciclo de vida ou ainda empregar ações para lidar com tarefas de longa duração. Adicionalmente, parâmetros podem ser configurados em tempo de execução, permitindo a adaptação dinâmica do comportamento de um nó, e a execução dessas interações é gerida por um mecanismo de execução denominado executor, responsável por organizar e disparar as funções de retorno de acordo com os eventos que ocorrem. Dessa forma, a arquitetura do ROS 2 fornece uma base flexível, modular e resiliente, capaz de atender às demandas crescentes da robótica moderna. Na figura \ref{fig:interface} visualiza as dinâmica arquitetural de um sistema em ROS.
 
 \begin{figure}[H]
 \centering
-   \includegraphics[width=1\textwidth]{img/ros2/ros2figura.png}
+   \includegraphics[width=1\textwidth]{img/ros2/architeturaROS.drawio.jpg}
     \caption{figura do artigo \cite{ros2} mostrando as interfaces do ROS}
     \label{fig:interface}
 \end{figure}

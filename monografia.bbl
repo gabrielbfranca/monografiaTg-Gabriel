@@ -56,6 +56,25 @@
 \newblock \Btxinlong {}\ \btxtitlefont {ICRA Workshop on Open Source Software},
   \btxvolumelong {}~\btxvolumefont {3}, \btxpagelong {}~5, 2009.
 
+\bibitem {OpenRoboticsMetrics2025}
+\btxnamefont {\btxlastnamefont {{Open Robotics}}}\btxauthorcolon\ \btxtitlefont
+  {\btxifchangecase {2025 ros metrics report}{2025 ROS Metrics Report}},
+  \btxprintmonthyear{.}{2}{2026}{long}.
+\newblock {\latintext
+  \btxurlfont{https://discourse.openrobotics.org/t/2025-ros-metrics-report/52575}},
+  Acesso em: 2 dez. 2026.
+
+\bibitem {Portugal2025ROS2Adoption}
+\btxnamefont {\btxlastnamefont {Portugal}, David}, \btxnamefont
+  {Rui\btxfnamespacelong P. \btxlastnamefont {Rocha}}\btxandcomma {}
+  \btxandlong {}\ \btxnamefont {João\btxfnamespacelong P. \btxlastnamefont
+  {Castilho}}\btxauthorcolon\ \btxjtitlefont {\btxifchangecase {Inquiring the
+  robot operating system community on the state of adoption of the {ROS 2}
+  robotics middleware}{Inquiring the robot operating system community on the
+  state of adoption of the {ROS 2} robotics middleware}}.
+\newblock \btxjournalfont {International Journal of Intelligent Robotics and
+  Applications}, 9:454--479, 2025.
+
 \bibitem {malavolta2020}
 \btxnamefont {\btxlastnamefont {Malavolta}, Ivano}, \btxnamefont {Grace
   \btxlastnamefont {Lewis}}, \btxnamefont {Bradley \btxlastnamefont {Schmerl}},
@@ -265,6 +284,16 @@
   A Systematic Mapping Study}}, 2021.
 \newblock {\latintext \btxurlfont{https://arxiv.org/abs/2106.13900}}.
 
+\bibitem {Dit2013}
+\btxnamefont {\btxlastnamefont {Dit}, Bogdan}, \btxnamefont {Meghan
+  \btxlastnamefont {Revelle}}, \btxnamefont {Malcom \btxlastnamefont
+  {Gethers}}\btxandcomma {} \btxandlong {}\ \btxnamefont {Denys
+  \btxlastnamefont {Poshyvanyk}}\btxauthorcolon\ \btxjtitlefont
+  {\btxifchangecase {Feature location in source code: A taxonomy and
+  survey}{Feature Location in Source Code: A Taxonomy and Survey}}.
+\newblock \btxjournalfont {Journal of Software: Evolution and Process},
+  25(1):53--95, 2013.
+
 \bibitem {WildeScully1995}
 \btxnamefont {\btxlastnamefont {Wilde}, Norman} \btxandlong {}\ \btxnamefont
   {Michael\btxfnamespacelong C. \btxlastnamefont {Scully}}\btxauthorcolon\
@@ -327,16 +356,6 @@
   systems}{{AAT4IRS}: Automated Acceptance Testing for Industrial Robotic
   Systems}}.
 \newblock \btxjournalfont {Frontiers in Robotics and AI}, 11:1346580, 2024.
-
-\bibitem {BarbosaFeatureTrace}
-\btxnamefont {\btxlastnamefont {Barbosa}, Rafael}\btxauthorcolon\ \btxtitlefont
-  {\btxifchangecase {Feature-trace : an approach to generate operational
-  profile and to support regression testing from bdd features}{Feature-Trace :
-  an approach to generate operational profile and to support regression testing
-  from BDD features}}.
-\newblock 2020.
-\newblock {\latintext
-  \btxurlfont{https://api.semanticscholar.org/CorpusID:226164532}}.
 
 \bibitem {McCabe1976}
 \btxnamefont {\btxlastnamefont {McCabe}, Thomas\btxfnamespacelong
@@ -418,6 +437,24 @@
 \newblock Repositório de código-fonte no GitHub, 2026.
 \newblock {\latintext \btxurlfont{https://github.com/richardjlv/bsn_}}, Branch
   pytest-bdd.
+
+\bibitem {BSN_ROS1_EXPERIMENTOS}
+\btxtitlefont {\btxifchangecase {Body sensor network --- implementação ros 1
+  e resultados experimentais}{Body Sensor Network --- Implementação ROS 1 e
+  resultados experimentais}}.
+\newblock Repositório de código-fonte e artefatos experimentais no GitHub,
+  2026.
+\newblock {\latintext
+  \btxurlfont{https://github.com/gabrielbfranca/bsn/tree/metrics-bdd}}.
+
+\bibitem {BSN_ROS2_EXPERIMENTOS}
+\btxtitlefont {\btxifchangecase {Body sensor network --- implementação ros 2
+  e resultados experimentais}{Body Sensor Network --- Implementação ROS 2 e
+  resultados experimentais}}.
+\newblock Repositório de código-fonte e artefatos experimentais no GitHub,
+  2026.
+\newblock {\latintext
+  \btxurlfont{https://github.com/rdinizcal/bsn2/tree/metrics-bdd}}.
 
 \bibitem {Li2013CIA}
 \btxnamefont {\btxlastnamefont {Li}, Bixin}, \btxnamefont {Xiaobing

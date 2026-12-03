@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.24)  27 NOV 2026 16:39
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.24)  3 DEC 2026 00:28
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -859,7 +859,7 @@ Package babel Info: 'brazil' activates 'portuges' shorthands.
 (babel)             Reported on input line 20.
  (C:\Users\Gabri\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/en\babel-english.tex)
 Package babel Info: Importing data for 'english'
-(babel)             from babel-en.ini. Reported on input line 406.
+(babel)             from babel-en.ini. Reported on input line 398.
 )
 \openout1 = `monografia.aux'.
 
@@ -996,7 +996,7 @@ LaTeX Font Info:    Trying to load font information for T1+ua1 on input line 64.
  (C:\Users\Gabri\AppData\Local\Programs\MiKTeX\tex/latex/arial\t1ua1.fd
 File: t1ua1.fd 2006/03/21 Fontinst v1.928 font definitions for T1/ua1.
 )
-<img/positivo_cor.pdf, id=254, 119.44624pt x 60.225pt>
+<img/positivo_cor.pdf, id=238, 119.44624pt x 60.225pt>
 File: img/positivo_cor.pdf Graphic file (type pdf)
 <use img/positivo_cor.pdf>
 Package pdftex.def Info: img/positivo_cor.pdf  used on input line 64.
@@ -1146,11 +1146,6 @@ text indent by \l@... (toc, 1):  27.02464pt
 number indent by parent (toc, 1):  13.5pt
 text indent calculated (toc, 1): 20.88887pt
 number indent calculated (toc, 1): 13.5pt
-number indent by \l@... (toc, 1):  17.62474pt
-text indent by \l@... (toc, 1):  27.02464pt
-number indent by parent (toc, 1):  13.5pt
-text indent calculated (toc, 1): 20.88887pt
-number indent calculated (toc, 1): 13.5pt
 number indent by \l@... (toc, 2):  44.64938pt
 text indent by \l@... (toc, 2):  37.59943pt
 number indent by parent (toc, 2):  34.38887pt
@@ -1171,6 +1166,11 @@ text indent by \l@... (toc, 1):  27.02464pt
 number indent by parent (toc, 1):  13.5pt
 text indent calculated (toc, 1): 20.88887pt
 number indent calculated (toc, 1): 13.5pt
+number indent by \l@... (toc, 2):  44.64938pt
+text indent by \l@... (toc, 2):  37.59943pt
+number indent by parent (toc, 2):  34.38887pt
+text indent calculated (toc, 2): 30.02785pt
+number indent calculated (toc, 2): 34.38887pt
 number indent by \l@... (toc, 2):  44.64938pt
 text indent by \l@... (toc, 2):  37.59943pt
 number indent by parent (toc, 2):  34.38887pt
@@ -1179,11 +1179,6 @@ number indent calculated (toc, 2): 34.38887pt
 [7
 
 ]
-number indent by \l@... (toc, 2):  44.64938pt
-text indent by \l@... (toc, 2):  37.59943pt
-number indent by parent (toc, 2):  34.38887pt
-text indent calculated (toc, 2): 30.02785pt
-number indent calculated (toc, 2): 34.38887pt
 number indent by \l@... (toc, 2):  44.64938pt
 text indent by \l@... (toc, 2):  37.59943pt
 number indent by parent (toc, 2):  34.38887pt
@@ -1234,11 +1229,6 @@ text indent by \l@... (toc, 2):  37.59943pt
 number indent by parent (toc, 2):  34.38887pt
 text indent calculated (toc, 2): 30.02785pt
 number indent calculated (toc, 2): 34.38887pt
-number indent by \l@... (toc, 2):  44.64938pt
-text indent by \l@... (toc, 2):  37.59943pt
-number indent by parent (toc, 2):  34.38887pt
-text indent calculated (toc, 2): 30.02785pt
-number indent calculated (toc, 2): 34.38887pt
 number indent by \l@... (toc, 1):  17.62474pt
 text indent by \l@... (toc, 1):  27.02464pt
 number indent by parent (toc, 1):  13.5pt
@@ -1259,16 +1249,6 @@ text indent by \l@... (toc, 1):  27.02464pt
 number indent by parent (toc, 1):  13.5pt
 text indent calculated (toc, 1): 20.88887pt
 number indent calculated (toc, 1): 13.5pt
-number indent by \l@... (toc, 2):  44.64938pt
-text indent by \l@... (toc, 2):  37.59943pt
-number indent by parent (toc, 2):  34.38887pt
-text indent calculated (toc, 2): 30.02785pt
-number indent calculated (toc, 2): 34.38887pt
-number indent by \l@... (toc, 2):  44.64938pt
-text indent by \l@... (toc, 2):  37.59943pt
-number indent by parent (toc, 2):  34.38887pt
-text indent calculated (toc, 2): 30.02785pt
-number indent calculated (toc, 2): 34.38887pt
 number indent by \l@... (toc, 2):  44.64938pt
 text indent by \l@... (toc, 2):  37.59943pt
 number indent by parent (toc, 2):  34.38887pt
@@ -1408,72 +1388,67 @@ number indent calculated (lof, 1): 17.62474pt
 number indent by \l@... (lot, 1):  17.62474pt
 text indent by \l@... (lot, 1):  27.02464pt
 number indent by parent (lot, 1):  17.62474pt
-text indent calculated (lot, 1): 26.76385pt
+text indent calculated (lot, 1): 20.88887pt
 number indent calculated (lot, 1): 17.62474pt
 number indent by \l@... (lot, 1):  17.62474pt
 text indent by \l@... (lot, 1):  27.02464pt
 number indent by parent (lot, 1):  17.62474pt
-text indent calculated (lot, 1): 26.76385pt
+text indent calculated (lot, 1): 20.88887pt
 number indent calculated (lot, 1): 17.62474pt
 number indent by \l@... (lot, 1):  17.62474pt
 text indent by \l@... (lot, 1):  27.02464pt
 number indent by parent (lot, 1):  17.62474pt
-text indent calculated (lot, 1): 26.76385pt
+text indent calculated (lot, 1): 20.88887pt
 number indent calculated (lot, 1): 17.62474pt
 number indent by \l@... (lot, 1):  17.62474pt
 text indent by \l@... (lot, 1):  27.02464pt
 number indent by parent (lot, 1):  17.62474pt
-text indent calculated (lot, 1): 26.76385pt
+text indent calculated (lot, 1): 20.88887pt
 number indent calculated (lot, 1): 17.62474pt
 number indent by \l@... (lot, 1):  17.62474pt
 text indent by \l@... (lot, 1):  27.02464pt
 number indent by parent (lot, 1):  17.62474pt
-text indent calculated (lot, 1): 26.76385pt
+text indent calculated (lot, 1): 20.88887pt
 number indent calculated (lot, 1): 17.62474pt
 number indent by \l@... (lot, 1):  17.62474pt
 text indent by \l@... (lot, 1):  27.02464pt
 number indent by parent (lot, 1):  17.62474pt
-text indent calculated (lot, 1): 26.76385pt
+text indent calculated (lot, 1): 20.88887pt
 number indent calculated (lot, 1): 17.62474pt
 number indent by \l@... (lot, 1):  17.62474pt
 text indent by \l@... (lot, 1):  27.02464pt
 number indent by parent (lot, 1):  17.62474pt
-text indent calculated (lot, 1): 26.76385pt
+text indent calculated (lot, 1): 20.88887pt
 number indent calculated (lot, 1): 17.62474pt
 number indent by \l@... (lot, 1):  17.62474pt
 text indent by \l@... (lot, 1):  27.02464pt
 number indent by parent (lot, 1):  17.62474pt
-text indent calculated (lot, 1): 26.76385pt
+text indent calculated (lot, 1): 20.88887pt
 number indent calculated (lot, 1): 17.62474pt
 number indent by \l@... (lot, 1):  17.62474pt
 text indent by \l@... (lot, 1):  27.02464pt
 number indent by parent (lot, 1):  17.62474pt
-text indent calculated (lot, 1): 26.76385pt
+text indent calculated (lot, 1): 20.88887pt
 number indent calculated (lot, 1): 17.62474pt
 number indent by \l@... (lot, 1):  17.62474pt
 text indent by \l@... (lot, 1):  27.02464pt
 number indent by parent (lot, 1):  17.62474pt
-text indent calculated (lot, 1): 26.76385pt
+text indent calculated (lot, 1): 20.88887pt
 number indent calculated (lot, 1): 17.62474pt
 number indent by \l@... (lot, 1):  17.62474pt
 text indent by \l@... (lot, 1):  27.02464pt
 number indent by parent (lot, 1):  17.62474pt
-text indent calculated (lot, 1): 26.76385pt
+text indent calculated (lot, 1): 20.88887pt
 number indent calculated (lot, 1): 17.62474pt
 number indent by \l@... (lot, 1):  17.62474pt
 text indent by \l@... (lot, 1):  27.02464pt
 number indent by parent (lot, 1):  17.62474pt
-text indent calculated (lot, 1): 26.76385pt
+text indent calculated (lot, 1): 20.88887pt
 number indent calculated (lot, 1): 17.62474pt
 number indent by \l@... (lot, 1):  17.62474pt
 text indent by \l@... (lot, 1):  27.02464pt
 number indent by parent (lot, 1):  17.62474pt
-text indent calculated (lot, 1): 26.76385pt
-number indent calculated (lot, 1): 17.62474pt
-number indent by \l@... (lot, 1):  17.62474pt
-text indent by \l@... (lot, 1):  27.02464pt
-number indent by parent (lot, 1):  17.62474pt
-text indent calculated (lot, 1): 26.76385pt
+text indent calculated (lot, 1): 20.88887pt
 number indent calculated (lot, 1): 17.62474pt
 )
 \tf@lot=\write11
@@ -1503,563 +1478,521 @@ Package todonotes Warning: The length marginparwidth is less than 2cm and will m
 Package babel Info: Main language set to 'american'.
 Cap\'{\i }tulo 1.
 (tex/1_Introducao.tex
-
-LaTeX Warning: Citation `OpenRoboticsMetrics2025' on page 1 undefined on input line 11.
-
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <10> on input line 13.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <7> on input line 13.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <5> on input line 13.
-
-LaTeX Warning: Citation `OpenRoboticsMetrics2025' on page 1 undefined on input line 13.
-
-
-LaTeX Warning: Citation `Portugal2025ROS2Adoption' on page 1 undefined on input line 18.
-
-[1
+ [1
 
 
 ] [2]
-LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 53.
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 52.
  (C:\Users\Gabri\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-Overfull \hbox (0.31117pt too wide) in paragraph at lines 54--55
+Overfull \hbox (0.31117pt too wide) in paragraph at lines 53--54
 []\T1/lmr/m/n/12 estabelecer a \T1/lmr/m/it/12 Ground Truth \T1/lmr/m/n/12 com-por-ta-men-tal pela exe-cu-ção des-ses ce-ná-rios no ROS 1; 
  []
 
-<img/metodologiasimplificada.drawio.png, id=451, 584.1825pt x 313.17pt>
+<img/metodologiasimplificada.drawio.png, id=434, 584.1825pt x 313.17pt>
 File: img/metodologiasimplificada.drawio.png Graphic file (type png)
 <use img/metodologiasimplificada.drawio.png>
-Package pdftex.def Info: img/metodologiasimplificada.drawio.png  used on input line 70.
+Package pdftex.def Info: img/metodologiasimplificada.drawio.png  used on input line 69.
 (pdftex.def)             Requested size: 432.48051pt x 231.85207pt.
 [3{C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc}] [4
 pdfTeX warning (ext4): destination with the same identifier (name{figure.1.1}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.93 
+l.92 
       <./img/metodologiasimplificada.drawio.png>]) [5]
 Cap\'{\i }tulo 2.
 (tex/2_fundamentacao.tex
-<img/ros2/ros2figura.png, id=475, 480.29437pt x 253.69781pt>
-File: img/ros2/ros2figura.png Graphic file (type png)
-<use img/ros2/ros2figura.png>
-Package pdftex.def Info: img/ros2/ros2figura.png  used on input line 21.
-(pdftex.def)             Requested size: 455.24411pt x 240.46959pt.
+<img/ros2/architeturaROS.drawio.jpg, id=458, 602.25pt x 352.31625pt>
+File: img/ros2/architeturaROS.drawio.jpg Graphic file (type jpg)
+<use img/ros2/architeturaROS.drawio.jpg>
+Package pdftex.def Info: img/ros2/architeturaROS.drawio.jpg  used on input line 21.
+(pdftex.def)             Requested size: 455.24411pt x 266.32776pt.
  [6
 
 ] [7
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.1}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.55 
-      <./img/ros2/ros2figura.png>] [8] [9]
+l.46 O
+       processo parte de uma recuperaÃ§Ã£o arquitetural <./img/ros2/architeturaROS.drawio.jpg>] [8] [9]
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10.95> not available
 (Font)              Font shape `T1/lmtt/b/n' tried instead on input line 110.
- [10] [11] [12] [13]) [14]
+ [10] [11] [12] [13]) [14] [15]
 Cap\'{\i }tulo 3.
 (tex/3_caracterizacao.tex
 
 Package hyperref Warning: Difference (2) between bookmark levels is greater 
 (hyperref)                than one, level fixed on input line 1.
 
-<img/arquitetura.png, id=578, 450.483pt x 323.40825pt>
+<img/arquitetura.png, id=567, 450.483pt x 323.40825pt>
 File: img/arquitetura.png Graphic file (type png)
 <use img/arquitetura.png>
 Package pdftex.def Info: img/arquitetura.png  used on input line 9.
 (pdftex.def)             Requested size: 227.62206pt x 163.41609pt.
-[15
+[16
 
 
 pdfTeX warning (ext4): destination with the same identifier (name{figure.3.1}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.19     \item \textbf
-                      {RepositÃ³rio de conhecimento}: Armazena dados e fÃ³rm... <./img/arquitetura.png>]) [16]
+                      {RepositÃ³rio de conhecimento}: Armazena dados e fÃ³rm... <./img/arquitetura.png>]) [17]
 Cap\'{\i }tulo 4.
 (tex/4_metodologia.tex
-<img/metodologia.png, id=591, 954.56625pt x 356.0803pt>
+<img/metodologia.png, id=579, 954.56625pt x 356.0803pt>
 File: img/metodologia.png Graphic file (type png)
 <use img/metodologia.png>
-Package pdftex.def Info: img/metodologia.png  used on input line 13.
+Package pdftex.def Info: img/metodologia.png  used on input line 12.
 (pdftex.def)             Requested size: 455.24411pt x 169.81906pt.
- [17
+ [18
 
-] [18
+] [19
 pdfTeX warning (ext4): destination with the same identifier (name{figure.4.1}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.34 
-      <./img/metodologia.png>] [19] [20]
-<img/especificacaoBDD.png, id=616, 511.9125pt x 473.77pt>
+l.33 
+      <./img/metodologia.png>] [20] [21]
+<img/especificacaoBDD.png, id=605, 511.9125pt x 473.77pt>
 File: img/especificacaoBDD.png Graphic file (type png)
 <use img/especificacaoBDD.png>
-Package pdftex.def Info: img/especificacaoBDD.png  used on input line 66.
+Package pdftex.def Info: img/especificacaoBDD.png  used on input line 65.
 (pdftex.def)             Requested size: 318.66948pt x 294.92717pt.
- [21
+ [22
 pdfTeX warning (ext4): destination with the same identifier (name{figure.4.2}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.94 O
-       procedimento consiste em: <./img/especificacaoBDD.png>] [22] [23] [24] [25] [26] [27] [28]) [29]
+l.97     \item \textbf
+                      {Preparar e executar os testes comportamentais:} <./img/especificacaoBDD.png>] [23] [24] [25] [26] [27] [28] [29]) [30] [31]
 Cap\'{\i }tulo 5.
-(tex/5_resultados.tex [30
+(tex/5_resultados.tex [32
 
 ]
-<img/sensorBSN.png, id=697, 501.37312pt x 472.01344pt>
+<img/sensorBSN.png, id=688, 501.37312pt x 472.01344pt>
 File: img/sensorBSN.png Graphic file (type png)
 <use img/sensorBSN.png>
 Package pdftex.def Info: img/sensorBSN.png  used on input line 15.
 (pdftex.def)             Requested size: 318.66948pt x 300.0205pt.
-<img/centralhubrun.png, id=699, 871.75688pt x 557.83406pt>
+<img/centralhubrun.png, id=690, 871.75688pt x 557.83406pt>
 File: img/centralhubrun.png Graphic file (type png)
 <use img/centralhubrun.png>
 Package pdftex.def Info: img/centralhubrun.png  used on input line 24.
 (pdftex.def)             Requested size: 455.24411pt x 291.30959pt.
- [31
+ [33
 pdfTeX warning (ext4): destination with the same identifier (name{figure.5.1}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.28 
       <./img/sensorBSN.png>]
-<img/rqtgraph.png, id=707, 1636.1125pt x 757.83125pt>
+<img/rqtgraph.png, id=699, 1636.1125pt x 757.83125pt>
 File: img/rqtgraph.png Graphic file (type png)
 <use img/rqtgraph.png>
 Package pdftex.def Info: img/rqtgraph.png  used on input line 35.
 (pdftex.def)             Requested size: 455.24411pt x 210.8615pt.
- [32
+ [34
 pdfTeX warning (ext4): destination with the same identifier (name{figure.5.2}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.39 
-      <./img/centralhubrun.png>] [33
+      <./img/centralhubrun.png>] [35
 pdfTeX warning (ext4): destination with the same identifier (name{figure.5.3}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.50 
-      <./img/rqtgraph.png>] [34
+      <./img/rqtgraph.png>] [36
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.1}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.110 
       {C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}{C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}]
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 122.
- [35]
-Underfull \hbox (badness 10000) in paragraph at lines 188--188
-[]|\T1/lmr/m/n/8 Tópicos de da-dos dos sen-so-res e
+ [37]
+Underfull \hbox (badness 10000) in paragraph at lines 190--190
+[]|\T1/lmtt/m/n/8 /oximeter_data \T1/lmr/m/n/8 e campo \T1/lmtt/m/n/8 oxi_risk \T1/lmr/m/n/8 de
  []
 
 
-Underfull \hbox (badness 1701) in paragraph at lines 188--188
-[]|\T1/lmr/m/n/8 BDD17--18 / BSN-
+Underfull \hbox (badness 10000) in paragraph at lines 190--190
+[]|\T1/lmr/m/n/8 Nó \T1/lmtt/m/n/8 /g4t1\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 /oximeter_data \T1/lmr/m/n/8 e
  []
 
-[36]
-<img/feature ROS1.png, id=776, 1120.185pt x 926.46124pt>
+
+Underfull \hbox (badness 10000) in paragraph at lines 190--190
+[]|\T1/lmr/m/n/8 Subscrições do \T1/lmtt/m/n/8 /logger \T1/lmr/m/n/8 nos tó-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 190--190
+\T1/lmr/m/n/8 pi-cos \T1/lmtt/m/n/8 /log_event\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 /log_status \T1/lmr/m/n/8 e
+ []
+
+[38]
+<img/feature ROS1.png, id=766, 1120.185pt x 926.46124pt>
 File: img/feature ROS1.png Graphic file (type png)
 <use img/feature ROS1.png>
-Package pdftex.def Info: img/feature ROS1.png  used on input line 200.
+Package pdftex.def Info: img/feature ROS1.png  used on input line 202.
 (pdftex.def)             Requested size: 441.58734pt x 365.22014pt.
-
-Underfull \hbox (badness 10000) in paragraph at lines 262--262
-[]|\T1/lmtt/m/n/8 Sensor::body()\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 G3T1_3::transfer()\T1/lmr/m/n/8 ,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 262--262
-[]|\T1/lmtt/m/n/8 SensorConfiguration::evaluateNumber()\T1/lmr/m/n/8 ,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 262--262
-[]|\T1/lmr/m/n/8 BDD17--18 / BSN-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 262--262
-[]|\T1/lmtt/m/n/8 ParamAdapter\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 Sensor::reconfigure()\T1/lmr/m/n/8 ,
- []
-
-[37
+ [39
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.2}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.269 
-      ] [38
+l.253 
+      ] [40
 pdfTeX warning (ext4): destination with the same identifier (name{figure.5.4}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.269 
+l.253 
       
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.3}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.269 
+l.253 
        <./img/feature ROS1.png>]
-Underfull \hbox (badness 1033) in paragraph at lines 333--333
-[]|\T1/lmr/m/n/8 Coordenação com-par-ti-lhada das ope-ra-
+Underfull \hbox (badness 3758) in paragraph at lines 273--273
+[]|\T1/lmtt/m/n/8 Sensor::body()\T1/lmr/m/n/8 , mé-to-dos \T1/lmtt/m/n/8 collect()\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 process() \T1/lmr/m/n/8 e
  []
 
 
-LaTeX Warning: Citation `BSN_TRACES' on page 39 undefined on input line 339.
+Underfull \hbox (badness 10000) in paragraph at lines 273--273
+[]|\T1/lmtt/m/n/8 SensorConfiguration::evaluateNumber()\T1/lmr/m/n/8 ,
+ []
 
-[39
+
+Underfull \hbox (badness 10000) in paragraph at lines 273--273
+\T1/lmtt/m/n/8 G3T1_1::transfer()\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 G3T1_1::label()\T1/lmr/m/n/8 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 273--273
+\T1/lmtt/m/n/8 G4T1::collect()\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 G4T1::getPatientStatus() \T1/lmr/m/n/8 e
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 273--273
+[]|\T1/lmtt/m/n/8 CentralHub::run()\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 CentralHub::body() \T1/lmr/m/n/8 e
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 273--273
+[]|\T1/lmtt/m/n/8 CentralHub::body()\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 G4T1::collect()\T1/lmr/m/n/8 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 273--273
+[]|\T1/lmtt/m/n/8 Probe::setUp()\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 Probe::body()\T1/lmr/m/n/8 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 273--273
+\T1/lmtt/m/n/8 Probe::collectEvent()\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 Probe::collectStatus()\T1/lmr/m/n/8 ,
+ []
+
+Excluding 'comment' comment. Excluding 'comment' comment. Excluding 'comment' comment. [41
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.4}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.354 
-      {C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}]
-Underfull \hbox (badness 10000) in paragraph at lines 395--395
-[]|$\T1/lmtt/m/n/8 SensorConfiguration ::
- []
-
-
-Underfull \hbox (badness 6204) in paragraph at lines 395--395
-\T1/lmtt/m/n/8 evaluateNumber()$ \T1/lmr/m/n/8 e $\T1/lmtt/m/n/8 G3T1 _ 3 :: label()$\T1/lmr/m/n/8 ;
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 395--395
-[]|\T1/lmtt/m/n/8 Sensor::body()\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 CentralHub::body()\T1/lmr/m/n/8 ,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 395--395
-[]|$\T1/lmtt/m/n/8 Probe :: collectEvent()$\T1/lmr/m/n/8 ,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 395--395
-\T1/lmtt/m/n/8 collectStatus()$ \T1/lmr/m/n/8 e
- []
-
-
-Overfull \hbox (32.39275pt too wide) in paragraph at lines 417--418
+l.715 
+      ]
+Overfull \hbox (32.39275pt too wide) in paragraph at lines 723--724
  []\T1/lmr/bx/n/12 T1 -- Ge-ren-ci-a-mento de ci-clo de vida.[] \T1/lmr/m/n/12 No ROS 1, \T1/lmtt/m/n/12 Sensor::body() \T1/lmr/m/n/12 e \T1/lmtt/m/n/12 CentralHub::body()
  []
 
-[40
+[42
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.5}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.418 
-      ]
-<img/ros2/sensor_tg.png, id=810, 1777.64125pt x 1137.24875pt>
+l.735 A
+        implementaÃ§Ã£o faz o monitoramento da comunicaÃ§Ã£o dos nÃ³s por me...]
+<img/ros2/sensor_tg.png, id=800, 1777.64125pt x 1137.24875pt>
 File: img/ros2/sensor_tg.png Graphic file (type png)
 <use img/ros2/sensor_tg.png>
-Package pdftex.def Info: img/ros2/sensor_tg.png  used on input line 442.
+Package pdftex.def Info: img/ros2/sensor_tg.png  used on input line 748.
 (pdftex.def)             Requested size: 455.24411pt x 291.23534pt.
 
-Overfull \hbox (23.21652pt too wide) in paragraph at lines 448--449
+Overfull \hbox (23.21652pt too wide) in paragraph at lines 754--755
 []\T1/lmr/m/n/12 A co-mu-ni-ca-ção com \T1/lmtt/m/n/12 CentralHub \T1/lmr/m/n/12 tam-bém foi re-or-ga-ni-zada. No ROS 1, \T1/lmtt/m/n/12 CentralHub::run()
  []
 
 
-Overfull \hbox (2.35556pt too wide) in paragraph at lines 448--449
+Overfull \hbox (2.35556pt too wide) in paragraph at lines 754--755
 \T1/lmr/m/n/12 gura es-sas subs-cri-ções por meio de \T1/lmtt/m/n/12 create_subscription()\T1/lmr/m/n/12 , en-quanto \T1/lmtt/m/n/12 PublisherManager
  []
 
-<img/ros2/central_hub_tg.png, id=812, 1777.64125pt x 1247.66125pt>
+<img/ros2/central_hub_tg.png, id=802, 1777.64125pt x 1247.66125pt>
 File: img/ros2/central_hub_tg.png Graphic file (type png)
 <use img/ros2/central_hub_tg.png>
-Package pdftex.def Info: img/ros2/central_hub_tg.png  used on input line 452.
+Package pdftex.def Info: img/ros2/central_hub_tg.png  used on input line 758.
 (pdftex.def)             Requested size: 455.24411pt x 319.5106pt.
-[41]
-Underfull \hbox (badness 10000) in paragraph at lines 538--538
+
+Underfull \hbox (badness 10000) in paragraph at lines 844--844
 []|\T1/lmr/bx/n/8 Responsabilidade no
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 538--538
+Underfull \hbox (badness 10000) in paragraph at lines 844--844
 []|\T1/lmr/bx/n/8 Transformação iden-ti-fi-cada no
  []
 
 
-Underfull \hbox (badness 6575) in paragraph at lines 538--538
+Underfull \hbox (badness 6575) in paragraph at lines 844--844
 []|\T1/lmr/m/n/8 Controle da ati-vi-dade de
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 538--538
+Underfull \hbox (badness 10000) in paragraph at lines 844--844
 []|\T1/lmr/m/n/8 Adaptação tec-no-ló-gica: uti-li-za-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 538--538
+Underfull \hbox (badness 10000) in paragraph at lines 844--844
 \T1/lmr/m/n/8 ção de \T1/lmtt/m/n/8 RosComponent\T1/lmr/m/n/8 , de-ri-vada de
  []
 
 
-Underfull \hbox (badness 6808) in paragraph at lines 538--538
+Underfull \hbox (badness 6808) in paragraph at lines 844--844
 []|\T1/lmr/m/n/8 Ampliação fun-ci-o-nal: \T1/lmtt/m/n/8 SystemMonitor
  []
 
 
-Underfull \hbox (badness 3503) in paragraph at lines 538--538
+Underfull \hbox (badness 3503) in paragraph at lines 844--844
 []|\T1/lmr/m/n/8 BDD15, re-la-ci-o-nado ao en-ca-
  []
 
 
-Underfull \hbox (badness 1132) in paragraph at lines 538--538
+Underfull \hbox (badness 1132) in paragraph at lines 844--844
 \T1/lmr/m/n/8 mo-ni-to-ra-mento. A su-per-vi-são
  []
 
 
-Underfull \hbox (badness 1831) in paragraph at lines 538--538
+Underfull \hbox (badness 1831) in paragraph at lines 844--844
 []|\T1/lmr/m/n/8 Adaptação tec-no-ló-gica e re-or-ga-ni-za-ção
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 538--538
+Underfull \hbox (badness 10000) in paragraph at lines 844--844
 \T1/lmtt/m/n/8 PublisherManager\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 RiskManager \T1/lmr/m/n/8 e
  []
 
 
-Underfull \hbox (badness 4940) in paragraph at lines 538--538
+Underfull \hbox (badness 4940) in paragraph at lines 844--844
 []|\T1/lmr/m/n/8 BDD03, re-la-ci-o-nado à trans-
  []
 
 
-Underfull \hbox (badness 1314) in paragraph at lines 538--538
+Underfull \hbox (badness 1314) in paragraph at lines 844--844
 \T1/lmr/m/n/8 mis-são e re-cep-ção de lei-tu-ras;
  []
 
-[42
+[43] [44
 pdfTeX warning (ext4): destination with the same identifier (name{figure.5.5}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.553 
-       <./img/ros2/sensor_tg.png>] [43
-pdfTeX warning (ext4): destination with the same identifier (name{figure.5.6}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.553 
+l.860 
       
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.6}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.553 
-       <./img/ros2/central_hub_tg.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 664--664
+l.860 
+       <./img/ros2/sensor_tg.png>] [45
+pdfTeX warning (ext4): destination with the same identifier (name{figure.5.6}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.860 
+       <./img/ros2/central_hub_tg.png>] Excluding 'comment' comment.
+Underfull \hbox (badness 10000) in paragraph at lines 901--901
 []|\T1/lmr/bx/n/10 Cenário e
  []
 
 
-Underfull \hbox (badness 1521) in paragraph at lines 664--664
+Underfull \hbox (badness 1521) in paragraph at lines 901--901
 []|\T1/lmr/m/n/10 Paciente mo-ni-to-rado por
  []
 
 
-Underfull \hbox (badness 1472) in paragraph at lines 664--664
-[]|\T1/lmr/m/n/10 A lei-tura é per-sis-tida e
+Underfull \hbox (badness 10000) in paragraph at lines 901--901
+[]|\T1/lmr/m/n/10 O ter-mô-me-tro in-forma
  []
 
 
-Underfull \hbox (badness 1286) in paragraph at lines 664--664
-[]|\T1/lmr/m/n/10 O Cen-tra-lHub dis-po-ni-bi-
- []
-
-
-Underfull \hbox (badness 6910) in paragraph at lines 664--664
+Underfull \hbox (badness 6910) in paragraph at lines 901--901
 []|\T1/lmr/m/n/10 O ter-mô-me-tro con-ti-nua
  []
 
 
-Underfull \hbox (badness 2460) in paragraph at lines 664--664
-[]|\T1/lmr/m/n/10 Confiabilidade do sen-sor
+Underfull \hbox (badness 10000) in paragraph at lines 901--901
+\T1/lmr/m/n/10 co-mu-ni-ca-ção (sem es-tí-
  []
 
 
-LaTeX Warning: `h' float specifier changed to `ht'.
+Underfull \hbox (badness 5563) in paragraph at lines 901--901
+\T1/lmr/m/n/10 ins-crito nos tó-pi-cos de
+ []
 
-[44] [45
+[46] [47
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.7}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.702 \FloatBarrier
-                   
+l.907 
+      ] Excluding 'comment' comment.
+Underfull \hbox (badness 8113) in paragraph at lines 1080--1080
+[]|\T1/lmr/m/n/10 BDD03 / BSN-
+ []
+
+
+Underfull \hbox (badness 8113) in paragraph at lines 1080--1080
+[]|\T1/lmr/m/n/10 BDD04 / BSN-
+ []
+
+
+Underfull \hbox (badness 8113) in paragraph at lines 1080--1080
+[]|\T1/lmr/m/n/10 BDD05 / BSN-
+ []
+
+
+Underfull \hbox (badness 8113) in paragraph at lines 1080--1080
+[]|\T1/lmr/m/n/10 BDD08 / BSN-
+ []
+
+
+Underfull \hbox (badness 6236) in paragraph at lines 1080--1080
+[]|\T1/lmr/m/n/10 Verifica a pre-sença de va-lo-res de
+ []
+
+
+Underfull \hbox (badness 8113) in paragraph at lines 1080--1080
+[]|\T1/lmr/m/n/10 BDD09 / BSN-
+ []
+
+
+Underfull \hbox (badness 8113) in paragraph at lines 1080--1080
+[]|\T1/lmr/m/n/10 BDD15 / BSN-
+ []
+
+[48
 pdfTeX warning (ext4): destination with the same identifier (name{figure.5.7}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.702 \FloatBarrier
-                   ]
-Underfull \hbox (badness 8113) in paragraph at lines 749--749
-[]|\T1/lmr/m/n/10 BDD03 / BSN-
- []
-
-
-Underfull \hbox (badness 8113) in paragraph at lines 749--749
-[]|\T1/lmr/m/n/10 BDD04 / BSN-
- []
-
-
-Underfull \hbox (badness 1264) in paragraph at lines 749--749
-[]|\T1/lmr/m/n/10 BDD06--BDD07 /
- []
-
-
-Underfull \hbox (badness 1264) in paragraph at lines 749--749
-[]|\T1/lmr/m/n/10 BDD08--BDD09 /
- []
-
-
-Underfull \hbox (badness 8113) in paragraph at lines 749--749
-[]|\T1/lmr/m/n/10 BDD20 / BSN-
- []
-
-[46
-
-
+l.1092 \FloatBarrier
+                    ] [49
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.8}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.763 
-      ]
-Underfull \hbox (badness 8113) in paragraph at lines 826--826
+l.1092 \FloatBarrier
+                    ] Excluding 'comment' comment. Excluding 'comment' comment.
+Underfull \hbox (badness 8113) in paragraph at lines 1220--1220
 []|\T1/lmr/m/n/10 BDD03 / BSN-
  []
 
 
-Underfull \hbox (badness 8113) in paragraph at lines 826--826
+Underfull \hbox (badness 1596) in paragraph at lines 1220--1220
+[]|\T1/lmr/m/n/10 Correspondência de lei-tu-ras dos seis
+ []
+
+
+Underfull \hbox (badness 1596) in paragraph at lines 1220--1220
+[]|\T1/lmr/m/n/10 Correspondência de lei-tu-ras dos seis
+ []
+
+
+Underfull \hbox (badness 8113) in paragraph at lines 1220--1220
 []|\T1/lmr/m/n/10 BDD04 / BSN-
  []
 
 
-Underfull \hbox (badness 4316) in paragraph at lines 826--826
-[]|\T1/lmr/m/n/10 Caso de risco alto com \T1/lmtt/m/n/10 PASS \T1/lmr/m/n/10 em
+Underfull \hbox (badness 8113) in paragraph at lines 1220--1220
+[]|\T1/lmr/m/n/10 BDD05 / BSN-
  []
 
 
-Underfull \hbox (badness 1264) in paragraph at lines 826--826
-[]|\T1/lmr/m/n/10 BDD06--BDD07 /
+Underfull \hbox (badness 8113) in paragraph at lines 1220--1220
+[]|\T1/lmr/m/n/10 BDD08 / BSN-
  []
 
 
-Underfull \hbox (badness 1264) in paragraph at lines 826--826
-[]|\T1/lmr/m/n/10 BDD08--BDD09 /
+Underfull \hbox (badness 8113) in paragraph at lines 1220--1220
+[]|\T1/lmr/m/n/10 BDD09 / BSN-
  []
 
 
-Underfull \hbox (badness 8113) in paragraph at lines 826--826
-[]|\T1/lmr/m/n/10 BDD20 / BSN-
+Underfull \hbox (badness 8113) in paragraph at lines 1220--1220
+[]|\T1/lmr/m/n/10 BDD15 / BSN-
  []
 
 
-Underfull \hbox (badness 1694) in paragraph at lines 826--826
-[]|\T1/lmtt/m/n/10 XFAIL \T1/lmr/m/n/10 no cri-té-rio cor-res-pon-dente na
+Underfull \hbox (badness 10000) in paragraph at lines 1220--1220
+[]|\T1/lmr/m/n/10 Verificação da pu-bli-ca-ção pelo
  []
 
-[47
+
+Underfull \hbox (badness 1237) in paragraph at lines 1220--1220
+\T1/lmtt/m/n/10 SystemMonitor \T1/lmr/m/n/10 e da subs-cri-ção pelo
+ []
+
+Excluding 'comment' comment. [50
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.9}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.834 
-      
-pdfTeX warning (ext4): destination with the same identifier (name{table.5.10}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.834 
-      ]
-Overfull \hbox (35.4083pt too wide) in paragraph at lines 835--836
-\T1/lmr/m/n/12 mente, como $\T1/lmtt/m/n/12 ros1 _ 20261026T222148Z \ _health _ status _ t2w8 _ ul0$ \T1/lmr/m/n/12 e $\T1/lmtt/m/n/12 ros2 _ 20261026T221156Z \
- []
-
-[48]) [49]
+l.1266 
+       ] Excluding 'comment' comment. Excluding 'comment' comment. Excluding 'comment' comment. Excluding 'comment' comment.) [51]
 Cap\'{\i }tulo 6.
-(tex/6_avaliacao.tex Excluding 'comment' comment. Excluding 'comment' comment. [50
+(tex/6_avaliacao.tex [52
 
-] [51] [52]
-Underfull \hbox (badness 10000) in paragraph at lines 205--205
-[]|\T1/lmr/m/n/10.95 BDD06 / BSN-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 205--205
-\T1/lmr/m/n/10.95 P08; BDD07 /
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 205--205
-[]|\T1/lmr/m/n/10.95 BDD08 / BSN-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 205--205
-\T1/lmr/m/n/10.95 P10; BDD09 /
- []
-
-
-Underfull \hbox (badness 2452) in paragraph at lines 205--205
-\T1/lmr/m/n/10.95 Qua-tro tes-tes con-tro-la-dos fo-ram
- []
-
-[53
+] [53] [54] Excluding 'comment' comment. Excluding 'comment' comment. Excluding 'comment' comment. [55] [56
 pdfTeX warning (ext4): destination with the same identifier (name{table.6.1}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.211 
-      ]
-Underfull \hbox (badness 2529) in paragraph at lines 246--250
-[]\T1/lmr/m/n/10 Fonte: re-la-tó-rios de co-ber-tura pre-ser-va-dos no re-po-si-tó-rio \T1/lmtt/m/n/10 bsn_traces \T1/lmr/m/n/10 ([]$\T1/lmtt/m/n/10 https : / / github . com /
- []
-
-[54
-pdfTeX warning (ext4): destination with the same identifier (name{table.6.2}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.266 E
-       ntretanto, a persistÃªncia das leituras fisiolÃ³gicas, a recuperaÃ§Ã£...] Excluding 'comment' comment.
-Underfull \hbox (badness 2726) in paragraph at lines 397--397
+l.250 
+      ] Excluding 'comment' comment.
+Underfull \hbox (badness 2726) in paragraph at lines 269--269
 [][][]\T1/lmr/m/n/10 Ponto de en-trada de \T1/lmtt/m/n/10 collector \T1/lmr/m/n/10 no ROS 1: []$\T1/lmtt/m/n/10 https : / / github . com / gabrielbfranca / bsn /
  []
 
 
-Overfull \hbox (42.09303pt too wide) in paragraph at lines 397--398
+Overfull \hbox (42.09303pt too wide) in paragraph at lines 269--270
 \T1/lmtt/m/n/12 Probe\T1/lmr/m/n/12 , ins-tan-ci-ada pelo exe-cu-tá-vel \T1/lmtt/m/n/12 collector\T1/lmr/m/n/12 , foi re-la-ci-o-nada à im-ple-men-ta-ção de \T1/lmtt/m/n/12 SystemMonitor
  []
 
-[55]
-Underfull \hbox (badness 7030) in paragraph at lines 407--407
+[57
+pdfTeX warning (ext4): destination with the same identifier (name{table.6.2}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.270 
+      ] Excluding 'comment' comment.
+Underfull \hbox (badness 7030) in paragraph at lines 286--286
 [][][]\T1/lmr/m/n/10 Tabelas con-so-li-da-das: ROS 1, []$\T1/lmtt/m/n/10 https : / / github . com / gabrielbfranca / bsn / blob / metrics /
  []
 
 
-Overfull \hbox (0.40384pt too wide) in paragraph at lines 478--479
+Overfull \hbox (0.40384pt too wide) in paragraph at lines 357--358
 \T1/lmr/m/n/12 do ROS 2. A classe \T1/lmtt/m/n/12 RosComponent \T1/lmr/m/n/12 herda de \T1/lmtt/m/n/12 LifecycleNode\T1/lmr/m/n/12 , en-quanto \T1/lmtt/m/n/12 LifecycleManager
  []
 
-[56
+[58] [59
 pdfTeX warning (ext4): destination with the same identifier (name{table.6.3}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.479 
-      ] [57
+l.358 
+      
 pdfTeX warning (ext4): destination with the same identifier (name{table.6.4}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.479 
+l.358 
       ]
-Overfull \hbox (24.24771pt too wide) in paragraph at lines 486--487
+Overfull \hbox (24.24771pt too wide) in paragraph at lines 365--366
 \T1/lmtt/m/n/12 _create _ config _ manager()$ \T1/lmr/m/n/12 e $\T1/lmtt/m/n/12 _create _ publisher _ manager()$\T1/lmr/m/n/12 , de-cla-ra-dos em \T1/lmtt/m/n/12 RosComponent
  []
 
-[58]
-Underfull \hbox (badness 2503) in paragraph at lines 494--494
-[][][]\T1/lmr/m/n/10 Resultados na-ti-vos de LCOM4: ROS 1, []$\T1/lmtt/m/n/10 https : / / github . com / gabrielbfranca / bsn / blob /
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 494--494
-\T1/lmtt/m/n/10 metrics / reports / ros1 _ static / native / cpplcom-[]native . txt$[]\T1/lmr/m/n/10 ; ROS 2, []$\T1/lmtt/m/n/10 https : / / github . com /
- []
-
-[59]) [60]
+[60] Excluding 'comment' comment. Excluding 'comment' comment. [61]) [62]
 Cap\'{\i }tulo 7.
-(tex/7_conclusao.tex [61
+(tex/7_conclusao.tex [63
 
-] [62]) [63] (monografia.bbl (monografia.brf)
+] [64]) [65] (monografia.bbl (monografia.brf)
 \tf@brf=\write13
 \openout13 = `monografia.brf'.
 
@@ -2075,36 +2008,32 @@ babelbib: Using the BibTeX style's default font for `ISBN'.
 babelbib: Using the BibTeX style's default font for `ISSN'.
 babelbib: Using the BibTeX style's default font for `url'.
 babelbib: Using the BibTeX style's default font for `numeral'.
-[64
+[66
 
 
-] [65] [66]) [67] (monografia.aux)
+] [67] [68]) [69] (monografia.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
 Package rerunfilecheck Info: File `monografia.out' has not changed.
-(rerunfilecheck)             Checksum: 9F7A607CFDC620AC76108A79A8CD2DE7;13730.
+(rerunfilecheck)             Checksum: BEE3CC1746C5526EB68EF485CEE97FB4;12739.
 Package rerunfilecheck Info: File `monografia.brf' has not changed.
-(rerunfilecheck)             Checksum: 6E427BDF91C34D6578317F14F5745692;4052.
+(rerunfilecheck)             Checksum: 1C13F4BDF06FD720C44A66A1AA1FF20B;4120.
  )
 (\end occurred when \ifx on line 11 was incomplete) 
 Here is how much of TeX's memory you used:
  35612 strings out of 467310
- 703827 string characters out of 5402813
- 1257668 words of memory out of 5000000
- 64103 multiletter control sequences out of 15000+600000
- 731158 words of font info for 93 fonts, out of 8000000 for 9000
+ 703938 string characters out of 5402813
+ 1267320 words of memory out of 5000000
+ 64107 multiletter control sequences out of 15000+600000
+ 735421 words of font info for 94 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 107i,10n,108p,2541b,2167s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx8.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbxi10.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri12.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri8.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtk10.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt12.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt8.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/urw/arial/ua1b8a.pfb>
-Output written on monografia.pdf (77 pages, 1597329 bytes).
+ 107i,10n,108p,2541b,1302s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx8.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbxi10.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri12.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri8.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtk10.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt12.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt8.pfb><C:/Users/Gabri/AppData/Local/Programs/MiKTeX/fonts/type1/urw/arial/ua1b8a.pfb>
+Output written on monografia.pdf (79 pages, 1576841 bytes).
 PDF statistics:
- 1273 PDF objects out of 1440 (max. 8388607)
- 288 named destinations out of 1000 (max. 500000)
- 569 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1257 PDF objects out of 1440 (max. 8388607)
+ 284 named destinations out of 1000 (max. 500000)
+ 537 words of extra memory for PDF output out of 10000 (max. 10000000)
 
