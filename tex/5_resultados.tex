@@ -723,7 +723,7 @@ Foram selecionadas três transformações relacionadas às responsabilidades ide
 No ROS~1, \texttt{Sensor::body()} e \texttt{CentralHub::body()} utilizam verificações internas de atividade e bateria para controlar a execução de suas operações. No ROS~2, \texttt{Sensor} e \texttt{CentralHub} especializam \texttt{RosComponent}, classe derivada de \texttt{LifecycleNode}, e implementam callbacks como \texttt{on\_configure()}, \texttt{on\_activate()} e \texttt{on\_deactivate()}. O componente \texttt{LifecycleManager} complementa essa infraestrutura ao gerenciar as transições de estado e considerar as condições operacionais dos nós.
 
 
-Essa transformação representa uma adaptação ao modelo de ciclo de vida do ROS~2, acompanhada por uma reorganização da implementação, e é caracterizada como uma adaptação tecnológica do controle de atividade dos componentes ao modelo de ciclo de vida do ROS~2.
+T1 adapta o controle de atividade dos componentes ao modelo de ciclo de vida do ROS~2 e reorganiza sua implementação.
 
 
 
@@ -732,9 +732,9 @@ Essa transformação representa uma adaptação ao modelo de ciclo de vida do RO
 
 No ROS~1, \texttt{Probe} recebe eventos, estados e informações de energia e os encaminha ao sistema de registro. No ROS~2, \texttt{SystemMonitor} mantém essa responsabilidade e incorpora o acompanhamento do estado operacional dos nós, registrando informações sobre sua ativação, desativação, operações realizadas e estado de recarga.
 
-A implementação faz o monitoramento da comunicação dos nós por meio do recebimento de mensagens de estado e de eventos, como os sinais periódicos de atividade (\textit{heartbeats}). A implementação incorpora ainda solicitações de consulta ao estado de ciclo de vida dos nós pelo serviço \texttt{GetState}. Quando um nó considerado ativo permanece sem comunicação por um intervalo superior ao limite estabelecido, o monitor prevê a emissão de um aviso. A implementação também faz a publicação periódica dos estados monitorados no tópico \texttt{log\_status}.
+O monitor recebe mensagens de estado e de eventos, como os sinais periódicos de atividade (\textit{heartbeats}), e consulta o estado de ciclo de vida dos nós pelo serviço \texttt{GetState}. Quando um nó considerado ativo permanece sem comunicação por um intervalo superior ao limite estabelecido, o monitor prevê a emissão de um aviso. O monitor também publica periodicamente os estados no tópico \texttt{log\_status}.
 
-A transformação T2 caracteriza uma evolução funcional da responsabilidade de monitoramento. O encaminhamento das informações permanece associado ao comportamento existente no ROS~1, enquanto a supervisão da atividade dos nós e a detecção da ausência de \textit{heartbeats} constituem funcionalidades adicionais identificadas no ROS~2.
+A supervisão da atividade dos nós e a detecção da ausência de \textit{heartbeats} caracterizam a evolução funcional em T2.
 
 
 
@@ -846,11 +846,6 @@ observável na saída do sistema. \\
 
 
 
-A Tabela~\ref{tab:res-migration-record} constitui o registro das transformações de migração reconstruído para a BSN, relacionando as responsabilidades identificadas no ROS~1 às transformações observadas no ROS~2 e aos contratos comportamentais associados.
-
-
-
-
 \section{\textit{Ground Truth} Comportamental e Validação da BSN}
 \label{sec:resultados-ground-truth-validacao-bsn}
 \label{sec:aplicacao-ground-truth-bsn}
@@ -868,9 +863,9 @@ A reconstrução utiliza os resultados os resultados preservados no repositório
 \subsection{Preparação dos testes e delimitação dos comportamentos}
 \label{subsec:gt-validacao-preparacao}
 
-Os cenários BDD apresentados na etapa de Especificação Comportamental possuem definições de passos que preparam as condições de execução e observam o comportamento da BSN por meio das interfaces ROS. Neste trabalho, as execuções foram realizadas utilizando as infraestruturas de testes disponíveis nas duas plataformas. O ROS~1 utiliza \texttt{pytest-bdd} integrado ao \texttt{rostest}, enquanto o ROS~2 utiliza \texttt{pytest-bdd} integrado ao \texttt{launch\_testing}. Os arquivos de inicialização do ROS~1 e os executores de teste do ROS~2 permitem executar os grupos de cenários separadamente, com a inicialização dos componentes necessários a cada grupo. Os relatórios internos dos executores registram os resultados por caso de teste, e os procedimentos de replicação estão disponíveis nos repositórios experimentais da BSN~\cite{BSN_ROS1_EXPERIMENTOS,BSN_ROS2_EXPERIMENTOS}.
+Os cenários BDD apresentados na etapa de Especificação Comportamental possuem definições de passos que preparam as condições de execução e observam o comportamento da BSN por meio das interfaces ROS. O ROS~1 utiliza \texttt{pytest-bdd} integrado ao \texttt{rostest}, enquanto o ROS~2 utiliza \texttt{pytest-bdd} integrado ao \texttt{launch\_testing}. Os arquivos de inicialização do ROS~1 e os executores de teste do ROS~2 permitem executar os grupos de cenários separadamente, com a inicialização dos componentes necessários a cada grupo. Os relatórios internos dos executores registram os resultados por caso de teste, e os procedimentos de replicação estão disponíveis nos repositórios experimentais da BSN~\cite{BSN_ROS1_EXPERIMENTOS,BSN_ROS2_EXPERIMENTOS}.
 
-As execuções dos testes propõem comparar o comportamento entre as implementações e obter métricas de cobertura de código. Para a análise de cobertura, foram consideradas execuções instrumentadas da amostra selecionada, da suíte BDD e dos testes de pacotes.
+Para a análise de cobertura, foram consideradas execuções instrumentadas da amostra selecionada, da suíte BDD e dos testes de pacotes.
 
 % Preparação ROS 1: metrics + pytest-bdd; procedimentos em https://github.com/gabrielbfranca/bsn/blob/4157025a4647bc2a47b83ad0a8432798f110f218/README.md
 % Preparação ROS 2: integração metrics + unit_tests em 4efc19bf1f8ba2c331e0457e469bb1f54af4b36b; referência em 9c7a955a287320a49717a63f4093c5284e528f67; reexecução em 6dc0b4eaa9eae05efef04734ff92f0ea86a4c54f.
@@ -878,7 +873,7 @@ As execuções dos testes propõem comparar o comportamento entre as implementa�
 
 A amostra foi delimitada aos grupos \texttt{check\_bsn} e \texttt{health\_status} e ao cenário BDD15 do grupo \texttt{managing\_system}. Os cenários selecionados abrangem a transmissão de leituras, a propagação de risco, a disponibilização do estado de saúde do paciente, a indisponibilidade do CentralHub e a comunicação entre os componentes de monitoramento e registro. A seleção considera as responsabilidades de implementação associadas às transformações T1, T2 e T3. Em particular, BDD15 investiga as interfaces de encaminhamento dos registros de eventos, estados operacionais e energia, associadas ao \texttt{Probe} no ROS~1 e ao \texttt{SystemMonitor} no ROS~2. A Tabela~\ref{tab:cenarios-amostra-comportamental} apresenta os contratos selecionados.
 
-A amostra compreende seis cenários BDD, totalizando treze casos de teste em cada plataforma devido às parametrizações de BDD03 e BDD15. Os critérios de aceitação e as evidências de execução no ROS~1 constituem a referência para a comparação comportamental com o ROS~2.
+A amostra compreende seis cenários BDD, totalizando treze casos de teste em cada plataforma devido às parametrizações de BDD03 e BDD15.
 
 \begin{table}[htbp]
 \centering
@@ -1160,7 +1155,7 @@ A comparação evidencia que a correspondência entre cenários das duas impleme
 % Amostra comportamental atual: seis cenários, treze casos em cada plataforma; somente execuções sem cobertura. Não somar as reexecuções de BDD03 aos treze casos.
 % Fontes atuais e seletores das capturas estão registrados junto à tabela; os blocos históricos não fundamentam os novos valores.
 
-A referência comportamental reúne os critérios de aceitação dos cenários selecionados e os resultados observados no ROS~1. A comparação com o ROS~2 considera as especificações comportamentais e os critérios de verificação apresentados na Tabela~\ref{tab:gt-validacao-oraculos}. Os relatórios internos JUnit/XML registram os resultados das asserções e, quando disponíveis, os valores capturados nas interfaces ROS.
+A comparação com o ROS~2 considera as especificações comportamentais e os critérios de verificação apresentados na Tabela~\ref{tab:gt-validacao-oraculos}. Os relatórios internos JUnit/XML registram os resultados das asserções e, quando disponíveis, os valores capturados nas interfaces ROS.
 
 A Tabela~\ref{tab:gt-validacao-amostra} reúne as evidências de execução dos casos selecionados, apresentando exemplos dos valores observados, a presença ou ausência das saídas investigadas e os resultados das verificações das interfaces de comunicação.
 

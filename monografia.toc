@@ -8,7 +8,7 @@
 \contentsline {section}{\numberline {1.4}Objetivos}{2}{section.1.4}%
 \contentsline {section}{\numberline {1.5}Visão geral da abordagem}{3}{section.1.5}%
 \contentsline {subsection}{\numberline {1.5.1}Questões de pesquisa}{4}{subsection.1.5.1}%
-\contentsline {subsection}{\numberline {1.5.2}Contribuições e limitações}{5}{subsection.1.5.2}%
+\contentsline {subsection}{\numberline {1.5.2}Contribuições e limitações}{4}{subsection.1.5.2}%
 \contentsline {subsection}{\numberline {1.5.3}Organização do documento}{5}{subsection.1.5.3}%
 \contentsline {chapter}{\numberline {2}Fundamentação teórica}{6}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Robot Operating System (ROS)}{6}{section.2.1}%
@@ -24,11 +24,11 @@
 \contentsline {section}{\numberline {3.1}Body Sensor Network (BSN)}{16}{section.3.1}%
 \contentsline {section}{\numberline {3.2}Contexto do estudo de caso}{17}{section.3.2}%
 \contentsline {chapter}{\numberline {4}Metodologia}{18}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Fase de \textit {Ground Truth} Comportamental}{18}{section.4.1}%
+\contentsline {section}{\numberline {4.1}Fase de \textit {Ground Truth} Comportamental}{19}{section.4.1}%
 \contentsline {subsection}{\numberline {4.1.1}Compreensão de Programas}{20}{subsection.4.1.1}%
 \contentsline {subsection}{\numberline {4.1.2}Especificação Comportamental}{21}{subsection.4.1.2}%
 \contentsline {subsection}{\numberline {4.1.3}Estabelecimento da \textit {Ground Truth} Comportamental}{22}{subsection.4.1.3}%
-\contentsline {section}{\numberline {4.2}Fase de Migração}{24}{section.4.2}%
+\contentsline {section}{\numberline {4.2}Fase de Migração}{23}{section.4.2}%
 \contentsline {subsection}{\numberline {4.2.1}Identificação das Realizações dos Comportamentos}{24}{subsection.4.2.1}%
 \contentsline {subsection}{\numberline {4.2.2}Planejamento das Transformações de Migração}{26}{subsection.4.2.2}%
 \contentsline {subsection}{\numberline {4.2.3}Implementação}{28}{subsection.4.2.3}%
@@ -54,8 +54,8 @@
 \contentsline {paragraph}{T1 -- Gerenciamento de ciclo de vida.}{42}{section*.17}%
 \contentsline {paragraph}{T2 -- Ampliação do monitoramento.}{43}{section*.18}%
 \contentsline {paragraph}{T3 -- Adaptação da comunicação e reorganização interna.}{43}{section*.19}%
-\contentsline {subsection}{\numberline {5.4.2}Registro das Transformações de Migração}{44}{subsection.5.4.2}%
-\contentsline {section}{\numberline {5.5}\textit {Ground Truth} Comportamental e Validação da BSN}{44}{section.5.5}%
+\contentsline {subsection}{\numberline {5.4.2}Registro das Transformações de Migração}{43}{subsection.5.4.2}%
+\contentsline {section}{\numberline {5.5}\textit {Ground Truth} Comportamental e Validação da BSN}{46}{section.5.5}%
 \contentsline {subsection}{\numberline {5.5.1}Preparação dos testes e delimitação dos comportamentos}{46}{subsection.5.5.1}%
 \contentsline {subsection}{\numberline {5.5.2}Interpretação dos oráculos e correspondência entre as versões}{48}{subsection.5.5.2}%
 \contentsline {subsection}{\numberline {5.5.3}Confronto das evidências de execução}{50}{subsection.5.5.3}%
@@ -72,7 +72,7 @@
 \contentsline {paragraph}{Limitações da comparação.}{55}{section*.27}%
 \contentsline {paragraph}{Síntese da RQ2.}{57}{section*.28}%
 \contentsline {section}{\numberline {6.3}RQ3 -- Caracterização das Transformações de Migração}{57}{section.6.3}%
-\contentsline {paragraph}{Delimitação das responsabilidades analisadas.}{58}{section*.29}%
+\contentsline {paragraph}{Delimitação das responsabilidades analisadas.}{57}{section*.29}%
 \contentsline {paragraph}{Métricas estruturais das classes selecionadas.}{58}{section*.30}%
 \contentsline {paragraph}{Interpretação das transformações.}{58}{section*.31}%
 \contentsline {paragraph}{Limites da comparação estrutural.}{61}{section*.32}%

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.12.3)  4 DEC 2026 01:55
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.12.3)  4 DEC 2026 02:14
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1525,7 +1525,7 @@ Package pdftex.def Info: img/metodologiasimplificada.drawio.png  used on input l
 pdfTeX warning (ext4): destination with the same identifier (name{figure.1.1}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.92 
+l.90 
       <./img/metodologiasimplificada.drawio.png>]) [5]
 Cap\'{\i }tulo 2.
 (./tex/2_fundamentacao.tex
@@ -1565,27 +1565,27 @@ Cap\'{\i }tulo 4.
 <img/metodologia.png, id=597, 954.56625pt x 356.0803pt>
 File: img/metodologia.png Graphic file (type png)
 <use img/metodologia.png>
-Package pdftex.def Info: img/metodologia.png  used on input line 12.
+Package pdftex.def Info: img/metodologia.png  used on input line 10.
 (pdftex.def)             Requested size: 455.24411pt x 169.81906pt.
  [18
 
-] [19
+
 pdfTeX warning (ext4): destination with the same identifier (name{figure.4.1}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.33 
-      <./img/metodologia.png>] [20] [21]
-<img/especificacaoBDD.png, id=624, 511.9125pt x 473.77pt>
+l.17 \section
+             {Fase de \textit{Ground Truth} Comportamental} <./img/metodologia.png>] [19] [20]
+<img/especificacaoBDD.png, id=619, 511.9125pt x 473.77pt>
 File: img/especificacaoBDD.png Graphic file (type png)
 <use img/especificacaoBDD.png>
-Package pdftex.def Info: img/especificacaoBDD.png  used on input line 65.
+Package pdftex.def Info: img/especificacaoBDD.png  used on input line 63.
 (pdftex.def)             Requested size: 318.66948pt x 294.92717pt.
- [22
+ [21] [22
 pdfTeX warning (ext4): destination with the same identifier (name{figure.4.2}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.97     \item \textbf
-                      {Preparar e executar os testes comportamentais:} <./img/especificacaoBDD.png>] [23] [24] [25] [26] [27] [28] [29] [30]) [31]
+l.98 
+      <./img/especificacaoBDD.png>] [23] [24] [25] [26] [27] [28] [29] [30]) [31]
 Cap\'{\i }tulo 5.
 (./tex/5_resultados.tex [32
 
@@ -1723,8 +1723,8 @@ Overfull \hbox (32.39275pt too wide) in paragraph at lines 723--724
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.5}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.731 \paragraph
-                {T2 -- AmpliaÃ§Ã£o do monitoramento.}]
+l.734 
+      ]
 <img/ros2/sensor_tg.png, id=821, 1777.64125pt x 1137.24875pt>
 File: img/ros2/sensor_tg.png Graphic file (type png)
 <use img/ros2/sensor_tg.png>
@@ -1745,7 +1745,7 @@ File: img/ros2/central_hub_tg.png Graphic file (type png)
 <use img/ros2/central_hub_tg.png>
 Package pdftex.def Info: img/ros2/central_hub_tg.png  used on input line 758.
 (pdftex.def)             Requested size: 455.24411pt x 319.5106pt.
-[43]
+
 Underfull \hbox (badness 10000) in paragraph at lines 844--844
 []|\T1/lmr/bx/n/8 Responsabilidade no
  []
@@ -1805,91 +1805,88 @@ Underfull \hbox (badness 1314) in paragraph at lines 844--844
 \T1/lmr/m/n/8 mis-são e re-cep-ção de lei-tu-ras;
  []
 
-Excluding 'comment' comment. [44
+[43] [44
 pdfTeX warning (ext4): destination with the same identifier (name{figure.5.5}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.872 
-       <./img/ros2/sensor_tg.png>] [45
-pdfTeX warning (ext4): destination with the same identifier (name{figure.5.6}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.872 
+l.855 
       
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.6}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.872 
-       <./img/ros2/central_hub_tg.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 905--905
+l.855 
+       <./img/ros2/sensor_tg.png>] [45
+pdfTeX warning (ext4): destination with the same identifier (name{figure.5.6}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.855 
+       <./img/ros2/central_hub_tg.png>] Excluding 'comment' comment.
+Underfull \hbox (badness 10000) in paragraph at lines 900--900
 []|\T1/lmr/bx/n/10 Cenário e
  []
 
 
-Underfull \hbox (badness 1521) in paragraph at lines 905--905
+Underfull \hbox (badness 1521) in paragraph at lines 900--900
 []|\T1/lmr/m/n/10 Paciente mo-ni-to-rado por
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 905--905
+Underfull \hbox (badness 10000) in paragraph at lines 900--900
 []|\T1/lmr/m/n/10 O ter-mô-me-tro in-forma
  []
 
 
-Underfull \hbox (badness 6910) in paragraph at lines 905--905
+Underfull \hbox (badness 6910) in paragraph at lines 900--900
 []|\T1/lmr/m/n/10 O ter-mô-me-tro con-ti-nua
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 905--905
+Underfull \hbox (badness 10000) in paragraph at lines 900--900
 \T1/lmr/m/n/10 co-mu-ni-ca-ção (sem es-tí-
  []
 
 
-Underfull \hbox (badness 5563) in paragraph at lines 905--905
+Underfull \hbox (badness 5563) in paragraph at lines 900--900
 \T1/lmr/m/n/10 ins-crito nos tó-pi-cos de
  []
-
-
-LaTeX Warning: `h' float specifier changed to `ht'.
 
 [46] [47
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.7}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.937 \FloatBarrier
-                   ] Excluding 'comment' comment.
-Underfull \hbox (badness 8113) in paragraph at lines 1084--1084
+l.906 
+      ] Excluding 'comment' comment.
+Underfull \hbox (badness 8113) in paragraph at lines 1079--1079
 []|\T1/lmr/m/n/10 BDD03 / BSN-
  []
 
 
-Underfull \hbox (badness 8113) in paragraph at lines 1084--1084
+Underfull \hbox (badness 8113) in paragraph at lines 1079--1079
 []|\T1/lmr/m/n/10 BDD04 / BSN-
  []
 
 
-Underfull \hbox (badness 8113) in paragraph at lines 1084--1084
+Underfull \hbox (badness 8113) in paragraph at lines 1079--1079
 []|\T1/lmr/m/n/10 BDD05 / BSN-
  []
 
 
-Underfull \hbox (badness 8113) in paragraph at lines 1084--1084
+Underfull \hbox (badness 8113) in paragraph at lines 1079--1079
 []|\T1/lmr/m/n/10 BDD08 / BSN-
  []
 
 
-Underfull \hbox (badness 6236) in paragraph at lines 1084--1084
+Underfull \hbox (badness 6236) in paragraph at lines 1079--1079
 []|\T1/lmr/m/n/10 Verifica a pre-sença de va-lo-res de
  []
 
 
-Underfull \hbox (badness 8113) in paragraph at lines 1084--1084
+Underfull \hbox (badness 8113) in paragraph at lines 1079--1079
 []|\T1/lmr/m/n/10 BDD09 / BSN-
  []
 
 
-Underfull \hbox (badness 8113) in paragraph at lines 1084--1084
+Underfull \hbox (badness 8113) in paragraph at lines 1079--1079
 []|\T1/lmr/m/n/10 BDD15 / BSN-
  []
 
@@ -1897,59 +1894,59 @@ Underfull \hbox (badness 8113) in paragraph at lines 1084--1084
 pdfTeX warning (ext4): destination with the same identifier (name{figure.5.7}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1096 \FloatBarrier
+l.1091 \FloatBarrier
                     ] [49
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.8}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1096 \FloatBarrier
+l.1091 \FloatBarrier
                     ] Excluding 'comment' comment. Excluding 'comment' comment.
-Underfull \hbox (badness 8113) in paragraph at lines 1225--1225
+Underfull \hbox (badness 8113) in paragraph at lines 1220--1220
 []|\T1/lmr/m/n/10 BDD03 / BSN-
  []
 
 
-Underfull \hbox (badness 1596) in paragraph at lines 1225--1225
+Underfull \hbox (badness 1596) in paragraph at lines 1220--1220
 []|\T1/lmr/m/n/10 Correspondência de lei-tu-ras dos seis
  []
 
 
-Underfull \hbox (badness 1596) in paragraph at lines 1225--1225
+Underfull \hbox (badness 1596) in paragraph at lines 1220--1220
 []|\T1/lmr/m/n/10 Correspondência de lei-tu-ras dos seis
  []
 
 
-Underfull \hbox (badness 8113) in paragraph at lines 1225--1225
+Underfull \hbox (badness 8113) in paragraph at lines 1220--1220
 []|\T1/lmr/m/n/10 BDD04 / BSN-
  []
 
 
-Underfull \hbox (badness 8113) in paragraph at lines 1225--1225
+Underfull \hbox (badness 8113) in paragraph at lines 1220--1220
 []|\T1/lmr/m/n/10 BDD05 / BSN-
  []
 
 
-Underfull \hbox (badness 8113) in paragraph at lines 1225--1225
+Underfull \hbox (badness 8113) in paragraph at lines 1220--1220
 []|\T1/lmr/m/n/10 BDD08 / BSN-
  []
 
 
-Underfull \hbox (badness 8113) in paragraph at lines 1225--1225
+Underfull \hbox (badness 8113) in paragraph at lines 1220--1220
 []|\T1/lmr/m/n/10 BDD09 / BSN-
  []
 
 
-Underfull \hbox (badness 8113) in paragraph at lines 1225--1225
+Underfull \hbox (badness 8113) in paragraph at lines 1220--1220
 []|\T1/lmr/m/n/10 BDD15 / BSN-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1225--1225
+Underfull \hbox (badness 10000) in paragraph at lines 1220--1220
 []|\T1/lmr/m/n/10 Verificação da pu-bli-ca-ção pelo
  []
 
 
-Underfull \hbox (badness 1237) in paragraph at lines 1225--1225
+Underfull \hbox (badness 1237) in paragraph at lines 1220--1220
 \T1/lmtt/m/n/10 SystemMonitor \T1/lmr/m/n/10 e da subs-cri-ção pelo
  []
 
@@ -1957,7 +1954,7 @@ Excluding 'comment' comment. [50
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.9}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1271 
+l.1266 
        ] Excluding 'comment' comment. Excluding 'comment' comment. Excluding 'comment' comment. Excluding 'comment' comment.) [51]
 Cap\'{\i }tulo 6.
 (./tex/6_avaliacao.tex
@@ -2047,7 +2044,7 @@ Overfull \hbox (24.24771pt too wide) in paragraph at lines 416--417
 \T1/lmtt/m/n/12 _create _ config _ manager()$ \T1/lmr/m/n/12 e $\T1/lmtt/m/n/12 _create _ publisher _ manager()$\T1/lmr/m/n/12 , de-cla-ra-dos em \T1/lmtt/m/n/12 RosComponent
  []
 
-[60] Excluding 'comment' comment. Excluding 'comment' comment. [61]) [62]
+Excluding 'comment' comment. [60] Excluding 'comment' comment. [61]) [62]
 Cap\'{\i }tulo 7.
 (./tex/7_conclusao.tex [63
 
@@ -2086,7 +2083,7 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 Package rerunfilecheck Info: File `monografia.out' has not changed.
 (rerunfilecheck)             Checksum: 8BAFD263AE43A03C9BD24CC49C11343E;12819.
 Package rerunfilecheck Info: File `monografia.brf' has not changed.
-(rerunfilecheck)             Checksum: 4EE6CA139C8A13B7BD6BFFF15270163F;4193.
+(rerunfilecheck)             Checksum: B5BDA8D106D0032117EBE7F3B9DF4FAE;4193.
  )
 (\end occurred when \ifx on line 11 was incomplete) 
 Here is how much of TeX's memory you used:
@@ -2098,10 +2095,10 @@ Here is how much of TeX's memory you used:
  16 hyphenation exceptions out of 8191
  105i,11n,108p,2537b,1249s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </home/gabri/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1000.600pk> </home/gabri/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm2074.600pk></usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx8.pfb></usr/share/texmf/fonts/type1/public/lm/lmbxi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr7.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmri12.pfb></usr/share/texmf/fonts/type1/public/lm/lmri8.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtk10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt12.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt8.pfb>
-Output written on monografia.pdf (79 pages, 1438365 bytes).
+Output written on monografia.pdf (79 pages, 1436264 bytes).
 PDF statistics:
- 1321 PDF objects out of 1440 (max. 8388607)
- 1139 compressed objects within 12 object streams
+ 1320 PDF objects out of 1440 (max. 8388607)
+ 1138 compressed objects within 12 object streams
  289 named destinations out of 1000 (max. 500000)
  545 words of extra memory for PDF output out of 10000 (max. 10000000)
 

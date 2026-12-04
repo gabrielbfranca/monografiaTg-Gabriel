@@ -1,9 +1,7 @@
 \label{cap:metodologia}
 \label{sec:visão-geral}
 
-Este trabalho adota uma abordagem empírica tendo como estudo de caso a migração da BSN de ROS 1 Melodic, implementada em C++, para ROS 2 Jazzy, implementada em Python. O processo concentra-se na compreensão e sistematização do processo de migração, considerando as atividades realizadas, as decisões técnicas adotadas, os artefatos produzidos durante a evolução do sistema e os artefatos criados para refinar a sistematização posterior.
-
-Assim, busca-se reconstruir o processo a partir das evidências disponíveis, identificando as atividades executadas e os critérios que fundamentaram as decisões de migração. A reconstrução considera os artefatos de desenvolvimento, incluindo código-fonte, especificações de requisitos, testes e histórico de implementação.
+Este trabalho adota uma abordagem empírica tendo como estudo de caso a migração da BSN de ROS 1 Melodic, implementada em C++, para ROS 2 Jazzy, implementada em Python. A reconstrução busca identificar as atividades realizadas e os critérios que fundamentaram as decisões de migração com base no código-fonte, nas especificações, nos testes e no histórico de implementação. A sistematização considera também os artefatos produzidos durante a análise posterior.
 
 A sistematização do processo toma como referência uma abordagem orientada à preservação de comportamento no estabelecimento de uma \textit{Ground Truth} comportamental do sistema legado e na migração para ROS 2. A primeira fase começa com a obtenção de conhecimento descrito sobre o sistema, a especificação dos comportamentos relevantes e a \textit{Ground Truth} comportamental. A segunda fase abrange a identificação das realizações desses comportamentos, a análise das transformações necessárias, a implementação no ambiente de destino e a validação dos comportamentos.
 
@@ -29,7 +27,7 @@ Com base nesses princípios, a fase de \textit{Ground Truth} Comportamental é o
 
 A etapa de Compreensão de Programas fornece ao \textit{recoverer} conhecimentos estruturais, de execução e da aplicação da implementação legada. Esse conhecimento apoia a interpretação dos requisitos e a investigação do comportamento observável do sistema. Ele também permanece disponível para análises posteriores da implementação durante a fase de migração.
 
-A etapa de Especificação Comportamental identifica, a partir das fontes disponíveis, os requisitos relevantes para a migração e expressa os critérios de aceitação selecionados como cenários BDD. O \textit{recoverer} utiliza os conhecimentos obtidos durante a Compreensão de Programas para interpretar os requisitos, enquanto o certificador, com conhecimento aprofundado do domínio e da aplicação, revisa os cenários BDD quanto à sua conformidade com o comportamento pretendido para o sistema. As especificações resultantes estabelecem as expectativas comportamentais a serem avaliadas.
+A etapa de Especificação Comportamental identifica, a partir das fontes disponíveis, os requisitos relevantes para a migração e expressa os critérios de aceitação selecionados como cenários BDD. O \textit{recoverer} utiliza os conhecimentos obtidos durante a Compreensão de Programas para interpretar os requisitos, enquanto o certificador, com conhecimento aprofundado do domínio e da aplicação, revisa os cenários BDD quanto à sua conformidade com o comportamento pretendido para o sistema.
 
 Por fim, o Estabelecimento da \textit{Ground Truth} Comportamental envolve a implementação e a execução dos testes desses cenários no sistema legado. Os resultados observados são comparados aos critérios de aceitação especificados, e eventuais discrepâncias são investigadas. Essa atividade se apoia nos princípios de caracterização de sistemas legados discutidos por Feathers~\cite{Feathers2004}, que enfatizam a compreensão do comportamento existente antes de modificar a implementação.
 
@@ -41,7 +39,7 @@ A metodologia torna essa atividade preliminar de compreensão uma etapa explíci
 
 Nesse sentido, é importante que um sistema possua ferramentas de documentação disponíveis que possam ajudar a formar esses modelos de conhecimento como o \textit{program model} e o \textit{situation model} a partir de abordagens conhecidas como \textit{top-down}, como diagramas de arquitetura, diagramas de execução e, no nosso caso, artigos, e de abordagens \textit{bottom-up}, que abrangem código-fonte, grafos de chamadas e grafos de dependência. Para auxiliar esse processo, podem ser utilizadas ferramentas como Doxygen e Graphviz para a obtenção de visões estáticas da implementação, além do \texttt{rqt\_graph} e dos mecanismos de observação disponíveis no ROS CLI para investigar a comunicação entre os componentes durante a execução do sistema.
 
-O objetivo desta etapa é estabelecer o conhecimento contextual necessário para interpretar as evidências das etapas posteriores da migração. As informações estruturais ajudam a explicar como a implementação está organizada, enquanto as informações de execução revelam como os elementos do sistema se comunicam durante sua operação. Em conjunto com a documentação e o conhecimento do domínio, essas observações apoiam a especificação do comportamento legado e permanecem disponíveis para a interpretação posterior das entidades e dos componentes de implementação associados a esse comportamento. Os artefatos esperados desta etapa compreendem
+As informações estruturais ajudam a explicar como a implementação está organizada, enquanto as informações de execução revelam como os elementos do sistema se comunicam durante sua operação. Em conjunto com a documentação e o conhecimento do domínio, essas observações apoiam a especificação do comportamento legado e permanecem disponíveis para a interpretação posterior das entidades e dos componentes de implementação associados a esse comportamento. Os artefatos esperados desta etapa compreendem
 visões estáticas e dinâmicas da implementação legada, complementadas pelas informações recuperadas da documentação do sistema. Esses artefatos são necessários para a especificação comportamental e para a posterior identificação das realizações dos comportamentos.
 
 
@@ -155,7 +153,7 @@ O procedimento compreende quatro atividades:
 
 
     
-    \item \textbf{Localizar as realizações na implementação legada:} Relacionar as interfaces identificadas ao grafo computacional ROS, aos arquivos de inicialização e ao código-fonte, identificando os nós e as entidades envolvidas na realização dos comportamentos. A identificação das entidades pode ser complementada pela execução individual dos cenários BDD com instrumentação da implementação legada, utilizando as contagens de execução dos métodos para examinar as associações estabelecidas pela análise do código-fonte e das interfaces de comunicação. Quando disponíveis, utilizar evidências de execução e cobertura para complementar a localização de métodos e regiões de código candidatos, distinguindo a participação observada em execuções de testes das associações específicas entre cenários e entidades de implementação. Examinar as responsabilidades dos elementos identificados por meio da inspeção do código. A análise da participação dos métodos pode ser auxiliada por relatórios de cobertura gerados com ferramentas como \texttt{llvm-cov}. A identificação dos métodos exercitados pode utilizar as contagens de execução das funções disponibilizadas pelos relatórios de instrumentação, considerando a granularidade das execuções e dos componentes investigados. As associações obtidas devem respeitar a granularidade dos relatórios, distinguindo a participação observada em execuções de cenários individuais daquela observada em grupos de testes.
+    \item \textbf{Localizar as realizações na implementação legada:} Relacionar as interfaces identificadas ao grafo computacional ROS, aos arquivos de inicialização e ao código-fonte, identificando os nós e as entidades envolvidas na realização dos comportamentos. Examinar suas responsabilidades por meio da inspeção do código. Quando possível, complementar a inspeção com execuções individuais dos cenários BDD no legado instrumentado. Quando disponíveis, usar relatórios de instrumentação e cobertura, como os gerados por \texttt{llvm-cov}, para localizar métodos e regiões de código candidatos e examinar as associações identificadas no código-fonte e nas interfaces. Interpretar as contagens de execução conforme o recorte de cada relatório, distinguindo os métodos exercitados em cenários individuais daqueles observados em grupos de testes.
 
 
     \item \textbf{Caracterizar as responsabilidades
@@ -227,15 +225,14 @@ O procedimento consiste em:
 
 A caracterização das transformações pode ser complementada pela análise de métricas estruturais das entidades envolvidas. Medidas de complexidade ciclomática, complexidade das classes, coesão e acoplamento permitem examinar características da organização interna da implementação e complementar a interpretação das responsabilidades identificadas \cite{McCabe1976,ChidamberKemerer1994}. A análise deve considerar a correspondência entre as entidades examinadas e as definições operacionais das métricas utilizadas, especialmente quando a migração envolve mudanças de linguagem e de decomposição dos componentes. Essas medidas são utilizadas como evidências complementares para caracterizar as transformações, sem pressupor que diferenças numéricas demonstrem, isoladamente, melhorias de qualidade estrutural. Para a análise da complexidade estrutural, pode ser utilizada a ferramenta Lizard, considerando a complexidade ciclomática dos métodos. A complexidade das classes pode ser caracterizada pela métrica \textit{Weighted Methods per Class} (WMC), definida como a soma das complexidades ciclomáticas dos métodos definidos diretamente em cada classe, e pela complexidade ciclomática máxima desses métodos.
 
-O artefato esperado desta etapa é o registro das transformações de migração, que sintetiza as correspondências entre responsabilidades da implementação legada, transformações previstas ou identificadas na implementação de destino e contratos comportamentais associados. As evidências e justificativas são complementadas pela análise de cada transformação. No estudo retrospectivo, esse registro permite caracterizar as mudanças observadas nas implementações, sem pressupor que tenham sido planejadas conforme a abordagem proposta.
+O artefato esperado desta etapa é o registro das transformações de migração. A análise de cada transformação complementa o registro com evidências e justificativas. No estudo retrospectivo, esse registro permite caracterizar as mudanças observadas nas implementações, sem pressupor que tenham sido planejadas conforme a abordagem proposta.
 
 
 \subsection{Implementação}
 
 A Implementação concretiza as transformações
 definidas na etapa de Planejamento das
-Transformações de Migração, produzindo a
-implementação do sistema no ambiente de destino.
+Transformações de Migração.
 
 Seguindo a perspectiva \textit{white-box}
 discutida por Bragagnolo et al.~
