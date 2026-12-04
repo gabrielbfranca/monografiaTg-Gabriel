@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.12.3)  3 DEC 2026 18:14
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.12.3)  4 DEC 2026 00:41
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1854,16 +1854,12 @@ Underfull \hbox (badness 5563) in paragraph at lines 905--905
 \T1/lmr/m/n/10 ins-crito nos tó-pi-cos de
  []
 
-[46]
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-[47
+[46] [47
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.7}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.937 \FloatBarrier
-                   ] Excluding 'comment' comment.
+l.911 
+      ] Excluding 'comment' comment.
 Underfull \hbox (badness 8113) in paragraph at lines 1084--1084
 []|\T1/lmr/m/n/10 BDD03 / BSN-
  []
@@ -1909,52 +1905,52 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.5.8}) ha
                                                   \__shipout_drop_firstpage_...
 l.1096 \FloatBarrier
                     ] Excluding 'comment' comment. Excluding 'comment' comment.
-Underfull \hbox (badness 8113) in paragraph at lines 1226--1226
+Underfull \hbox (badness 8113) in paragraph at lines 1225--1225
 []|\T1/lmr/m/n/10 BDD03 / BSN-
  []
 
 
-Underfull \hbox (badness 1596) in paragraph at lines 1226--1226
+Underfull \hbox (badness 1596) in paragraph at lines 1225--1225
 []|\T1/lmr/m/n/10 Correspondência de lei-tu-ras dos seis
  []
 
 
-Underfull \hbox (badness 1596) in paragraph at lines 1226--1226
+Underfull \hbox (badness 1596) in paragraph at lines 1225--1225
 []|\T1/lmr/m/n/10 Correspondência de lei-tu-ras dos seis
  []
 
 
-Underfull \hbox (badness 8113) in paragraph at lines 1226--1226
+Underfull \hbox (badness 8113) in paragraph at lines 1225--1225
 []|\T1/lmr/m/n/10 BDD04 / BSN-
  []
 
 
-Underfull \hbox (badness 8113) in paragraph at lines 1226--1226
+Underfull \hbox (badness 8113) in paragraph at lines 1225--1225
 []|\T1/lmr/m/n/10 BDD05 / BSN-
  []
 
 
-Underfull \hbox (badness 8113) in paragraph at lines 1226--1226
+Underfull \hbox (badness 8113) in paragraph at lines 1225--1225
 []|\T1/lmr/m/n/10 BDD08 / BSN-
  []
 
 
-Underfull \hbox (badness 8113) in paragraph at lines 1226--1226
+Underfull \hbox (badness 8113) in paragraph at lines 1225--1225
 []|\T1/lmr/m/n/10 BDD09 / BSN-
  []
 
 
-Underfull \hbox (badness 8113) in paragraph at lines 1226--1226
+Underfull \hbox (badness 8113) in paragraph at lines 1225--1225
 []|\T1/lmr/m/n/10 BDD15 / BSN-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1226--1226
+Underfull \hbox (badness 10000) in paragraph at lines 1225--1225
 []|\T1/lmr/m/n/10 Verificação da pu-bli-ca-ção pelo
  []
 
 
-Underfull \hbox (badness 1237) in paragraph at lines 1226--1226
+Underfull \hbox (badness 1237) in paragraph at lines 1225--1225
 \T1/lmtt/m/n/10 SystemMonitor \T1/lmr/m/n/10 e da subs-cri-ção pelo
  []
 
@@ -1962,7 +1958,7 @@ Excluding 'comment' comment. [50
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.9}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1272 
+l.1271 
        ] Excluding 'comment' comment. Excluding 'comment' comment. Excluding 'comment' comment. Excluding 'comment' comment.) [51]
 Cap\'{\i }tulo 6.
 (./tex/6_avaliacao.tex
@@ -2006,34 +2002,34 @@ Underfull \hbox (badness 7631) in paragraph at lines 65--65
 pdfTeX warning (ext4): destination with the same identifier (name{table.6.1}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.84 
+l.87 
      ] [54] Excluding 'comment' comment. Excluding 'comment' comment. Excluding 'comment' comment. [55] [56
 pdfTeX warning (ext4): destination with the same identifier (name{table.6.2}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.300 
-      ] Excluding 'comment' comment. [57
-pdfTeX warning (ext4): destination with the same identifier (name{table.6.3}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.318 
-      ]
-Underfull \hbox (badness 2726) in paragraph at lines 321--321
+l.301 
+      ] Excluding 'comment' comment.
+Underfull \hbox (badness 2726) in paragraph at lines 320--320
 [][][]\T1/lmr/m/n/10 Ponto de en-trada de \T1/lmtt/m/n/10 collector \T1/lmr/m/n/10 no ROS 1: []$\T1/lmtt/m/n/10 https : / / github . com / gabrielbfranca / bsn /
  []
 
 
-Overfull \hbox (42.09303pt too wide) in paragraph at lines 321--322
+Overfull \hbox (42.09303pt too wide) in paragraph at lines 320--321
 \T1/lmtt/m/n/12 Probe\T1/lmr/m/n/12 , ins-tan-ci-ada pelo exe-cu-tá-vel \T1/lmtt/m/n/12 collector\T1/lmr/m/n/12 , foi re-la-ci-o-nada à im-ple-men-ta-ção de \T1/lmtt/m/n/12 SystemMonitor
  []
 
-Excluding 'comment' comment.
-Underfull \hbox (badness 7030) in paragraph at lines 338--338
+[57
+pdfTeX warning (ext4): destination with the same identifier (name{table.6.3}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.321 
+      ] Excluding 'comment' comment.
+Underfull \hbox (badness 7030) in paragraph at lines 337--337
 [][][]\T1/lmr/m/n/10 Tabelas con-so-li-da-das: ROS 1, []$\T1/lmtt/m/n/10 https : / / github . com / gabrielbfranca / bsn / blob / metrics /
  []
 
 
-Overfull \hbox (0.40384pt too wide) in paragraph at lines 409--410
+Overfull \hbox (0.40384pt too wide) in paragraph at lines 408--409
 \T1/lmr/m/n/12 do ROS 2. A classe \T1/lmtt/m/n/12 RosComponent \T1/lmr/m/n/12 herda de \T1/lmtt/m/n/12 LifecycleNode\T1/lmr/m/n/12 , en-quanto \T1/lmtt/m/n/12 LifecycleManager
  []
 
@@ -2041,18 +2037,18 @@ Overfull \hbox (0.40384pt too wide) in paragraph at lines 409--410
 pdfTeX warning (ext4): destination with the same identifier (name{table.6.4}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.410 
+l.409 
       
 pdfTeX warning (ext4): destination with the same identifier (name{table.6.5}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.410 
-      ] [60]
-Overfull \hbox (24.24771pt too wide) in paragraph at lines 417--418
+l.409 
+      ]
+Overfull \hbox (24.24771pt too wide) in paragraph at lines 416--417
 \T1/lmtt/m/n/12 _create _ config _ manager()$ \T1/lmr/m/n/12 e $\T1/lmtt/m/n/12 _create _ publisher _ manager()$\T1/lmr/m/n/12 , de-cla-ra-dos em \T1/lmtt/m/n/12 RosComponent
  []
 
-Excluding 'comment' comment. Excluding 'comment' comment. [61]) [62]
+[60] Excluding 'comment' comment. Excluding 'comment' comment. [61]) [62]
 Cap\'{\i }tulo 7.
 (./tex/7_conclusao.tex [63
 
@@ -2097,13 +2093,13 @@ Package rerunfilecheck Info: File `monografia.brf' has not changed.
 Here is how much of TeX's memory you used:
  35106 strings out of 469494
  682617 string characters out of 5469291
- 1301917 words of memory out of 5000000
+ 1301915 words of memory out of 5000000
  62821 multiletter control sequences out of 15000+600000
  724004 words of font info for 92 fonts, out of 8000000 for 9000
  16 hyphenation exceptions out of 8191
  105i,11n,108p,2537b,1249s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </home/gabri/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1000.600pk> </home/gabri/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm2074.600pk></usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx8.pfb></usr/share/texmf/fonts/type1/public/lm/lmbxi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr7.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmri12.pfb></usr/share/texmf/fonts/type1/public/lm/lmri8.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtk10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt12.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt8.pfb>
-Output written on monografia.pdf (79 pages, 1442562 bytes).
+Output written on monografia.pdf (79 pages, 1442052 bytes).
 PDF statistics:
  1319 PDF objects out of 1440 (max. 8388607)
  1137 compressed objects within 12 object streams

@@ -434,7 +434,6 @@ INPUT ./tex/dedicatoria.tex
 INPUT ./tex/dedicatoria.tex
 INPUT ./tex/dedicatoria.tex
 INPUT tex/dedicatoria.tex
-INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmri12.tfm
 INPUT ./tex/agradecimentos.tex
 INPUT ./tex/agradecimentos.tex
 INPUT ./tex/agradecimentos.tex
@@ -445,6 +444,7 @@ INPUT ./tex/resumo.tex
 INPUT ./tex/resumo.tex
 INPUT ./tex/resumo.tex
 INPUT tex/resumo.tex
+INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmri12.tfm
 INPUT ./tex/abstract.tex
 INPUT ./tex/abstract.tex
 INPUT ./tex/abstract.tex

@@ -870,7 +870,7 @@ A reconstrução utiliza os resultados os resultados preservados no repositório
 
 Os cenários BDD apresentados na etapa de Especificação Comportamental possuem definições de passos que preparam as condições de execução e observam o comportamento da BSN por meio das interfaces ROS. Neste trabalho, as execuções foram realizadas utilizando as infraestruturas de testes disponíveis nas duas plataformas. O ROS~1 utiliza \texttt{pytest-bdd} integrado ao \texttt{rostest}, enquanto o ROS~2 utiliza \texttt{pytest-bdd} integrado ao \texttt{launch\_testing}. Os arquivos de inicialização do ROS~1 e os executores de teste do ROS~2 permitem executar os grupos de cenários separadamente, com a inicialização dos componentes necessários a cada grupo. Os relatórios internos dos executores registram os resultados por caso BDD, e os procedimentos de replicação estão disponíveis nos repositórios experimentais da BSN~\cite{BSN_ROS1_EXPERIMENTOS,BSN_ROS2_EXPERIMENTOS}.
 
-As execuções foram organizadas segundo duas finalidades. As execuções sem instrumentação de cobertura forneceram as evidências utilizadas na comparação comportamental. As execuções instrumentadas da amostra selecionada, da suíte BDD e dos testes de pacotes permitiram caracterizar a abrangência estrutural dos testes nas duas implementações.
+As execuções dos testes propõe comparar o comportamento entre as implementações e obter métricas de cobertura de código. Para a análise de cobertura, foram consideradas execuções instrumentadas da amostra selecionada, da suíte BDD e dos testes de pacotes.
 
 % Preparação ROS 1: metrics + pytest-bdd; procedimentos em https://github.com/gabrielbfranca/bsn/blob/4157025a4647bc2a47b83ad0a8432798f110f218/README.md
 % Preparação ROS 2: integração metrics + unit_tests em 4efc19bf1f8ba2c331e0457e469bb1f54af4b36b; referência em 9c7a955a287320a49717a63f4093c5284e528f67; reexecução em 6dc0b4eaa9eae05efef04734ff92f0ea86a4c54f.
@@ -1200,7 +1200,6 @@ campanhas_traces/ros2_20261025T054442Z_l7kfhjkk/manifest.json
 Os três casos parametrizados acima são aprovados. Os outros três casos do XML não pertencem à amostra de BDD15. A interpretação das aprovações considera a implementação do passo system_log_subscribes_to_collector_topic, em features/steps/test_managing_system.py, no branch campanhas/traces-features-2026-10-21 de https://github.com/richardjlv/bsn2.
 \end{comment}
 
-No ROS~2, dois casos de BDD03 foram reexecutados devido à insuficiência das janelas de captura da execução de referência. Essas reexecuções complementam as evidências da amostra, sem ampliar a quantidade de casos investigados.
 
 \begin{table}[htbp]
 \centering

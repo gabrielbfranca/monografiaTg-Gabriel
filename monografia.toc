@@ -63,10 +63,10 @@
 \contentsline {section}{\numberline {6.1}RQ1 -- Aplicabilidade e Limitações}{52}{section.6.1}%
 \contentsline {paragraph}{C1 -- Viabilidade das atividades.}{52}{section*.20}%
 \contentsline {paragraph}{C2 -- Utilidade dos artefatos e resultados.}{52}{section*.21}%
-\contentsline {paragraph}{C3 -- Limitações identificadas.}{54}{section*.22}%
+\contentsline {paragraph}{C3 -- Limitações identificadas.}{53}{section*.22}%
 \contentsline {paragraph}{Síntese da RQ1.}{54}{section*.23}%
 \contentsline {section}{\numberline {6.2}RQ2 -- Preservação Comportamental}{54}{section.6.2}%
-\contentsline {paragraph}{Correspondência entre os contratos.}{55}{section*.24}%
+\contentsline {paragraph}{Correspondência entre os contratos.}{54}{section*.24}%
 \contentsline {paragraph}{Alcance das evidências de preservação.}{55}{section*.25}%
 \contentsline {paragraph}{Abrangência estrutural dos testes comportamentais.}{55}{section*.26}%
 \contentsline {paragraph}{Limitações da comparação.}{55}{section*.27}%
