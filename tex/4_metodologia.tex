@@ -1,11 +1,11 @@
 \label{cap:metodologia}
 \label{sec:visão-geral}
 
-Este trabalho adota uma abordagem empírica tendo como estudo de caso a migração da Self-Adaptive Body Sensor Network (SA-BSN) de ROS 1 Melodic, implementada em C++, para ROS 2 Jazzy, implementada em Python. O processo concentra-se na compreensão e sistematização do processo de migração, considerando as atividades realizadas, as decisões técnicas adotadas, os artefatos produzidos durante a evolução do sistema e os artefatos criados para refinar a sistematização posterior.
+Este trabalho adota uma abordagem empírica tendo como estudo de caso a migração da BSN de ROS 1 Melodic, implementada em C++, para ROS 2 Jazzy, implementada em Python. O processo concentra-se na compreensão e sistematização do processo de migração, considerando as atividades realizadas, as decisões técnicas adotadas, os artefatos produzidos durante a evolução do sistema e os artefatos criados para refinar a sistematização posterior.
 
 Assim, busca-se reconstruir o processo a partir das evidências disponíveis, identificando as atividades executadas e os critérios que fundamentaram as decisões de migração. A reconstrução considera os artefatos de desenvolvimento, incluindo código-fonte, especificações de requisitos, testes e histórico de implementação.
 
-A sistematização do processo toma como referência uma abordagem orientada à preservação de comportamento no estabelecimento de uma \textit{ground truth} comportamental do sistema legado e na migração para ROS 2. A primeira fase começa com a obtenção de conhecimento descrito sobre o sistema, a especificação dos comportamentos relevantes e a \textit{ground truth} comportamental. A segunda fase abrange a identificação das realizações desses comportamentos, a análise das transformações necessárias, a implementação no ambiente de destino e a validação dos comportamentos.
+A sistematização do processo toma como referência uma abordagem orientada à preservação de comportamento no estabelecimento de uma \textit{Ground Truth} comportamental do sistema legado e na migração para ROS 2. A primeira fase começa com a obtenção de conhecimento descrito sobre o sistema, a especificação dos comportamentos relevantes e a \textit{Ground Truth} comportamental. A segunda fase abrange a identificação das realizações desses comportamentos, a análise das transformações necessárias, a implementação no ambiente de destino e a validação dos comportamentos.
 
 \begin{figure}[htbp]
     \centering
@@ -19,25 +19,25 @@ A Figura~\ref{fig:metodologia} apresenta a organização geral da abordagem e su
 \section{Fase de \textit{Ground Truth} Comportamental}
 \label{sec:fase-ground-truth}
 
-A noção de recuperação de \textit{ground truth} adotada neste trabalho é inspirada no \textit{framework} proposto por Garcia et al.~\cite{GarciaKMD12}. Na abordagem desses autores, uma recuperação arquitetural autoritativa torna-se uma recuperação de \textit{ground truth} quando sua representação é examinada e certificada por um colaborador de longa data que possui conhecimento substancial da arquitetura do sistema.
+O estabelecimento de uma \textit{Ground Truth} comportamental neste trabalho é inspirado no \textit{framework} proposto por Garcia et al.~\cite{GarciaKMD12}. Na abordagem desses autores, uma recuperação arquitetural autoritativa torna-se uma recuperação de \textit{ground truth} quando sua representação é examinada e certificada por um colaborador de longa data que possui conhecimento substancial da arquitetura do sistema.
 
 A metodologia adapta o procedimento de recuperação, avaliação e certificação por especialista para estabelecer uma \textit{Ground Truth} comportamental orientada por requisitos. Diferentemente de Garcia et al., cujo objetivo é recuperar elementos arquiteturais e suas relações com entidades de implementação, nosso objetivo é identificar os comportamentos esperados relevantes à migração e estabelecer como eles se manifestam no sistema legado.
 
 O processo proposto adapta os papéis do \textit{recoverer}, que coleta e interpreta evidências do sistema, formula especificações comportamentais e investiga sua execução na implementação legada, e do \textit{certifier}, que é um colaborador com conhecimento do domínio e da aplicação que revisa a interpretação dos requisitos e a \textit{Ground Truth} comportamental resultante. Essa revisão auxilia na identificação de ambiguidades, discrepâncias e conhecimentos específicos do sistema que não estejam adequadamente representados nos artefatos disponíveis.
 
-Com base nesses princípios, a fase de \textit{Ground Truth} Comportamental é organizada nas etapas de Compreensão do Programa (\textit{Program Comprehension}), Especificação Comportamental (\textit{Behavioral Specification}) e \textit{Ground Truth} Comportamental (\textit{Behavioral Ground-Truth}).
+Com base nesses princípios, a fase de \textit{Ground Truth} Comportamental é organizada nas etapas de Compreensão de Programas (\textit{Program Comprehension}), Especificação Comportamental (\textit{Behavioral Specification}) e Estabelecimento da \textit{Ground Truth} Comportamental (\textit{Behavioral Ground-Truth}).
 
-A etapa de Compreensão do Programa fornece ao \textit{recoverer} conhecimentos estruturais, de execução e da aplicação da implementação legada. Esse conhecimento apoia a interpretação dos requisitos e a investigação do comportamento observável do sistema. Ele também permanece disponível para análises posteriores da implementação durante a fase de migração.
+A etapa de Compreensão de Programas fornece ao \textit{recoverer} conhecimentos estruturais, de execução e da aplicação da implementação legada. Esse conhecimento apoia a interpretação dos requisitos e a investigação do comportamento observável do sistema. Ele também permanece disponível para análises posteriores da implementação durante a fase de migração.
 
-A etapa de Especificação Comportamental identifica, a partir das fontes disponíveis, os requisitos relevantes para a migração e expressa os critérios de aceitação selecionados como cenários BDD. O \textit{rec} utiliza os conhecimentos obtidos durante a Compreensão do Programa para interpretar os requisitos, enquanto o certificador, com conhecimento aprofundado do domínio e da aplicação, revisa os cenários BDD quanto à sua conformidade com o comportamento pretendido para o sistema. As especificações resultantes estabelecem as expectativas comportamentais a serem avaliadas.
+A etapa de Especificação Comportamental identifica, a partir das fontes disponíveis, os requisitos relevantes para a migração e expressa os critérios de aceitação selecionados como cenários BDD. O \textit{recoverer} utiliza os conhecimentos obtidos durante a Compreensão de Programas para interpretar os requisitos, enquanto o certificador, com conhecimento aprofundado do domínio e da aplicação, revisa os cenários BDD quanto à sua conformidade com o comportamento pretendido para o sistema. As especificações resultantes estabelecem as expectativas comportamentais a serem avaliadas.
 
-Por fim, a etapa da \textit{Ground Truth} Comportamental implementa e executa os cenários no sistema legado. Os resultados observados são comparados aos critérios de aceitação especificados, e eventuais discrepâncias são investigadas. Essa atividade se apoia nos princípios de caracterização de sistemas legados discutidos por Feathers~\cite{Feathers2004}, que enfatizam a compreensão do comportamento existente antes de modificar a implementação.
+Por fim, o Estabelecimento da \textit{Ground Truth} Comportamental envolve a implementação e a execução dos testes desses cenários no sistema legado. Os resultados observados são comparados aos critérios de aceitação especificados, e eventuais discrepâncias são investigadas. Essa atividade se apoia nos princípios de caracterização de sistemas legados discutidos por Feathers~\cite{Feathers2004}, que enfatizam a compreensão do comportamento existente antes de modificar a implementação.
 
 
 \subsection{Compreensão de Programas}
 
 
-A metodologia torna essa atividade preliminar de compreensão uma etapa explícita. Antes que as propriedades comportamentais possam ser identificadas para migração e que sua realização na implementação possa ser analisada, o \textit{recoverer} deve adquirir conhecimento suficiente sobre a organização e a execução do sistema legado. A Compreensão de Programas combina, portanto, conhecimento existente sobre o sistema com observações estruturais e de execução, apoiando a compreensão progressiva da implementação pelo \textit{Recoverer}.
+A metodologia torna essa atividade preliminar de compreensão uma etapa explícita. Antes que as propriedades comportamentais possam ser identificadas para migração e que sua realização na implementação possa ser analisada, o \textit{recoverer} deve adquirir conhecimento suficiente sobre a organização e a execução do sistema legado. A Compreensão de Programas combina, portanto, conhecimento existente sobre o sistema com observações estruturais e de execução, apoiando a compreensão progressiva da implementação pelo \textit{recoverer}.
 
 Nesse sentido, é importante que um sistema possua ferramentas de documentação disponíveis que possam ajudar a formar esses modelos de conhecimento como o \textit{program model} e o \textit{situation model} a partir de abordagens conhecidas como \textit{top-down}, como diagramas de arquitetura, diagramas de execução e, no nosso caso, artigos, e de abordagens \textit{bottom-up}, que abrangem código-fonte, grafos de chamadas e grafos de dependência. Para auxiliar esse processo, podem ser utilizadas ferramentas como Doxygen e Graphviz para a obtenção de visões estáticas da implementação, além do \texttt{rqt\_graph} e dos mecanismos de observação disponíveis no ROS CLI para investigar a comunicação entre os componentes durante a execução do sistema.
 
@@ -96,7 +96,7 @@ O procedimento consiste em:
 
     \item \textbf{Preparar e executar os testes comportamentais:}
 
-    Implementar as definições de \textit{steps} dos cenários BDD, incluindo as condições iniciais, os estímulos e as asserções necessárias para verificar os critérios de aceitação. A execução deve considerar as interfaces e os mecanismos disponíveis no ROS 1, podendo utilizar dados simulados, configurações de inicialização e registros de execução. Testes unitários, de integração e de caracterização podem complementar os cenários BDD na investigação de comportamentos específicos da implementação legada. A automação dos cenários BDD pode utilizar ferramentas como \texttt{behave} e \texttt{pytest-bdd}, associadas aos mecanismos de inicialização, execução e observação disponíveis no ROS~1.
+    Implementar as definições de passos dos cenários BDD, incluindo as condições iniciais, os estímulos e as asserções necessárias para verificar os critérios de aceitação. A execução deve considerar as interfaces e os mecanismos disponíveis no ROS 1, podendo utilizar dados simulados, configurações de inicialização e registros de execução. Testes unitários, de integração e de caracterização podem complementar os cenários BDD na investigação de comportamentos específicos da implementação legada. A automação dos cenários BDD pode utilizar ferramentas como \texttt{behave} e \texttt{pytest-bdd}, associadas aos mecanismos de inicialização, execução e observação disponíveis no ROS~1.
 
     \item \textbf{Interpretar as evidências comportamentais:}
 
@@ -121,11 +121,11 @@ dos testes, das condições de execução e das evidências obtidas.
 \section{Fase de Migração}
 \label{sec:fase-migracao}
 
-A Fase de Migração utiliza a \textit{Ground Truth} comportamental estabelecida no ROS~1 para orientar a transformação da implementação legada e a preservação dos requisitos selecionados no ROS~2.
+A Fase de Migração utiliza a \textit{Ground Truth} comportamental estabelecida no ROS~1 para orientar a transformação da implementação legada e a verificação dos comportamentos selecionados no ROS~2.
 
 Essa fase adota a perspectiva \textit{white-box} e toma como referência o processo \textit{Horseshoe} discutido por Bragagnolo et al.~\cite{BragagnoloMigration}, que compreende o planejamento, a compreensão dos sistemas de origem e destino, a transformação do conhecimento adquirido e a produção do sistema de destino.
 
-Na abordagem proposta, o planejamento geral delimita os requisitos e o escopo da migração. A Compreensão de Programas, a recuperação da \textit{Ground Truth} Comportamental e a Identificação das Realizações Comportamentais contribuem para a compreensão do sistema de origem. A compreensão do destino é incorporada ao Planejamento das Transformações de Migração, que examina as características do ROS~2 e utiliza o conhecimento recuperado para identificar as transformações necessárias. A Implementação corresponde à produção do sistema de destino.
+Na abordagem proposta, o planejamento geral delimita os requisitos e o escopo da migração. A Compreensão de Programas, o Estabelecimento da \textit{Ground Truth} Comportamental e a Identificação das Realizações dos Comportamentos contribuem para a compreensão do sistema de origem. A compreensão do destino é incorporada ao Planejamento das Transformações de Migração, que examina as características do ROS~2 e utiliza o conhecimento recuperado para identificar as transformações necessárias. A Implementação corresponde à produção do sistema de destino.
 
 
 A Validação Comportamental complementa o processo ao confrontar a referência estabelecida no ROS 1 com os comportamentos observados na implementação migrada, considerando os contratos comportamentais selecionados.
@@ -140,7 +140,7 @@ O que diferencia a nossa abordagem é a integração entre especificações BDD,
 \label{sec:identificacao-realizacoes-comportamentos}
 
 
-A identificação das realizações dos comportamentos busca relacionar os cenários BDD às entidades da implementação legada responsáveis por sua realização. A etapa parte da compreensão da implementação de origem, característica das abordagens \textit{white-box} de migração discutidas por Bragagnolo et al.~\cite{BragagnoloMigration}. A ideia é estabelecer relações rastreáveis entre os comportamentos especificados anteriormente, as entidades de implementação e suas respectivas responsabilidades, entendidas como atribuições funcionais ou operacionais desempenhadas por essas entidades, a fim de orientar a delimitação do escopo de investigação para o planejamento das transformações.
+A etapa de Identificação das Realizações dos Comportamentos (\textit{Analyze Behavioral Realizations} na Figura~\ref{fig:metodologia}) busca relacionar os cenários BDD às entidades da implementação legada responsáveis por sua realização. A etapa parte da compreensão da implementação de origem, característica das abordagens \textit{white-box} de migração discutidas por Bragagnolo et al.~\cite{BragagnoloMigration}. A ideia é estabelecer relações rastreáveis entre os comportamentos especificados anteriormente, as entidades de implementação e suas respectivas responsabilidades, entendidas como atribuições funcionais ou operacionais desempenhadas por essas entidades, a fim de orientar a delimitação do escopo de investigação para o planejamento das transformações.
 
 A análise do código legado como apoio à migração também é observada em Buchgeher et al.~\cite{BUCHGEHER2022276}, que utilizam análise estática para identificar variáveis, funções e instâncias relevantes à construção de modelos de informação para uma nova infraestrutura de comunicação. Nesta proposta, a investigação é orientada pelos requisitos e cenários BDD estabelecidos anteriormente, buscando identificar as entidades de implementação envolvidas na realização dos comportamentos selecionados.
 
@@ -172,7 +172,7 @@ O procedimento compreende quatro atividades:
     tecnológico. 
 
     \item \textbf{Consolidar o mapeamento e
-    delimitar o escopo de transformação:} Construir um \textit{Scenario Realization Mapping}, uma documentação que relacione os cenários BDD às entidades de código, aos componentes ROS, às interfaces de comunicação e às responsabilidades identificadas. A partir do mapeamento, selecionar as responsabilidades a serem aprofundadas no planejamento das transformações, considerando sua contribuição para a realização dos comportamentos selecionados e suas dependências em relação ao contexto tecnológico da implementação legada.
+    delimitar o escopo de transformação:} Construir um mapeamento das realizações dos cenários (\textit{Scenario Realization Mapping}) que relacione os cenários BDD às entidades de código, aos componentes ROS, às interfaces de comunicação e às responsabilidades identificadas. A partir do mapeamento, selecionar as responsabilidades a serem aprofundadas no planejamento das transformações, considerando sua contribuição para a realização dos comportamentos selecionados e suas dependências em relação ao contexto tecnológico da implementação legada.
 
 \end{enumerate}
 
@@ -182,10 +182,10 @@ O procedimento compreende quatro atividades:
 O Planejamento das Transformações de Migração utiliza as responsabilidades delimitadas na etapa anterior para examinar como suas realizações devem ser tratadas diante da substituição do \textit{framework} ROS 1 pelo ROS 2. O procedimento sistematiza a relação entre o conhecimento recuperado da implementação legada e as características da plataforma de destino, em consonância com a compreensão do sistema de origem e o planejamento de mudanças discutidos por Bragagnolo et al.~\cite{BragagnoloMigration}.
 
 
-A análise considera os princípios associados ao \textit{system context} discutidos por Garcia et al.~\cite{GarciaKMD12}, examinando como serviços de comunicação, gerenciamento de nós, configuração e execução influenciam a realização das responsabilidades identificadas. A relevância dessas dependências também é observada em Buchgeher et al.~\cite{BUCHGEHER2022276}, que descrevem a migração de uma infraestrutura proprietária de comunicação para OPC UA, preservando grande parte da camada de controle e adaptando os componentes necessários à sua integração com a nova arquitetura. Nesta etapa, busca-se examinar quais responsabilidades
+A análise considera os princípios associados ao contexto do sistema (\textit{system context}) discutidos por Garcia et al.~\cite{GarciaKMD12}, examinando como serviços de comunicação, gerenciamento de nós, configuração e execução influenciam a realização das responsabilidades identificadas. A relevância dessas dependências também é observada em Buchgeher et al.~\cite{BUCHGEHER2022276}, que descrevem a migração de uma infraestrutura proprietária de comunicação para OPC UA, preservando grande parte da camada de controle e adaptando os componentes necessários à sua integração com a nova arquitetura. Nesta etapa, busca-se examinar quais responsabilidades
 podem manter sua lógica funcional e quais mecanismos precisam ser adaptados, reorganizados ou ampliados diante das características do ROS 2.
 
-Nesse contexto, é possível avaliar a adaptação do \textit{System context} relacionado à mudança de framework, a refatoração interna motivada por melhorias de qualidade, como modularidade e testabilidade, e a evolução funcional que amplia a capacidade do sistema. Na BSN, por exemplo, a reorganização do processamento e da classificação de risco pode ser analisada como refatoração interna, enquanto a adoção de nós com ciclo de vida gerenciado envolve diretamente recursos do ROS 2. A ampliação do monitoramento por eventos, por sua vez, deve ser examinada como uma evolução das responsabilidades de observação, e não como consequência obrigatória da plataforma.
+Nesse contexto, é possível avaliar a adaptação tecnológica à plataforma de destino, a reorganização interna motivada por objetivos como modularidade e testabilidade, e a evolução funcional que amplia a capacidade do sistema. Na BSN, por exemplo, a reorganização do processamento e da classificação de risco pode ser analisada como reorganização interna, enquanto a adoção de nós com ciclo de vida gerenciado envolve diretamente recursos do ROS 2. A ampliação do monitoramento por eventos, por sua vez, deve ser examinada como uma evolução das responsabilidades de observação, e não como consequência obrigatória da plataforma.
 
 O procedimento consiste em:
 
@@ -215,8 +215,8 @@ O procedimento consiste em:
     comportamentos adicionais introduzidos
     durante a migração.
 
-    As associações são consolidadas em um
-    \textit{Migration Transformation Record},
+    As associações são consolidadas em um registro das transformações de migração
+    (\textit{Migration Transformation Record}),
     relacionando as responsabilidades de
     origem, as realizações no ROS~2,
     o tratamento identificado e os
@@ -227,7 +227,7 @@ O procedimento consiste em:
 
 A caracterização das transformações pode ser complementada pela análise de métricas estruturais das entidades envolvidas. Medidas de complexidade ciclomática, complexidade das classes, coesão e acoplamento permitem examinar características da organização interna da implementação e complementar a interpretação das responsabilidades identificadas \cite{McCabe1976,ChidamberKemerer1994}. A análise deve considerar a correspondência entre as entidades examinadas e as definições operacionais das métricas utilizadas, especialmente quando a migração envolve mudanças de linguagem e de decomposição dos componentes. Essas medidas são utilizadas como evidências complementares para caracterizar as transformações, sem pressupor que diferenças numéricas demonstrem, isoladamente, melhorias de qualidade estrutural. Para a análise da complexidade estrutural, pode ser utilizada a ferramenta Lizard, considerando a complexidade ciclomática dos métodos. A complexidade das classes pode ser caracterizada pela métrica \textit{Weighted Methods per Class} (WMC), definida como a soma das complexidades ciclomáticas dos métodos definidos diretamente em cada classe, e pela complexidade ciclomática máxima desses métodos.
 
-O artefato esperado desta etapa é o \textit{Migration Transformation Record}, que sintetiza as correspondências entre responsabilidades da implementação legada, transformações previstas ou identificadas na implementação de destino e contratos comportamentais associados. As evidências e justificativas são complementadas pela análise de cada transformação. No estudo retrospectivo, esse registro permite caracterizar as mudanças observadas nas implementações, sem pressupor que tenham sido planejadas conforme a abordagem proposta.
+O artefato esperado desta etapa é o registro das transformações de migração, que sintetiza as correspondências entre responsabilidades da implementação legada, transformações previstas ou identificadas na implementação de destino e contratos comportamentais associados. As evidências e justificativas são complementadas pela análise de cada transformação. No estudo retrospectivo, esse registro permite caracterizar as mudanças observadas nas implementações, sem pressupor que tenham sido planejadas conforme a abordagem proposta.
 
 
 \subsection{Implementação}

@@ -8,7 +8,7 @@ O processo de compreensão anteriormente aplicado à BSN por Couto~\cite{tgsamue
 
 Para apoiar essa investigação, Couto construiu visões estáticas e dinâmicas complementares da BSN. A visão estática expõe relações de implementação, como hierarquias de classes, composições, implementações de interfaces, chamadas de métodos e dependências. Na BSN, essa visão foi obtida a partir do código-fonte utilizando Doxygen e sua integração com Graphviz~\cite{tgsamuelcouto}.
 
-Sob essa perspectiva, é possível examinar o funcionamento de alguns dos principais componentes da BSN ligados ao módulo \textit{target system}. A Figura~\ref{fig:sensor} apresenta o grafo de chamadas do componente Sensor, gerado com Graphviz, em que podemos identificar interações entre os métodos. Ao iniciar sua execução com \texttt{run}, a instância de um sensor chama uma série de métodos associados à comunicação com a parte adaptativa do sistema, como \textit{sendEnergyStatus}, \textit{sendStatus} e \textit{sendEvent}; ao gerenciamento de energia, como \textit{recharge} e \textit{generate}; e ao fluxo de coleta, processamento e transferência de dados para o Bodyhub, composto por \textit{collect}, \textit{process} e \textit{transfer}.
+Sob essa perspectiva, é possível examinar o funcionamento de alguns dos principais componentes da BSN do sistema gerenciado. A Figura~\ref{fig:sensor} apresenta o grafo de chamadas do componente Sensor, gerado com Graphviz, em que podemos identificar interações entre os métodos. Ao iniciar sua execução com \texttt{run}, a instância de um sensor chama uma série de métodos associados à comunicação com a parte adaptativa do sistema, como \textit{sendEnergyStatus}, \textit{sendStatus} e \textit{sendEvent}; ao gerenciamento de energia, como \textit{recharge} e \textit{generate}; e ao fluxo de coleta, processamento e transferência de dados para o CentralHub, composto por \textit{collect}, \textit{process} e \textit{transfer}.
 
 \begin{figure}[H]
     \centering
@@ -37,12 +37,12 @@ Essa visão fornece evidências de execução que não são diretamente observá
     \label{fig:graviz}
 \end{figure}
 
-A visão estática contribui com evidências sobre a estrutura de implementação e suas dependências, enquanto a visão dinâmica contribui com evidências sobre a comunicação entre nós ROS em tempo de execução. Essas observações são interpretadas em conjunto com a documentação existente e o conhecimento do domínio para aprimorar a compreensão que o \textit{recoverer} tem do sistema legado. Esse conhecimento apoia a Especificação Comportamental, na qual ajuda a mapear propriedades existentes no contexto da BSN em execução, e permanece disponível durante a Identificação das Realizações Comportamentais, na qual evidências de implementação específicas dos cenários são posteriormente interpretadas em termos de componentes e responsabilidades do sistema.
+A visão estática contribui com evidências sobre a estrutura de implementação e suas dependências, enquanto a visão dinâmica contribui com evidências sobre a comunicação entre nós ROS em tempo de execução. Essas observações são interpretadas em conjunto com a documentação existente e o conhecimento do domínio para aprimorar a compreensão que o \textit{recoverer} tem do sistema legado. Esse conhecimento apoia a Especificação Comportamental, na qual ajuda a mapear propriedades existentes no contexto da BSN em execução, e permanece disponível durante a Identificação das Realizações dos Comportamentos, na qual evidências de implementação específicas dos cenários são posteriormente interpretadas em termos de componentes e responsabilidades do sistema.
 
 \section{Especificação Comportamental na BSN}
 \label{sec:resultados-especificacao-bsn}
 
-A Especificação Comportamental da BSN foi reconstruída a partir das propriedades do sistema descritas por Rodrigues et al.~\cite{Rodrigues_2018}, dos cenários BDD disponíveis para a implementação legada em ROS~1, do aprimoramento e da documentação de sua organização e rastreabilidade no repositório de BSN\_TRACES~\cite{Viana}. O objetivo desta análise é identificar os comportamentos selecionados e apresentar como suas expectativas foram expressas em cenários Gherkin. A análise considera os artefatos do repositório \texttt{richardjlv/bsn\_} \cite{BSN_ROS1_BDD}.
+A Especificação Comportamental da BSN foi reconstruída a partir das propriedades do sistema descritas por Rodrigues et al.~\cite{Rodrigues_2018}, dos cenários BDD disponíveis para a implementação legada em ROS~1, do aprimoramento e da documentação de sua organização e rastreabilidade no repositório de \texttt{bsn\_traces}~\cite{Viana}. O objetivo desta análise é identificar os comportamentos selecionados e apresentar como suas expectativas foram expressas em cenários Gherkin. A análise considera os artefatos do repositório \texttt{richardjlv/bsn\_} \cite{BSN_ROS1_BDD}.
 
 \paragraph{Origem e delimitação dos comportamentos:}
 
@@ -70,7 +70,7 @@ Base para BSN-P03. O cenário especifica a detecção de emergência
 após uma leitura de alto risco, respeitando o limite de 250 ms.
 Inclui uma variante sob carga elevada. \\
 
-P8 --- coleta no sensor seguida de persistência eventual no BodyHub &
+P8 --- coleta no sensor seguida de persistência eventual no CentralHub &
 Base para BSN-P08. Os cenários especificam a persistência
 das leituras coletadas, considerando situações nominais
 e de falha de armazenamento. \\
@@ -81,7 +81,7 @@ Antecedente de BSN-P09. O cenário de classificação de alto
 risco representa um recorte dessa propriedade, embora
 conserve o identificador histórico P08 em seu título. \\
 
-P10 --- processamento no BodyHub seguido de detecção eventual
+P10 --- processamento no CentralHub seguido de detecção eventual
 de um novo estado de saúde &
 Base para BSN-P10. Os cenários especificam a disponibilização
 do estado de saúde do paciente e uma variante na qual
@@ -104,7 +104,7 @@ Mapeamento das propriedades de \cite{Rodrigues_2018}.
 
 \paragraph{Cenários BDD recuperados.}
 
-O levantamento apresentado no repositório~\cite{Viana} organiza a suíte em oito famílias de arquivos \texttt{.feature} e cataloga 24 definições de cenários, identificadas documentalmente como \texttt{BDD01}--\texttt{BDD24}, além de quinze critérios complementares, \texttt{BSN-C01}--\texttt{BSN-C15}.
+O levantamento de \texttt{bsn\_traces}~\cite{Viana} organiza a suíte em oito famílias de arquivos \texttt{.feature} e cataloga 24 definições de cenários, identificadas documentalmente como \texttt{BDD01}--\texttt{BDD24}, além de quinze critérios complementares, \texttt{BSN-C01}--\texttt{BSN-C15}. Os identificadores \texttt{BSN-Pxx} remetem às propriedades de origem.
 
 O requisito temporal de emergência está representado no arquivo \texttt{BSN-\allowbreak P03.feature}. O arquivo \texttt{check\_\allowbreak bsn.feature} reúne cenários de recepção e classificação de leituras, o \texttt{data\_\allowbreak persistance.feature} aborda persistência e \texttt{health\_\allowbreak status.feature} especifica o estado de saúde do paciente. Outros arquivos \texttt{.feature} registram contratos de monitoramento, adaptação e comunicação. Em conjunto, esses artefatos documentam expectativas comportamentais para a BSN legada.
 
@@ -249,7 +249,7 @@ Os métodos identificados para a realização de BDD03 foram exercitados durante
 % src/sa-bsn/logging_infrastructure/logger/src/Logger.cpp
 % Definições de passos e cenários: src/sa-bsn/target_system/components/component/test/test_bdd/
 
-O mesmo procedimento de inspeção permitiu identificar entidades associadas aos demais comportamentos. A Tabela~\ref{tab:res-mapeamento-bdd} relaciona os cenários às entidades identificadas e às responsabilidades desempenhadas. Essas associações foram estabelecidas pela análise das interfaces e do código-fonte e complementadas pela observação dos métodos exercitados durante a execução individual dos cenários BDD.
+O mesmo procedimento de inspeção permitiu identificar entidades associadas aos demais comportamentos. O mapeamento das realizações dos cenários, apresentado na Tabela~\ref{tab:res-mapeamento-bdd}, relaciona os cenários às entidades identificadas e às responsabilidades desempenhadas. Essas associações foram estabelecidas pela análise das interfaces e do código-fonte e complementadas pela observação dos métodos exercitados durante a execução individual dos cenários BDD.
 
 \begin{table}[htbp]
 \centering
@@ -713,7 +713,7 @@ e Implementação em ROS~2}
 
 A partir das responsabilidades delimitadas na Seção~\ref{subsec:res-identificacao-delimitacao}, foram examinadas suas realizações na implementação ROS~2 da BSN\footnote{\url{https://github.com/rdinizcal/bsn2/tree/data-persistance-testing}}. A reconstrução retrospectiva buscou identificar como essas responsabilidades foram mantidas, adaptadas, reorganizadas ou ampliadas diante das diferenças entre as plataformas.
 
-Foram selecionadas três transformações relacionadas às responsabilidades identificadas no ROS~1: (T1) gerenciamento do ciclo de vida dos nós, (T2) ampliação do monitoramento e (T3) adaptação da comunicação e reorganização funcional. As transformações abrangem adaptações ao \textit{system context}, reorganizações internas e evolução funcional, permitindo caracterizar diferentes mudanças realizadas na implementação migrada.
+Foram selecionadas três transformações relacionadas às responsabilidades identificadas no ROS~1: (T1) gerenciamento do ciclo de vida dos nós, (T2) ampliação do monitoramento e (T3) adaptação da comunicação e reorganização interna. As transformações abrangem adaptação tecnológica, reorganização interna e evolução funcional, permitindo caracterizar diferentes mudanças realizadas na implementação migrada.
 
 
 \subsection{Transformações identificadas}
@@ -723,7 +723,7 @@ Foram selecionadas três transformações relacionadas às responsabilidades ide
 No ROS~1, \texttt{Sensor::body()} e \texttt{CentralHub::body()} utilizam verificações internas de atividade e bateria para controlar a execução de suas operações. No ROS~2, \texttt{Sensor} e \texttt{CentralHub} especializam \texttt{RosComponent}, classe derivada de \texttt{LifecycleNode}, e implementam callbacks como \texttt{on\_configure()}, \texttt{on\_activate()} e \texttt{on\_deactivate()}. O componente \texttt{LifecycleManager} complementa essa infraestrutura ao gerenciar as transições de estado e considerar as condições operacionais dos nós.
 
 
-Essa transformação representa uma adaptação ao modelo de ciclo de vida do ROS~2, acompanhada por uma refatoração das funcionalidades, e é caracterizada como uma adaptação tecnológica do controle de atividade dos componentes ao modelo de ciclo de vida do ROS~2.
+Essa transformação representa uma adaptação ao modelo de ciclo de vida do ROS~2, acompanhada por uma reorganização da implementação, e é caracterizada como uma adaptação tecnológica do controle de atividade dos componentes ao modelo de ciclo de vida do ROS~2.
 
 
 
@@ -732,14 +732,14 @@ Essa transformação representa uma adaptação ao modelo de ciclo de vida do RO
 
 No ROS~1, \texttt{Probe} recebe eventos, estados e informações de energia e os encaminha ao sistema de registro. No ROS~2, \texttt{SystemMonitor} mantém essa responsabilidade e incorpora o acompanhamento do estado operacional dos nós, registrando informações sobre sua ativação, desativação, operações realizadas e estado de recarga.
 
-A implementação faz o monitoramento da comunicação dos nós por meio do recebimento de mensagens de estado e de eventos como \textit{heartbeats}. A implementação incorpora ainda solicitações de consulta ao estado de ciclo de vida dos nós pelo serviço \texttt{GetState}. Quando um nó considerado ativo permanece sem comunicação por um intervalo superior ao limite estabelecido, o monitor prevê a emissão de um aviso. A implementação também faz a publicação periódica dos estados monitorados no tópico \texttt{log\_status}.
+A implementação faz o monitoramento da comunicação dos nós por meio do recebimento de mensagens de estado e de eventos, como os sinais periódicos de atividade (\textit{heartbeats}). A implementação incorpora ainda solicitações de consulta ao estado de ciclo de vida dos nós pelo serviço \texttt{GetState}. Quando um nó considerado ativo permanece sem comunicação por um intervalo superior ao limite estabelecido, o monitor prevê a emissão de um aviso. A implementação também faz a publicação periódica dos estados monitorados no tópico \texttt{log\_status}.
 
 A transformação T2 caracteriza uma evolução funcional da responsabilidade de monitoramento. O encaminhamento das informações permanece associado ao comportamento existente no ROS~1, enquanto a supervisão da atividade dos nós e a detecção da ausência de \textit{heartbeats} constituem funcionalidades adicionais identificadas no ROS~2.
 
 
 
 \paragraph{T3 -- Adaptação da comunicação e
-reorganização funcional.}
+reorganização interna.}
 
 No ROS~1, \textit{Sensor::body()} coordena as operações de coleta, processamento e transferência implementadas pelas classes específicas dos sensores. No ROS~2, \textit{Sensor.run()} delega essas operações ao componente \textit{DataProcessor}. Outras responsabilidades são distribuídas entre \textit{ConfigManager}, \textit{BatteryManager}, \textit{PublisherManager} e \textit{RiskManager}. A Figura~\ref{fig:sensorROS2} apresenta a organização do processamento do sensor na implementação ROS~2.
 
@@ -846,12 +846,12 @@ observável na saída do sistema. \\
 
 
 
-A Tabela~\ref{tab:res-migration-record} constitui o \textit{Migration Transformation Record} reconstruído para a BSN, relacionando as responsabilidades identificadas no ROS~1 às transformações observadas no ROS~2 e aos contratos comportamentais associados.
+A Tabela~\ref{tab:res-migration-record} constitui o registro das transformações de migração reconstruído para a BSN, relacionando as responsabilidades identificadas no ROS~1 às transformações observadas no ROS~2 e aos contratos comportamentais associados.
 
 
 
 
-\section{Estabelecimento da \textit{Ground Truth} e Validação Comportamental da BSN}
+\section{\textit{Ground Truth} Comportamental e Validação da BSN}
 \label{sec:resultados-ground-truth-validacao-bsn}
 \label{sec:aplicacao-ground-truth-bsn}
 \label{sec:resultados-validacao-bsn}
@@ -868,7 +868,7 @@ A reconstrução utiliza os resultados os resultados preservados no repositório
 \subsection{Preparação dos testes e delimitação dos comportamentos}
 \label{subsec:gt-validacao-preparacao}
 
-Os cenários BDD apresentados na etapa de Especificação Comportamental possuem definições de passos que preparam as condições de execução e observam o comportamento da BSN por meio das interfaces ROS. Neste trabalho, as execuções foram realizadas utilizando as infraestruturas de testes disponíveis nas duas plataformas. O ROS~1 utiliza \texttt{pytest-bdd} integrado ao \texttt{rostest}, enquanto o ROS~2 utiliza \texttt{pytest-bdd} integrado ao \texttt{launch\_testing}. Os arquivos de inicialização do ROS~1 e os executores de teste do ROS~2 permitem executar os grupos de cenários separadamente, com a inicialização dos componentes necessários a cada grupo. Os relatórios internos dos executores registram os resultados por caso BDD, e os procedimentos de replicação estão disponíveis nos repositórios experimentais da BSN~\cite{BSN_ROS1_EXPERIMENTOS,BSN_ROS2_EXPERIMENTOS}.
+Os cenários BDD apresentados na etapa de Especificação Comportamental possuem definições de passos que preparam as condições de execução e observam o comportamento da BSN por meio das interfaces ROS. Neste trabalho, as execuções foram realizadas utilizando as infraestruturas de testes disponíveis nas duas plataformas. O ROS~1 utiliza \texttt{pytest-bdd} integrado ao \texttt{rostest}, enquanto o ROS~2 utiliza \texttt{pytest-bdd} integrado ao \texttt{launch\_testing}. Os arquivos de inicialização do ROS~1 e os executores de teste do ROS~2 permitem executar os grupos de cenários separadamente, com a inicialização dos componentes necessários a cada grupo. Os relatórios internos dos executores registram os resultados por caso de teste, e os procedimentos de replicação estão disponíveis nos repositórios experimentais da BSN~\cite{BSN_ROS1_EXPERIMENTOS,BSN_ROS2_EXPERIMENTOS}.
 
 As execuções dos testes propõem comparar o comportamento entre as implementações e obter métricas de cobertura de código. Para a análise de cobertura, foram consideradas execuções instrumentadas da amostra selecionada, da suíte BDD e dos testes de pacotes.
 
@@ -878,7 +878,7 @@ As execuções dos testes propõem comparar o comportamento entre as implementa�
 
 A amostra foi delimitada aos grupos \texttt{check\_bsn} e \texttt{health\_status} e ao cenário BDD15 do grupo \texttt{managing\_system}. Os cenários selecionados abrangem a transmissão de leituras, a propagação de risco, a disponibilização do estado de saúde do paciente, a indisponibilidade do CentralHub e a comunicação entre os componentes de monitoramento e registro. A seleção considera as responsabilidades de implementação associadas às transformações T1, T2 e T3. Em particular, BDD15 investiga as interfaces de encaminhamento dos registros de eventos, estados operacionais e energia, associadas ao \texttt{Probe} no ROS~1 e ao \texttt{SystemMonitor} no ROS~2. A Tabela~\ref{tab:cenarios-amostra-comportamental} apresenta os contratos selecionados.
 
-A amostra compreende seis cenários BDD, totalizando treze casos de teste em cada plataforma devido às parametrizações de BDD03 e BDD15. A execução no ROS~1 constitui a referência para a comparação comportamental com o ROS~2.
+A amostra compreende seis cenários BDD, totalizando treze casos de teste em cada plataforma devido às parametrizações de BDD03 e BDD15. Os critérios de aceitação e as evidências de execução no ROS~1 constituem a referência para a comparação comportamental com o ROS~2.
 
 \begin{table}[htbp]
 \centering
@@ -907,7 +907,7 @@ BDD15 / BSN-C07 & Sistema de registro em execução. & Consulta às interfaces d
 {\footnotesize\textbf{Fonte:} elaboração própria a partir dos cenários BDD da BSN e de seus identificadores documentados~\cite{Viana}.}
 \end{table}
 
-Como exemplo da preparação dos testes no ROS~1, o cenário BDD03, apresentado na Listagem~\ref{lst:bsn-c01-ros1}, foi relacionado ao arquivo \texttt{check\_bsn.feature} e às definições de passos em \texttt{test\_check\_bsn.py}. A verificação utiliza valores capturados nos tópicos do sensor e do CentralHub, comparados pela função \path{count_and_get_matching_elements_with_time}. A Figura~\ref{fig:gt-instrumentacao-bdd03} apresenta a relação entre os artefatos de teste identificados na inspeção. No ROS~2, os executores em \texttt{features/test} inicializam o sistema, verificam a disponibilidade operacional dos nós e acionam as definições de passos em \texttt{features/steps}. Os relatórios internos JUnit/XML registram os resultados por caso BDD, independentemente do resultado do executor externo. O cenário BDD15 é especificado em \texttt{managing\_system.feature} nas duas plataformas e possui três casos parametrizados, correspondentes aos tópicos \texttt{/log\_event}, \texttt{/log\_status} e \texttt{/log\_energy\_status}.
+Como exemplo da preparação dos testes no ROS~1, o cenário BDD03, apresentado na Listagem~\ref{lst:bsn-c01-ros1}, foi relacionado ao arquivo \texttt{check\_bsn.feature} e às definições de passos em \texttt{test\_check\_bsn.py}. A verificação utiliza valores capturados nos tópicos do sensor e do CentralHub, comparados pela função \path{count_and_get_matching_elements_with_time}. A Figura~\ref{fig:gt-instrumentacao-bdd03} apresenta a relação entre os artefatos de teste identificados na inspeção. No ROS~2, os executores em \texttt{features/test} inicializam o sistema, verificam a disponibilidade operacional dos nós e acionam as definições de passos em \texttt{features/steps}. Os relatórios internos JUnit/XML registram os resultados por caso de teste, independentemente do resultado do executor externo. O cenário BDD15 é especificado em \texttt{managing\_system.feature} nas duas plataformas e possui três casos parametrizados, correspondentes aos tópicos \texttt{/log\_event}, \texttt{/log\_status} e \texttt{/log\_energy\_status}.
 
 \begin{figure}[h]
 \centering
@@ -1160,7 +1160,7 @@ A comparação evidencia que a correspondência entre cenários das duas impleme
 % Amostra comportamental atual: seis cenários, treze casos em cada plataforma; somente execuções sem cobertura. Não somar as reexecuções de BDD03 aos treze casos.
 % Fontes atuais e seletores das capturas estão registrados junto à tabela; os blocos históricos não fundamentam os novos valores.
 
-A referência comportamental é constituída pelos resultados observados no ROS~1 para os cenários selecionados. A comparação com o ROS~2 considera as especificações comportamentais e os critérios de verificação apresentados na Tabela~\ref{tab:gt-validacao-oraculos}. Os relatórios internos JUnit/XML registram os resultados das asserções e, quando disponíveis, os valores capturados nas interfaces ROS.
+A referência comportamental reúne os critérios de aceitação dos cenários selecionados e os resultados observados no ROS~1. A comparação com o ROS~2 considera as especificações comportamentais e os critérios de verificação apresentados na Tabela~\ref{tab:gt-validacao-oraculos}. Os relatórios internos JUnit/XML registram os resultados das asserções e, quando disponíveis, os valores capturados nas interfaces ROS.
 
 A Tabela~\ref{tab:gt-validacao-amostra} reúne as evidências de execução dos casos selecionados, apresentando exemplos dos valores observados, a presença ou ausência das saídas investigadas e os resultados das verificações das interfaces de comunicação.
 

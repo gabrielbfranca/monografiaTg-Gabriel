@@ -14,7 +14,7 @@
 \section{Robot Operating System (ROS)} 
 O ROS \cite{ros1} é um framework, amplamente utilizado no desenvolvimento de sistemas robóticos, que reúne um conjunto de bibliotecas, ferramentas e convenções que facilitam a criação de aplicações robóticas modulares e distribuídas. Por meio de uma arquitetura baseada em nós (nodes) e tópicos (topics), o ROS permite a comunicação entre diferentes componentes do sistema, promovendo a reutilização de código e a integração de diversos sensores e atuadores.
 
-No caso do \textit{ROS 2} \cite{ros2}, essa arquitetura foi reformulada para superar limitações da versão anterior, adotando o padrão \textit{DDS (Data Distribution Service)} como base para a comunicação entre processos. Essa mudança garante maior confiabilidade, escalabilidade e suporte a aplicações em tempo real, além de possibilitar o uso de políticas de Qualidade de Serviço (QoS) que permitem ajustar aspectos como latência, persistência e confiabilidade das mensagens. A comunicação no ROS 2 ocorre de forma totalmente distribuída, dispensando a presença de um nó mestre e favorecendo a robustez em sistemas heterogêneos. Nessa arquitetura, os nós permanecem como unidades computacionais fundamentais e podem publicar ou assinar mensagens em tópicos, realizar chamadas de serviços no modelo requisição-resposta, gerenciar o ciclo de vida ou ainda empregar ações para lidar com tarefas de longa duração. Adicionalmente, parâmetros podem ser configurados em tempo de execução, permitindo a adaptação dinâmica do comportamento de um nó, e a execução dessas interações é gerida por um mecanismo de execução denominado executor, responsável por organizar e disparar as funções de retorno de acordo com os eventos que ocorrem. Dessa forma, a arquitetura do ROS 2 fornece uma base flexível, modular e resiliente, capaz de atender às demandas crescentes da robótica moderna. A Figura~\ref{fig:interface} mostra a dinâmica arquitetural de um sistema em ROS.
+No caso do \textit{ROS 2} \cite{ros2}, essa arquitetura foi reformulada para superar limitações da versão anterior, adotando o padrão \textit{DDS (Data Distribution Service)} como base para a comunicação entre processos. Essa mudança garante maior confiabilidade, escalabilidade e suporte a aplicações em tempo real, além de possibilitar o uso de políticas de Qualidade de Serviço (QoS) que permitem ajustar aspectos como latência, persistência e confiabilidade das mensagens. A comunicação no ROS 2 ocorre de forma totalmente distribuída, dispensando a presença de um nó mestre e favorecendo a robustez em sistemas heterogêneos. Nessa arquitetura, os nós permanecem como unidades computacionais fundamentais e podem publicar ou assinar mensagens em tópicos, realizar chamadas de serviços no modelo requisição-resposta, gerenciar o ciclo de vida ou ainda empregar ações para lidar com tarefas de longa duração. Adicionalmente, parâmetros podem ser configurados em tempo de execução, permitindo a adaptação dinâmica do comportamento de um nó, e a execução dessas interações é gerida por um mecanismo de execução denominado executor, responsável por organizar e disparar as funções de retorno (\textit{callbacks}) de acordo com os eventos que ocorrem. Dessa forma, a arquitetura do ROS 2 fornece uma base flexível, modular e resiliente, capaz de atender às demandas crescentes da robótica moderna. A Figura~\ref{fig:interface} mostra a dinâmica arquitetural de um sistema em ROS.
 
 \begin{figure}[H]
 \centering
@@ -56,7 +56,7 @@ contexto do sistema.
 A recuperação inicial é posteriormente refinada
 por meio de um processo de certificação, no qual
 um especialista com conhecimento aprofundado
-do sistema (\textit{certifier}) avalia a adequação
+do sistema, o certificador (\textit{certifier}), avalia a adequação
 da representação recuperada. Esse processo pode
 envolver modificações nos componentes e nas
 relações identificadas, buscando estabelecer
@@ -85,7 +85,7 @@ arquitetural de referência.
 
 \section{Compreensão de Programas}
 
-A compreensão de um sistema de software existente é um pré-requisito necessário para o processo de recuperação de \textit{ground truth} proposto por Garcia et al., que exige que o \textit{recoverer} reúna informações de domínio e de aplicação e extraia informações no nível da implementação antes de interpretar o sistema \cite{GarciaKMD12}. A documentação disponível do sistema pode descrever componentes esperados, conectores, funcionalidades e informações do contexto do sistema, enquanto os artefatos de implementação fornecem evidências sobre relações entre entidades no nível do código.
+A compreensão de um sistema de software existente é um pré-requisito necessário para o processo de recuperação de \textit{ground truth} proposto por Garcia et al., que exige que o responsável pela recuperação (\textit{recoverer}) reúna informações de domínio e de aplicação e extraia informações no nível da implementação antes de interpretar o sistema \cite{GarciaKMD12}. A documentação disponível do sistema pode descrever componentes esperados, conectores, funcionalidades e informações do contexto do sistema, enquanto os artefatos de implementação fornecem evidências sobre relações entre entidades no nível do código.
 
 A \textit{compreensão de programas} diz respeito ao processo pelo qual desenvolvedores adquirem conhecimento sobre um sistema de software existente e constroem representações mentais que relacionam detalhes de implementação a conceitos funcionais e de domínio de nível mais alto~\cite{von,Siegmund}.
 
@@ -102,9 +102,9 @@ O uso de representações visuais também é consistente com a literatura mais a
     O \textit{Behavior-Driven Development} (BDD) permite expressar requisitos comportamentais como cenários estruturados, baseados em exemplos. Farooq et al.~\cite{Farooq2023BDD} revisam aplicações de BDD e descrevem um fluxo de desenvolvimento no qual requisitos ou histórias de usuário são elaborados na forma de cenários comportamentais.
 
     A qualidade dessas especificações também depende de seu vocabulário de domínio, da reutilização de passos e do nível de abstração, conforme investigado por Binamungu et al.~\cite{Binamungu}.
-    Essa abordagem visa diminuir a lacuna entre partes técnicas e não técnicas, definindo o comportamento do sistema em linguagem clara e padronizada. A sintaxe usada segue o padrão \texttt{Given-When-Then} (Dado-Quando-Então).
+    Essa abordagem visa diminuir a lacuna entre partes técnicas e não técnicas, definindo o comportamento do sistema em linguagem clara e padronizada. Neste trabalho, os cenários BDD são escritos na linguagem Gherkin, segundo o padrão \texttt{Given-When-Then} (Dado-Quando-Então).
     
-    A \textit{ground-truth} foi elaborada como um conjunto de cenários, expressos em linguagem natural, que formalizam os requisitos do sistema, seguindo a sintaxe BDD:
+    Os cenários expressam os critérios de aceitação que, junto às evidências de execução no ROS~1, compõem a \textit{Ground Truth} comportamental. A listagem a seguir exemplifica a sintaxe Gherkin.
 
 \begin{lstlisting}[language=Gherkin, basicstyle=\small\ttfamily]
 Scenario: [scenario description]
@@ -132,7 +132,7 @@ Essa caracterização permite documentar respostas e dependências existentes, m
 
 A determinação da correção dos resultados está relacionada ao problema do oráculo de teste (\textit{test oracle problem}), investigado por Barr et al.~\cite{Barr2015}. Um oráculo de teste consiste em um mecanismo ou procedimento que permite avaliar se determinado comportamento observado corresponde ao comportamento esperado. Os autores discutem diferentes fontes de informação para estabelecer oráculos, incluindo especificações, contratos, modelos e conhecimento humano sobre o domínio da aplicação.
 
-Quando os requisitos estão disponíveis, seus critérios de aceitação podem fornecer expectativas para a verificação do comportamento. Entretanto, essas expectativas precisam ser representadas por asserções executáveis capazes de observar as propriedades pretendidas. Uma asserção que verifica apenas parte do comportamento especificado pode produzir um resultado de aprovação sem demonstrar a satisfação integral do requisito.
+Quando os requisitos estão disponíveis, seus critérios de aceitação podem fornecer expectativas para a verificação do comportamento. Entretanto, o teste precisa observar as propriedades pertinentes e aplicar o oráculo por meio de asserções executáveis. Essas asserções expressam as condições que os resultados observados devem satisfazer. Uma asserção que verifica apenas parte do comportamento especificado pode produzir um resultado de aprovação sem demonstrar a satisfação integral do requisito.
 
 Desse modo, a caracterização do comportamento existente e a verificação de sua conformidade com requisitos são atividades complementares. A primeira fornece evidências sobre o funcionamento observado da implementação, enquanto a segunda utiliza oráculos para interpretar essas observações em relação ao comportamento esperado. Essa distinção é relevante para a evolução de sistemas legados, pois permite diferenciar comportamentos que devem ser preservados, discrepâncias conhecidas e observações cuja adequação permanece inconclusiva.
 

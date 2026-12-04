@@ -15,9 +15,9 @@ A arquitetura da BSN, ilustrada na Figura~\ref{fig:arquitetura}, é organizada n
 \end{figure}
 
 \begin{itemize}
-    \item \textbf{Sistema gerenciador}: define e aplica estratégias de autoadaptação com base na confiabilidade do sistema. Inclui o \textit{Strategy Manager}, que estima confiabilidade e custo, e o \textit{Strategy Enactor}, que ajusta a frequência dos componentes conforme as estratégias.
+    \item \textbf{Sistema gerenciador}: define e aplica estratégias de autoadaptação com base na confiabilidade do sistema. Inclui o gerenciador de estratégias (\textit{Strategy Manager}), que estima confiabilidade e custo, e o atuador de estratégias (\textit{Strategy Enactor}), que ajusta a frequência dos componentes conforme as estratégias.
 
-    \item \textbf{Sistema gerenciado}: realiza a coleta de dados dos sensores, como termômetro, oxímetro e eletrocardiograma, e os encaminha ao CentralHub. A interação com o sistema gerenciador ocorre por meio dos componentes \texttt{probe}, responsável pela coleta de informações, e \texttt{param\_adapter}, responsável pela aplicação das adaptações.
+    \item \textbf{Sistema gerenciado} (\textit{target system}): realiza a coleta de dados dos sensores, como termômetro, oxímetro e eletrocardiograma, e os encaminha ao CentralHub, identificado como \textit{Bodyhub} na Figura~\ref{fig:arquitetura}. A interação com o sistema gerenciador ocorre por meio dos componentes \texttt{probe}, responsável pela coleta de informações, e \texttt{param\_adapter}, responsável pela aplicação das adaptações.
 
     \item \textbf{Repositório de conhecimento}: armazena dados e fórmulas para o cálculo da confiabilidade, além dos objetivos do sistema e dos registros de eventos, consumo e adaptação.
 

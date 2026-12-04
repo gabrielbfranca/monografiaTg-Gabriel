@@ -8,7 +8,7 @@
 \contentsline {section}{\numberline {1.4}Objetivos}{2}{section.1.4}%
 \contentsline {section}{\numberline {1.5}Visão geral da abordagem}{3}{section.1.5}%
 \contentsline {subsection}{\numberline {1.5.1}Questões de pesquisa}{4}{subsection.1.5.1}%
-\contentsline {subsection}{\numberline {1.5.2}Contribuições e limitações}{4}{subsection.1.5.2}%
+\contentsline {subsection}{\numberline {1.5.2}Contribuições e limitações}{5}{subsection.1.5.2}%
 \contentsline {subsection}{\numberline {1.5.3}Organização do documento}{5}{subsection.1.5.3}%
 \contentsline {chapter}{\numberline {2}Fundamentação teórica}{6}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Robot Operating System (ROS)}{6}{section.2.1}%
@@ -17,7 +17,7 @@
 \contentsline {section}{\numberline {2.3}Compreensão de Programas}{8}{section.2.3}%
 \contentsline {section}{\numberline {2.4}Behavior-Driven Development (BDD)}{9}{section.2.4}%
 \contentsline {section}{\numberline {2.5}Testes de Caracterização e Oráculos de Teste}{11}{section.2.5}%
-\contentsline {section}{\numberline {2.6}Migração e Transformação de Software}{11}{section.2.6}%
+\contentsline {section}{\numberline {2.6}Migração e Transformação de Software}{12}{section.2.6}%
 \contentsline {section}{\numberline {2.7}Rastreabilidade entre Comportamentos e Implementação}{13}{section.2.7}%
 \contentsline {section}{\numberline {2.8}Testes de Regressão e Preservação Comportamental}{14}{section.2.8}%
 \contentsline {chapter}{\numberline {3}Caracterização do estudo de caso}{16}{chapter.3}%
@@ -49,13 +49,13 @@
 \contentsline {subsection}{\numberline {5.3.1}Comportamentos e interfaces selecionadas}{38}{subsection.5.3.1}%
 \contentsline {subsection}{\numberline {5.3.2}Localização das realizações no ROS~1}{39}{subsection.5.3.2}%
 \contentsline {subsection}{\numberline {5.3.3}Delimitação das responsabilidades para o planejamento}{41}{subsection.5.3.3}%
-\contentsline {section}{\numberline {5.4}Reconstrução das Transformações de Migração e Implementação em ROS~2}{41}{section.5.4}%
+\contentsline {section}{\numberline {5.4}Reconstrução das Transformações de Migração e Implementação em ROS~2}{42}{section.5.4}%
 \contentsline {subsection}{\numberline {5.4.1}Transformações identificadas}{42}{subsection.5.4.1}%
 \contentsline {paragraph}{T1 -- Gerenciamento de ciclo de vida.}{42}{section*.17}%
-\contentsline {paragraph}{T2 -- Ampliação do monitoramento.}{42}{section*.18}%
-\contentsline {paragraph}{T3 -- Adaptação da comunicação e reorganização funcional.}{43}{section*.19}%
-\contentsline {subsection}{\numberline {5.4.2}Registro das Transformações de Migração}{43}{subsection.5.4.2}%
-\contentsline {section}{\numberline {5.5}Estabelecimento da \textit {Ground Truth} e Validação Comportamental da BSN}{46}{section.5.5}%
+\contentsline {paragraph}{T2 -- Ampliação do monitoramento.}{43}{section*.18}%
+\contentsline {paragraph}{T3 -- Adaptação da comunicação e reorganização interna.}{43}{section*.19}%
+\contentsline {subsection}{\numberline {5.4.2}Registro das Transformações de Migração}{44}{subsection.5.4.2}%
+\contentsline {section}{\numberline {5.5}\textit {Ground Truth} Comportamental e Validação da BSN}{44}{section.5.5}%
 \contentsline {subsection}{\numberline {5.5.1}Preparação dos testes e delimitação dos comportamentos}{46}{subsection.5.5.1}%
 \contentsline {subsection}{\numberline {5.5.2}Interpretação dos oráculos e correspondência entre as versões}{48}{subsection.5.5.2}%
 \contentsline {subsection}{\numberline {5.5.3}Confronto das evidências de execução}{50}{subsection.5.5.3}%

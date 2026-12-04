@@ -25,13 +25,13 @@ A migração de sistemas legados é difícil porque a mudança de plataforma pod
 % NOTA: parágrafo novo. Torna explícita a lacuna que justifica a contribuição.
 Esforços recentes aplicam princípios de Engenharia de Software em arquitetura de sistemas ROS~\cite{malavolta2020},  verificação em tempo de execução e aos testes em campo~\cite{caldas2024runtime}, bem como análise estática e verificação de propriedades desses sistemas~\cite{santos2021high}.
 % TODO: ajustar conforme o que esses trabalhos de fato tratam. (feito)
-Embora essas contribuições auxiliem no desenvolvimento e na verificação de sistemas ciberfísicos, elas não têm como foco a migração de sistemas legados. Nesse contexto, este trabalho investiga a integração de atividades de compreensão dos comportamentos existentes, identificação de suas realizações na implementação legada e verificação de sua preservação na plataforma de destino.
+Embora essas contribuições auxiliem no desenvolvimento e na verificação de sistemas ciberfísicos, elas não têm como foco a migração de sistemas legados. Nesse contexto, este trabalho investiga a integração de atividades de compreensão dos comportamentos existentes, identificação de como são implementados no sistema legado e verificação de sua preservação na plataforma de destino.
 
 \section{Estudo de caso}
 
 Para esse desafio, adotamos como estudo de caso a \textit{Body Sensor Network} (BSN)~\cite{Gil2021BodySN}, um sistema autoadaptativo de monitoramento médico desenvolvido pela equipe do Laboratório de Dependabilidade do Departamento de Ciência de Computação (LADECIC).
 % TODO: expandir a sigla LADECIC na primeira ocorrência. (feito)
-Originalmente implementada em ROS~1, a BSN integra sensores como termômetro, oxímetro e eletrocardiograma em um \textit{bodyhub} central, que classifica o estado de saúde do paciente em níveis de risco.
+Originalmente implementada em ROS~1, a BSN integra sensores como termômetro, oxímetro e eletrocardiograma no CentralHub, componente central que classifica o estado de saúde do paciente em níveis de risco.
 % TODO: justificar em 1-2 frases por que a BSN é representativa (criticidade,
 % auto-adaptação, multiplicidade de nós, etc.) e quais características
 % a tornam desafiadora para a migração.
@@ -42,7 +42,7 @@ A escolha da BSN decorre de sua arquitetura distribuída e da necessidade de coo
 % NOTA: objetivo geral e específicos separados; natureza do estudo explicitada.
 O objetivo geral deste trabalho é propor e examinar uma abordagem sistemática para a migração de sistemas ciberfísicos, orientada pelo estabelecimento de uma \textit{Ground Truth} comportamental do sistema legado, por meio de um estudo de caso parcialmente retrospectivo da migração da BSN do ROS~1 para o ROS~2. 
 % TODO: explicar em uma frase o que foi retrospectivo e o que foi prospectivo. (feito)
-O caráter parcialmente retrospectivo decorre da reconstrução das atividades e transformações realizadas durante a migração original, complementada por análises das implementações e dos testes comportamentais realizadas neste trabalho. Neste texto, \textit{Ground Truth} comportamental designa a referência do comportamento do sistema legado, constituída pelos cenários especificados segundo o \textit{Behavior-Driven Development} (BDD) e pelas evidências de sua execução no ROS~1. Os cenários BDD representam contratos comportamentais, entendidos como especificações dos comportamentos esperados sob determinadas condições e estímulos. Os oráculos de teste correspondem aos mecanismos utilizados para avaliar se os resultados observados satisfazem os critérios de aceitação desses contratos.
+O caráter parcialmente retrospectivo decorre da reconstrução das atividades e transformações realizadas durante a migração original, complementada por análises das implementações e dos testes comportamentais realizadas neste trabalho. Neste texto, \textit{Ground Truth} comportamental designa a referência do comportamento do sistema legado, constituída pelos cenários especificados segundo o \textit{Behavior-Driven Development} (BDD) e pelas evidências de sua execução no ROS~1. Os cenários BDD representam contratos comportamentais, entendidos como especificações dos comportamentos esperados sob determinadas condições e estímulos. As realizações dos comportamentos correspondem às entidades de implementação e às interações que produzem esses comportamentos. Os oráculos de teste correspondem aos mecanismos utilizados para avaliar se os resultados observados satisfazem os critérios de aceitação desses contratos.
 % TODO: definir aqui, uma única vez, "contratos comportamentais" e "oráculos"
 % e usar os termos de forma consistente no restante do texto. (feito)
 
@@ -50,7 +50,7 @@ O caráter parcialmente retrospectivo decorre da reconstrução das atividades e
 Os objetivos específicos são:
 \begin{itemize}
     \item obter conhecimento sobre o sistema legado e especificar seus requisitos comportamentais como cenários BDD;
-    \item estabelecer a \textit{Ground Truth} comportamental pela execução desses cenários no ROS~1;
+    \item estabelecer a \textit{Ground Truth} comportamental pelo confronto dos critérios de aceitação com as evidências de execução no ROS~1;
     \item identificar as realizações dos comportamentos na implementação legada e caracterizar as transformações realizadas na implementação em ROS~2;
     \item avaliar, com base nos cenários e nas evidências de execução, a preservação dos comportamentos selecionados.
 \end{itemize}
@@ -67,22 +67,22 @@ A Figura~\ref{fig:abordagem-geral} apresenta uma visão simplificada das duas fa
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.95\textwidth]{img/metodologiasimplificada.drawio.png}
-    \caption{Visão geral da abordagem proposta.}
+    \caption{Visão geral da abordagem proposta, da fase 1 (\textit{Ground Truth} Comportamental) à fase 2 (Migração).}
     \label{fig:abordagem-geral}
 \end{figure}
 
 \subsection{Questões de pesquisa}
 
 A abordagem é examinada por meio de um estudo de caso empírico e parcialmente retrospectivo, fundamentado na análise de documentação, código-fonte, cenários BDD, registros de execução e artefatos da migração da BSN.
-A avaliação é orientada por três questões de pesquisa:
+A avaliação é orientada por três questões de pesquisa (\textit{research questions}, RQ):
 \begin{itemize}
     % NOTA: RQ1 reformulada para não pressupor sucesso da abordagem.
     \item \textbf{RQ1 -- Aplicabilidade e limitações:} em que medida a abordagem proposta é aplicável à migração de sistemas ciberfísicos e quais limitações apresenta?
-    \item \textbf{RQ2 -- Preservação comportamental:} quais evidências recuperadas permitem avaliar a preservação dos cenários BDD selecionados durante a migração?
+    \item \textbf{RQ2 -- Preservação comportamental:} quais evidências recuperadas permitem avaliar a preservação dos comportamentos descritos nos cenários BDD selecionados durante a migração?
     \item \textbf{RQ3 -- Caracterização das transformações de migração:} como as responsabilidades de implementação associadas aos comportamentos selecionados foram transformadas na migração da BSN do ROS~1 para o ROS~2?
 \end{itemize}
 % NOTA: mapeamento RQ x aspecto investigado, que antes estava diluído em um parágrafo.
-A RQ1 trata da exequibilidade das atividades e da utilidade dos artefatos recuperados ou produzidos, a RQ2 das evidências de preservação comportamental e a RQ3 das transformações identificadas nas implementações.
+A RQ1 trata da viabilidade das atividades e da utilidade dos artefatos recuperados ou produzidos, a RQ2 das evidências de preservação comportamental e a RQ3 das transformações identificadas nas implementações.
 
 \subsection{Contribuições e limitações}
 

@@ -33,20 +33,20 @@ Propriedades documentadas e cenários BDD disponíveis. \\
 
 \addlinespace
 
-\textit{Ground Truth} Comportamental &
+Estabelecimento da \textit{Ground Truth} Comportamental &
 Referência comportamental &
-Oráculos e registros de execução dos testes no ROS~1. \\
+Cenários, oráculos e registros de execução no ROS~1. \\
 
 \addlinespace
 
-Identificação das Realizações &
-\textit{Scenario Realization Mapping} &
+Identificação das Realizações dos Comportamentos &
+Mapeamento das realizações dos cenários &
 Mapeamento entre cenários, entidades e responsabilidades, apoiado pelas contagens de execução dos métodos. \\
 
 \addlinespace
 
-Planejamento das Transformações &
-\textit{Migration Transformation Record} &
+Planejamento das Transformações de Migração &
+Registro das transformações de migração &
 Registro retrospectivo das transformações T1--T3. \\
 
 \addlinespace
@@ -68,7 +68,7 @@ Oráculos e resultados das execuções no ROS~1 e no ROS~2. \\
 
 \paragraph{C2 -- Utilidade dos artefatos e resultados.}
 
-A utilidade dos artefatos é examinada a partir das informações utilizadas nas atividades posteriores e dos resultados que elas auxiliam a obter. As visões estáticas e dinâmicas da BSN forneceram informações sobre suas entidades e interfaces de comunicação, utilizadas na localização das realizações comportamentais. Os cenários BDD permitiram delimitar os comportamentos e as responsabilidades investigadas na caracterização das transformações, além de estabelecer a referência para a validação comportamental.
+A utilidade dos artefatos é examinada a partir das informações utilizadas nas atividades posteriores e dos resultados que elas auxiliam a obter. As visões estáticas e dinâmicas da BSN forneceram informações sobre suas entidades e interfaces de comunicação, utilizadas na identificação das realizações dos comportamentos. Os cenários BDD permitiram delimitar os comportamentos e as responsabilidades investigadas na caracterização das transformações, além de estabelecer a referência para a validação comportamental.
 
 O cenário BDD03 exemplifica essa relação. A especificação da recepção de leituras permitiu orientar a identificação das entidades envolvidas na comunicação entre sensores e \texttt{CentralHub}. O mapeamento resultante, complementado pelas contagens de execução dos métodos no ROS~1, relacionou esse contrato com as responsabilidades de transmissão e recepção, posteriormente examinadas na transformação T3. Na análise comportamental, o mesmo contrato forneceu uma referência para comparar os oráculos e os resultados de execução nas duas implementações.
 
@@ -211,7 +211,7 @@ No ROS~2, a união dos testes de pacotes e BDD apresentou cobertura superior à 
 
 \paragraph{Abrangência estrutural dos testes comportamentais.}
 
-Embora a avaliação da preservação comportamental esteja restrita aos cenários selecionados, os relatórios de cobertura das execuções realizadas neste trabalho permitem caracterizar a abrangência estrutural de conjuntos mais amplos de testes da BSN. A Tabela~\ref{tab:rq2-cobertura} apresenta a cobertura da amostra BDD, dos testes BDD, dos testes de pacotes e da união destes dois últimos conjuntos nas duas implementações.
+Embora a avaliação da preservação comportamental esteja restrita aos cenários selecionados, os relatórios de cobertura das execuções realizadas neste trabalho permitem caracterizar a abrangência estrutural de conjuntos mais amplos de testes da BSN. A Tabela~\ref{tab:rq2-cobertura} apresenta a cobertura da amostra BDD, da suíte BDD, dos testes de pacotes e da união da suíte BDD com os testes de pacotes nas duas implementações.
 
 \begin{table}[htbp]
 \centering
@@ -223,13 +223,13 @@ Embora a avaliação da preservação comportamental esteja restrita aos cenári
 \textbf{Execução} & \textbf{Linhas} & \textbf{Cob. linhas} & \textbf{Ramos} & \textbf{Cob. ramos} \\
 \midrule
 ROS~1 -- Amostra BDD & 2.855/4.263 & 66,97\% & -- & -- \\
-ROS~1 -- BDD & 2.996/4.263 & 70,28\% & -- & -- \\
-ROS~1 -- Pacotes & 2.754/4.263 & 64,60\% & -- & -- \\
+ROS~1 -- Suíte BDD & 2.996/4.263 & 70,28\% & -- & -- \\
+ROS~1 -- Testes de pacotes & 2.754/4.263 & 64,60\% & -- & -- \\
 ROS~1 -- União & 3.434/4.263 & 80,55\% & -- & -- \\
 \addlinespace
 ROS~2 -- Amostra BDD & 2.064/3.140 & 65,73\% & 432/884 & 48,87\% \\
-ROS~2 -- BDD & 2.015/3.140 & 64,17\% & 419/884 & 47,40\% \\
-ROS~2 -- Pacotes & 2.485/3.140 & 79,14\% & 568/884 & 64,25\% \\
+ROS~2 -- Suíte BDD & 2.015/3.140 & 64,17\% & 419/884 & 47,40\% \\
+ROS~2 -- Testes de pacotes & 2.485/3.140 & 79,14\% & 568/884 & 64,25\% \\
 ROS~2 -- União & 2.615/3.140 & 83,28\% & 608/884 & 68,78\% \\
 \bottomrule
 \end{tabularx}
