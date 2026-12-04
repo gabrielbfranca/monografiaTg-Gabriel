@@ -614,6 +614,7 @@ INPUT monografia.brf
 INPUT ./monografia.brf
 INPUT ./monografia.brf
 OUTPUT monografia.brf
+INPUT /usr/share/texmf/fonts/tfm/public/lm/ts1-lmri12.tfm
 INPUT monografia.aux
 INPUT ./monografia.out
 INPUT ./monografia.out

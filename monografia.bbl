@@ -54,6 +54,11 @@
 \btxnamefont {\btxlastnamefont {Santos}, Andr{\'e}}, \btxnamefont {Alcino \btxlastnamefont {Cunha}}\btxandcomma {} \btxandlong {}\ \btxnamefont {Nuno \btxlastnamefont {Macedo}}\btxauthorcolon\ \btxtitlefont {\btxifchangecase {The high-assurance ros framework}{The high-assurance ROS framework}}.
 \newblock \Btxinlong {}\ \btxtitlefont {2021 IEEE/ACM 3rd International Workshop on Robotics Software Engineering (RoSE)}, \btxpageslong {}\ 37--40. IEEE, 2021.
 
+\bibitem {franca_modernizacao}
+\btxnamefont {\btxlastnamefont {França}, Gabriel\btxfnamespacelong Brito\btxfnamespacelong de} \btxandlong {}\ \btxnamefont {Genaína\btxfnamespacelong Nunes \btxlastnamefont {Rodrigues}}\btxauthorcolon\ \btxtitlefont {\btxifchangecase {Modernização da {Self-Adaptive Body Sensor Network} para o {ROS 2}}{Modernização da {Self-Adaptive Body Sensor Network} para o {ROS 2}}}.
+\newblock \Btxinlong {}\ \btxtitlefont {Anais do 31º Congresso de Iniciação Científica da UnB e do 22º Congresso de Iniciação Científica do DF}, Brasília, 2025. \btxpublisherfont {Universidade de Brasília}.
+\newblock {\latintext \btxurlfont{https://www.plic.app.br/evento/cicdf/edicao/cicdf25/publicacoes/4530}}.
+
 \bibitem {dds_spec}
 \btxnamefont {\btxlastnamefont {{Object Management Group}}}\btxauthorcolon\ \btxtitlefont {\btxifchangecase {Data distribution service (dds) specification, version 1.4}{Data Distribution Service (DDS) Specification, Version 1.4}}.
 \newblock \Btxtechreplong {}\ formal/2015-04-10, Object Management Group, 2015.

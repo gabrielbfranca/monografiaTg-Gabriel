@@ -9,45 +9,45 @@ Warning--empty language in ros1
 Warning--can't use both volume and number fields in ros1
 Warning--empty journal in BragagnoloMigration
 Warning--can't use both author and editor fields in Foehr2017
-You've used 42 entries,
+You've used 43 entries,
             2465 wiz_defined-function locations,
-            880 strings with 15799 characters,
-and the built_in function-call counts, 14917 in all, are:
-= -- 1131
-> -- 488
+            887 strings with 16153 characters,
+and the built_in function-call counts, 15196 in all, are:
+= -- 1155
+> -- 496
 < -- 16
-+ -- 180
-- -- 138
-* -- 1866
-:= -- 1796
-add.period$ -- 108
-call.type$ -- 42
-change.case$ -- 40
++ -- 183
+- -- 140
+* -- 1896
+:= -- 1832
+add.period$ -- 112
+call.type$ -- 43
+change.case$ -- 41
 chr.to.int$ -- 0
-cite$ -- 47
-duplicate$ -- 918
-empty$ -- 1677
-format.name$ -- 405
-if$ -- 3309
+cite$ -- 48
+duplicate$ -- 938
+empty$ -- 1713
+format.name$ -- 411
+if$ -- 3375
 int.to.chr$ -- 0
-int.to.str$ -- 42
-missing$ -- 56
-newline$ -- 204
-num.names$ -- 41
-pop$ -- 234
+int.to.str$ -- 43
+missing$ -- 57
+newline$ -- 209
+num.names$ -- 42
+pop$ -- 241
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 358
+skip$ -- 362
 stack$ -- 0
 substring$ -- 688
-swap$ -- 491
+swap$ -- 498
 text.length$ -- 16
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
 warning$ -- 5
-while$ -- 96
-width$ -- 44
-write$ -- 480
+while$ -- 97
+width$ -- 45
+write$ -- 493
 (There were 5 warnings)
