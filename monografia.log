@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.12.3)  4 DEC 2026 02:14
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.12.3)  4 DEC 2026 02:30
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -863,7 +863,7 @@ Package babel Info: 'brazil' activates 'portuges' shorthands.
 (babel)             Reported on input line 18.
  (/usr/share/texlive/texmf-dist/tex/generic/babel/locale/en/babel-english.tex)
 Package babel Info: Importing data for english
-(babel)             from babel-en.ini. Reported on input line 409.
+(babel)             from babel-en.ini. Reported on input line 410.
 )
 \openout1 = `monografia.aux'.
 
@@ -1529,7 +1529,7 @@ l.90
       <./img/metodologiasimplificada.drawio.png>]) [5]
 Cap\'{\i }tulo 2.
 (./tex/2_fundamentacao.tex
-<img/ros2/architeturaROS.drawio.jpg, id=469, 602.25pt x 352.31625pt>
+<img/ros2/architeturaROS.drawio.jpg, id=471, 602.25pt x 352.31625pt>
 File: img/ros2/architeturaROS.drawio.jpg Graphic file (type jpg)
 <use img/ros2/architeturaROS.drawio.jpg>
 Package pdftex.def Info: img/ros2/architeturaROS.drawio.jpg  used on input line 21.
@@ -1543,14 +1543,14 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.2.1}) h
 l.46 O
        processo parte de uma recuperaÃ§Ã£o arquitetural <./img/ros2/architeturaROS.drawio.jpg>] [8] [9]
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10.95> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 110.
- [10] [11] [12] [13] [14]) [15]
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 111.
+ [10] [11] [12] [13]) [14] [15]
 Cap\'{\i }tulo 3.
 (./tex/3_caracterizacao.tex
-<img/arquitetura.png, id=582, 450.483pt x 323.40825pt>
+<img/arquitetura.png, id=585, 450.483pt x 323.40825pt>
 File: img/arquitetura.png Graphic file (type png)
 <use img/arquitetura.png>
-Package pdftex.def Info: img/arquitetura.png  used on input line 12.
+Package pdftex.def Info: img/arquitetura.png  used on input line 13.
 (pdftex.def)             Requested size: 227.62206pt x 163.41609pt.
  [16
 
@@ -1558,11 +1558,11 @@ Package pdftex.def Info: img/arquitetura.png  used on input line 12.
 pdfTeX warning (ext4): destination with the same identifier (name{figure.3.1}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.20     \item \textbf
-                      {Sistema gerenciado} (\textit{target system}): realiza... <./img/arquitetura.png>]) [17]
+l.20 
+      <./img/arquitetura.png>]) [17]
 Cap\'{\i }tulo 4.
 (./tex/4_metodologia.tex
-<img/metodologia.png, id=597, 954.56625pt x 356.0803pt>
+<img/metodologia.png, id=600, 954.56625pt x 356.0803pt>
 File: img/metodologia.png Graphic file (type png)
 <use img/metodologia.png>
 Package pdftex.def Info: img/metodologia.png  used on input line 10.
@@ -1575,7 +1575,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.4.1}) h
                                                   \__shipout_drop_firstpage_...
 l.17 \section
              {Fase de \textit{Ground Truth} Comportamental} <./img/metodologia.png>] [19] [20]
-<img/especificacaoBDD.png, id=619, 511.9125pt x 473.77pt>
+<img/especificacaoBDD.png, id=622, 511.9125pt x 473.77pt>
 File: img/especificacaoBDD.png Graphic file (type png)
 <use img/especificacaoBDD.png>
 Package pdftex.def Info: img/especificacaoBDD.png  used on input line 63.
@@ -1590,12 +1590,12 @@ Cap\'{\i }tulo 5.
 (./tex/5_resultados.tex [32
 
 ]
-<img/sensorBSN.png, id=710, 501.37312pt x 472.01344pt>
+<img/sensorBSN.png, id=713, 501.37312pt x 472.01344pt>
 File: img/sensorBSN.png Graphic file (type png)
 <use img/sensorBSN.png>
 Package pdftex.def Info: img/sensorBSN.png  used on input line 15.
 (pdftex.def)             Requested size: 318.66948pt x 300.0205pt.
-<img/centralhubrun.png, id=712, 871.75688pt x 557.83406pt>
+<img/centralhubrun.png, id=715, 871.75688pt x 557.83406pt>
 File: img/centralhubrun.png Graphic file (type png)
 <use img/centralhubrun.png>
 Package pdftex.def Info: img/centralhubrun.png  used on input line 24.
@@ -1606,7 +1606,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.5.1}) h
                                                   \__shipout_drop_firstpage_...
 l.28 
       <./img/sensorBSN.png>]
-<img/rqtgraph.png, id=721, 1636.1125pt x 757.83125pt>
+<img/rqtgraph.png, id=725, 1636.1125pt x 757.83125pt>
 File: img/rqtgraph.png Graphic file (type png)
 <use img/rqtgraph.png>
 Package pdftex.def Info: img/rqtgraph.png  used on input line 35.
@@ -1649,7 +1649,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 190--190
  []
 
 [38]
-<img/feature ROS1.png, id=788, 1120.185pt x 926.46124pt>
+<img/feature ROS1.png, id=792, 1120.185pt x 926.46124pt>
 File: img/feature ROS1.png Graphic file (type png)
 <use img/feature ROS1.png>
 Package pdftex.def Info: img/feature ROS1.png  used on input line 202.
@@ -1725,7 +1725,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.5.5}) ha
                                                   \__shipout_drop_firstpage_...
 l.734 
       ]
-<img/ros2/sensor_tg.png, id=821, 1777.64125pt x 1137.24875pt>
+<img/ros2/sensor_tg.png, id=825, 1777.64125pt x 1137.24875pt>
 File: img/ros2/sensor_tg.png Graphic file (type png)
 <use img/ros2/sensor_tg.png>
 Package pdftex.def Info: img/ros2/sensor_tg.png  used on input line 748.
@@ -1740,7 +1740,7 @@ Overfull \hbox (2.35556pt too wide) in paragraph at lines 754--755
 \T1/lmr/m/n/12 gura es-sas subs-cri-ções por meio de \T1/lmtt/m/n/12 create_subscription()\T1/lmr/m/n/12 , en-quanto \T1/lmtt/m/n/12 PublisherManager
  []
 
-<img/ros2/central_hub_tg.png, id=823, 1777.64125pt x 1247.66125pt>
+<img/ros2/central_hub_tg.png, id=827, 1777.64125pt x 1247.66125pt>
 File: img/ros2/central_hub_tg.png Graphic file (type png)
 <use img/ros2/central_hub_tg.png>
 Package pdftex.def Info: img/ros2/central_hub_tg.png  used on input line 758.
@@ -2039,12 +2039,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.6.5}) ha
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.409 
-      ]
-Overfull \hbox (24.24771pt too wide) in paragraph at lines 416--417
-\T1/lmtt/m/n/12 _create _ config _ manager()$ \T1/lmr/m/n/12 e $\T1/lmtt/m/n/12 _create _ publisher _ manager()$\T1/lmr/m/n/12 , de-cla-ra-dos em \T1/lmtt/m/n/12 RosComponent
- []
-
-Excluding 'comment' comment. [60] Excluding 'comment' comment. [61]) [62]
+      ] Excluding 'comment' comment. [60] Excluding 'comment' comment. [61]) [62]
 Cap\'{\i }tulo 7.
 (./tex/7_conclusao.tex [63
 
@@ -2083,22 +2078,22 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 Package rerunfilecheck Info: File `monografia.out' has not changed.
 (rerunfilecheck)             Checksum: 8BAFD263AE43A03C9BD24CC49C11343E;12819.
 Package rerunfilecheck Info: File `monografia.brf' has not changed.
-(rerunfilecheck)             Checksum: B5BDA8D106D0032117EBE7F3B9DF4FAE;4193.
+(rerunfilecheck)             Checksum: CE0FAE9C7557B7AB1F437ACFEFA35339;4194.
  )
 (\end occurred when \ifx on line 11 was incomplete) 
 Here is how much of TeX's memory you used:
- 35106 strings out of 469494
- 682617 string characters out of 5469291
- 1301940 words of memory out of 5000000
- 62821 multiletter control sequences out of 15000+600000
+ 35107 strings out of 469494
+ 682637 string characters out of 5469291
+ 1301998 words of memory out of 5000000
+ 62822 multiletter control sequences out of 15000+600000
  724004 words of font info for 92 fonts, out of 8000000 for 9000
  16 hyphenation exceptions out of 8191
  105i,11n,108p,2537b,1249s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </home/gabri/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1000.600pk> </home/gabri/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm2074.600pk></usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx8.pfb></usr/share/texmf/fonts/type1/public/lm/lmbxi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr7.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmri12.pfb></usr/share/texmf/fonts/type1/public/lm/lmri8.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtk10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt12.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt8.pfb>
-Output written on monografia.pdf (79 pages, 1436264 bytes).
+Output written on monografia.pdf (79 pages, 1436281 bytes).
 PDF statistics:
- 1320 PDF objects out of 1440 (max. 8388607)
- 1138 compressed objects within 12 object streams
+ 1323 PDF objects out of 1440 (max. 8388607)
+ 1141 compressed objects within 12 object streams
  289 named destinations out of 1000 (max. 500000)
  545 words of extra memory for PDF output out of 10000 (max. 10000000)
 

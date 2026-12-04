@@ -17,7 +17,7 @@
 \contentsline {section}{\numberline {2.3}Compreensão de Programas}{8}{section.2.3}%
 \contentsline {section}{\numberline {2.4}Behavior-Driven Development (BDD)}{9}{section.2.4}%
 \contentsline {section}{\numberline {2.5}Testes de Caracterização e Oráculos de Teste}{11}{section.2.5}%
-\contentsline {section}{\numberline {2.6}Migração e Transformação de Software}{12}{section.2.6}%
+\contentsline {section}{\numberline {2.6}Migração e Transformação de Software}{11}{section.2.6}%
 \contentsline {section}{\numberline {2.7}Rastreabilidade entre Comportamentos e Implementação}{13}{section.2.7}%
 \contentsline {section}{\numberline {2.8}Testes de Regressão e Preservação Comportamental}{14}{section.2.8}%
 \contentsline {chapter}{\numberline {3}Caracterização do estudo de caso}{16}{chapter.3}%
@@ -68,7 +68,7 @@
 \contentsline {section}{\numberline {6.2}RQ2 -- Preservação Comportamental}{54}{section.6.2}%
 \contentsline {paragraph}{Correspondência entre os contratos.}{54}{section*.24}%
 \contentsline {paragraph}{Alcance das evidências de preservação.}{55}{section*.25}%
-\contentsline {paragraph}{Abrangência estrutural dos testes comportamentais.}{55}{section*.26}%
+\contentsline {paragraph}{Cobertura de código das execuções de teste.}{55}{section*.26}%
 \contentsline {paragraph}{Limitações da comparação.}{55}{section*.27}%
 \contentsline {paragraph}{Síntese da RQ2.}{57}{section*.28}%
 \contentsline {section}{\numberline {6.3}RQ3 -- Caracterização das Transformações de Migração}{57}{section.6.3}%

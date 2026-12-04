@@ -18,7 +18,7 @@ A migração para o ROS~2~\cite{ros2} é, portanto, necessária. Essa nova gera�
 
 % NOTA: exemplo concreto adicionado para ilustrar o risco de perda de comportamento.
 
-A migração de sistemas legados é difícil porque a mudança de plataforma pode alterar comportamentos de forma silenciosa, assim como preservar defeitos existentes na implementação de origem. Na BSN, por exemplo, foi identificado um defeito na implementação ROS~1 que utilizava intervalos fisiológicos para classificar índices de risco, em vez das faixas percentuais correspondentes. Embora o índice de risco fosse calculado corretamente, sua categoria poderia ser determinada incorretamente. Esse caso evidencia a importância de estabelecer uma \textit{Ground Truth} comportamental fundamentada nos requisitos do sistema, evitando que comportamentos defeituosos sejam adotados como referência para a validação da implementação migrada.
+Além das dificuldades de adoção do ROS~2, a mudança de plataforma pode alterar comportamentos de forma silenciosa ou preservar defeitos da implementação de origem. Na \textit{Body Sensor Network} (BSN), adotada como estudo de caso neste trabalho, foi identificado um defeito na implementação ROS~1 que utilizava intervalos fisiológicos para classificar índices de risco, em vez das faixas percentuais correspondentes. Embora o índice de risco fosse calculado corretamente, sua categoria poderia ser determinada incorretamente. Esse caso evidencia a importância de estabelecer uma \textit{Ground Truth} comportamental fundamentada nos requisitos do sistema, evitando que comportamentos defeituosos sejam adotados como referência para a validação da implementação migrada.
 
 \section{Lacuna de pesquisa}
 
@@ -29,7 +29,7 @@ Embora essas contribuições auxiliem no desenvolvimento e na verificação de s
 
 \section{Estudo de caso}
 
-Para esse desafio, adotamos como estudo de caso a \textit{Body Sensor Network} (BSN)~\cite{Gil2021BodySN}, um sistema autoadaptativo de monitoramento médico desenvolvido pela equipe do Laboratório de Dependabilidade do Departamento de Ciência de Computação (LADECIC).
+Para examinar a preservação de comportamentos na migração após as transformações, adotamos como estudo de caso a BSN~\cite{Gil2021BodySN}, um sistema autoadaptativo de monitoramento médico desenvolvido pela equipe do Laboratório de Dependabilidade do Departamento de Ciência de Computação (LADECIC).
 % TODO: expandir a sigla LADECIC na primeira ocorrência. (feito)
 Originalmente implementada em ROS~1, a BSN integra sensores como termômetro, oxímetro e eletrocardiograma no CentralHub, componente central que classifica o estado de saúde do paciente em níveis de risco.
 % TODO: justificar em 1-2 frases por que a BSN é representativa (criticidade,
@@ -95,4 +95,4 @@ Por se tratar de um estudo parcialmente retrospectivo de um único sistema, os r
 \subsection{Organização do documento}
 
 % NOTA: seção nova; ajustar os capítulos à estrutura real da monografia.
-O restante deste trabalho está organizado como segue. O Capítulo~\ref{cap:fundamentação} apresenta a fundamentação teórica sobre ROS, BDD e migração de sistemas. O Capítulo~\ref{cap:metodologia} descreve a abordagem proposta e o estudo de caso. O Capítulo~\ref{cap:resultados} apresenta e discute os resultados, e o Capítulo~\ref{cap:conclusao} traz as conclusões e os trabalhos futuros.
+O Capítulo~\ref{cap:fundamentação} apresenta a fundamentação teórica sobre ROS, BDD e migração de sistemas. O Capítulo~\ref{cap:caracterizacao} caracteriza o estudo de caso, e o Capítulo~\ref{cap:metodologia} descreve a abordagem proposta. O Capítulo~\ref{cap:resultados} apresenta os resultados, discutidos no Capítulo~\ref{cap:avaliacao} à luz das questões de pesquisa. O Capítulo~\ref{cap:conclusao} traz as conclusões e os trabalhos futuros.

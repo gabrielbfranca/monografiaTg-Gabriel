@@ -1,6 +1,6 @@
 \label{cap:avaliacao}
 
-Este capítulo discute os resultados apresentados no Capítulo~5 em relação às questões de pesquisa definidas na Introdução e aos critérios de avaliação descritos na Seção~\ref{sec:delineamento-avaliacao}.
+Este capítulo discute os resultados apresentados no Capítulo~\ref{cap:resultados} em relação às questões de pesquisa definidas na Introdução e aos critérios de avaliação descritos na Seção~\ref{sec:delineamento-avaliacao}.
 
 \section{RQ1 -- Aplicabilidade e Limitações}
 \label{sec:avaliacao-rq1}
@@ -209,9 +209,9 @@ Além dessas verificações, os relatórios de cobertura permitem examinar a abr
 No ROS~2, a união dos testes de pacotes e BDD apresentou cobertura superior à obtida por cada conjunto isoladamente, indicando que as duas suítes exercitaram regiões parcialmente distintas da implementação. Esses resultados consideram conjuntos de testes mais abrangentes do que a amostra de cenários BDD selecionada neste estudo e evidenciam a contribuição da suíte BDD para a cobertura estrutural da implementação migrada.
 \end{comment}
 
-\paragraph{Abrangência estrutural dos testes comportamentais.}
+\paragraph{Cobertura de código das execuções de teste.}
 
-Embora a avaliação da preservação comportamental esteja restrita aos cenários selecionados, os relatórios de cobertura das execuções realizadas neste trabalho permitem caracterizar a abrangência estrutural de conjuntos mais amplos de testes da BSN. A Tabela~\ref{tab:rq2-cobertura} apresenta a cobertura da amostra BDD, da suíte BDD, dos testes de pacotes e da união da suíte BDD com os testes de pacotes nas duas implementações.
+Para situar a amostra usada na comparação comportamental em relação aos conjuntos mais amplos de testes da BSN, foram examinados os relatórios de cobertura de código. A Tabela~\ref{tab:rq2-cobertura} apresenta a cobertura da amostra BDD, da suíte BDD, dos testes de pacotes e da união da suíte BDD com os testes de pacotes nas duas implementações.
 
 \begin{table}[htbp]
 \centering
@@ -411,9 +411,9 @@ Em T2, a responsabilidade anteriormente associada a \texttt{Probe} foi mantida e
 
 Em T3, a transformação caracteriza-se pela redistribuição das responsabilidades de coleta, processamento, comunicação e avaliação de risco. No ROS~1, \texttt{Sensor::body()} coordena essas operações por meio de métodos virtuais implementados pelas subclasses, como \texttt{G3T1\_3}, caracterizando o padrão \textit{Template Method}. No ROS~2, \texttt{Sensor} mantém a coordenação da execução, mas delega operações a \texttt{DataProcessor}, \texttt{RiskManager} e outros componentes especializados. Da mesma forma, \texttt{CentralHub} utiliza \texttt{SensorDataHandler} e \texttt{DataFusionEngine} para recepção e processamento dos dados. Essa reorganização amplia a utilização de composição e delegação na realização das responsabilidades selecionadas.
 
-As métricas complementam essa caracterização. Nas classes homônimas, o WMC de \texttt{Sensor} passa de 31 para 29 e o de \texttt{CentralHub} de 21 para 31, enquanto a CC máxima permanece em 7. Entretanto, essas diferenças não correspondem à variação da complexidade funcional completa, uma vez que parte das operações passou a ser realizada por classes auxiliares. A comparação entre \texttt{G3T1\_3} e \texttt{G4T1} e seus componentes correspondentes no ROS~2 apresenta a mesma limitação, devido à alteração na distribuição das responsabilidades.
+A reorganização de T3 também envolve a criação dos gerenciadores. Para isso, os métodos \path{_create_config_manager()} e \path{_create_publisher_manager()} são declarados em \texttt{RosComponent} e especializados por \texttt{Sensor} e \texttt{CentralHub}. Essa estrutura corresponde ao padrão \textit{Factory Method}, permitindo a criação de gerenciadores específicos a partir de uma infraestrutura compartilhada.
 
-Outro mecanismo identificado na organização do ROS~2 é a utilização dos métodos \path{_create_config_manager()} e \path{_create_publisher_manager()}, declarados em \texttt{RosComponent} e especializados por \texttt{Sensor} e \texttt{CentralHub}. Essa estrutura corresponde ao padrão \textit{Factory Method}, permitindo a criação de gerenciadores específicos a partir de uma infraestrutura compartilhada.
+As métricas complementam essa caracterização. Nas classes homônimas, o WMC de \texttt{Sensor} passa de 31 para 29 e o de \texttt{CentralHub} de 21 para 31, enquanto a CC máxima permanece em 7. Entretanto, essas diferenças não correspondem à variação da complexidade funcional completa, uma vez que parte das operações passou a ser realizada por classes auxiliares. A comparação entre \texttt{G3T1\_3} e \texttt{G4T1} e seus componentes correspondentes no ROS~2 apresenta a mesma limitação, devido à alteração na distribuição das responsabilidades.
 
 \begin{comment}
 Interpretação das métricas do recorte complementar de ParamAdapter, mantida para consulta.

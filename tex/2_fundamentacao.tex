@@ -82,6 +82,7 @@ seu objeto de investigação são os requisitos
 funcionais, e não a construção de uma representação
 arquitetural de referência.
 
+A abordagem proposta neste trabalho combina a ideia de uma referência revisada por especialista, discutida por Garcia et al., com a recuperação de requisitos que orientam a especificação dos comportamentos esperados do sistema legado.
 
 \section{Compreensão de Programas}
 
@@ -114,12 +115,11 @@ Scenario: [scenario description]
     Then [...]
 \end{lstlisting} 
 
-No contexto da robótica, onde sistemas complexos operam em ambientes imprevisíveis e executam comportamentos elaborados, o BDD é uma abordagem alternativa para analisar e gerenciar requisitos, além de introduzir automação na verificação e validação. Os livros de regras de competições robóticas e benchmarks, por exemplo, são fontes públicas de requisitos e critérios de aceitação para avaliar o desempenho de robôs, descrevendo cenários de teste e a avaliação em si, como descrito no artigo \cite{BDDStudy}.
-
-
 No contexto dessa sintaxe, o passo \textit{Given} descreve as condições iniciais ou o estado do sistema antes da execução do comportamento a ser verificado, representando o cenário de preparação para o teste. O passo \textit{When} indica a ação ou evento que desencadeia o comportamento esperado, funcionando como o gatilho principal que deve alterar o estado do sistema. O uso do \textit{And} permite a inclusão de múltiplas condições ou ações adicionais nos blocos \textit{Given}, \textit{When}, \textit{Then}, possibilitando a modelagem de cenários mais complexos sem perda de clareza. Finalmente, o passo \textit{Then} especifica o resultado esperado após a execução da ação, descrevendo de forma objetiva a saída ou estado final do sistema que será utilizado como critério de verificação do teste. Dessa maneira, a sintaxe \texttt{Given-When-Then} garante que cada cenário expresse claramente o contexto, o estímulo e a resposta esperada, estabelecendo uma ponte entre a especificação de requisitos e sua validação prática.
 
-Nguyen et al.~\cite{Nguyen2025BDD} ampliam essa linha de investigação ao propor uma abordagem baseada em modelos para a especificação e execução automatizada de testes de aceitação em sistemas robóticos. Os autores estendem a representação de cenários BDD para incorporar restrições temporais, informações específicas do domínio e relações entre comportamentos. A abordagem utiliza modelos estruturados para gerar cenários Gherkin executáveis e avaliá-los em um ambiente de simulação robótica.
+Na robótica, livros de regras de competições e \textit{benchmarks} são exemplos de fontes de requisitos e critérios de aceitação que podem ser expressos nesses cenários~\cite{BDDStudy}.
+
+Com foco na automação desses testes em sistemas robóticos, Nguyen et al.~\cite{Nguyen2025BDD} propõem uma abordagem baseada em modelos para a especificação e execução automatizada de testes de aceitação em sistemas robóticos. Os autores estendem a representação de cenários BDD para incorporar restrições temporais, informações específicas do domínio e relações entre comportamentos. A abordagem utiliza modelos estruturados para gerar cenários Gherkin executáveis e avaliá-los em um ambiente de simulação robótica.
 
 O estudo também identifica desafios na automação dos testes, especialmente na coordenação entre a execução do comportamento, a coleta das informações necessárias e a avaliação dos critérios de aceitação. Esses desafios evidenciam que a especificação de um comportamento em BDD não assegura, isoladamente, sua verificação. Por isso, é necessário implementar mecanismos de observação e asserções compatíveis com os critérios estabelecidos.
 

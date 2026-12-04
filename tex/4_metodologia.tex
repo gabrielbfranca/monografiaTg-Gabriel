@@ -77,10 +77,10 @@ e critérios de aceitação expressos por meio de cenários BDD
 e revisados com a participação do \textit{certifier}.
 O Estabelecimento da \textit{Ground Truth} Comportamental
 dá continuidade ao processo com o objetivo de aplicar esses cenários
-no sistema legado, relacionando os critérios de aceitação aos resultados observados por meio de testes. Essa organização tem precedência com a abordagem AAT4IRS, proposta por dos Santos et al. para testes de aceitação em sistemas robóticos \cite{Santos2024AAT4IRS}, embora utilize garantias mais rígidas de teste.
+no sistema legado, relacionando os critérios de aceitação aos resultados observados por meio de testes. O uso de cenários BDD para automatizar testes de aceitação também aparece na abordagem AAT4IRS, proposta por dos Santos et al. para sistemas robóticos industriais~\cite{Santos2024AAT4IRS}.
 
-Nesse sentido, os princípios dos testes de
-caracterização permitem investigar e documentar
+A interpretação dos resultados no sistema legado se apoia nos princípios dos testes de
+caracterização, que permitem investigar e documentar
 comportamentos existentes na implementação legada,
 inclusive aqueles que não correspondem aos requisitos
 especificados \cite{Feathers2004}.
@@ -121,7 +121,7 @@ dos testes, das condições de execução e das evidências obtidas.
 
 A Fase de Migração utiliza a \textit{Ground Truth} comportamental estabelecida no ROS~1 para orientar a transformação da implementação legada e a verificação dos comportamentos selecionados no ROS~2.
 
-Essa fase adota a perspectiva \textit{white-box} e toma como referência o processo \textit{Horseshoe} discutido por Bragagnolo et al.~\cite{BragagnoloMigration}, que compreende o planejamento, a compreensão dos sistemas de origem e destino, a transformação do conhecimento adquirido e a produção do sistema de destino.
+Como as transformações dependem da organização interna do legado, essa fase adota a perspectiva \textit{white-box} e toma como referência o processo \textit{Horseshoe} discutido por Bragagnolo et al.~\cite{BragagnoloMigration}, que compreende o planejamento, a compreensão dos sistemas de origem e destino, a transformação do conhecimento adquirido e a produção do sistema de destino.
 
 Na abordagem proposta, o planejamento geral delimita os requisitos e o escopo da migração. A Compreensão de Programas, o Estabelecimento da \textit{Ground Truth} Comportamental e a Identificação das Realizações dos Comportamentos contribuem para a compreensão do sistema de origem. A compreensão do destino é incorporada ao Planejamento das Transformações de Migração, que examina as características do ROS~2 e utiliza o conhecimento recuperado para identificar as transformações necessárias. A Implementação corresponde à produção do sistema de destino.
 
@@ -129,7 +129,7 @@ Na abordagem proposta, o planejamento geral delimita os requisitos e o escopo da
 A Validação Comportamental complementa o processo ao confrontar a referência estabelecida no ROS 1 com os comportamentos observados na implementação migrada, considerando os contratos comportamentais selecionados.
 
 
-O que diferencia a nossa abordagem é a integração entre especificações BDD, evidências de implementação e transformações de migração, além da atuação do \textit{recoverer}, que analisa as evidências e reconstrói as transformações, enquanto o \textit{certifier} pode esclarecer restrições e expectativas comportamentais, quando necessário, e aprovar e revisar mudanças.
+Na abordagem proposta, as especificações BDD ligam os comportamentos a verificar às evidências de implementação e às transformações de migração. Essa ligação é apoiada pela atuação do \textit{recoverer}, que analisa as evidências e reconstrói as transformações, enquanto o \textit{certifier} pode esclarecer restrições e expectativas comportamentais, quando necessário, e aprovar e revisar mudanças.
 
 
 
