@@ -6,9 +6,9 @@ Este capítulo apresenta os resultados da sistematização parcialmente retrospe
 
 O processo de compreensão anteriormente aplicado à BSN por Couto~\cite{tgsamuelcouto} fornece uma aplicação concreta desses princípios. A investigação adotou aspectos de uma estratégia \textit{top-down}, partindo do conhecimento prévio sobre o propósito geral da BSN, obtido por meio de artigos, e examinando progressivamente regiões mais específicas de sua implementação, com o propósito de formular e verificar hipóteses sobre seu funcionamento. Embora Couto não descreva explicitamente esse procedimento como uma instanciação do \textit{Integrated Metamodel}, o processo também transita entre o conhecimento sobre o sistema em nível mais alto e as evidências no nível da implementação.
 
-Para apoiar essa investigação, Couto construiu visões estáticas e dinâmicas complementares da BSN. A visão estática expõe relações de implementação, como hierarquias de classes, composições, implementações de interfaces, chamadas de métodos e dependências. Na BSN, essa visão foi obtida a partir do código-fonte utilizando Doxygen e sua integração com GraphViz~\cite{tgsamuelcouto}. 
+Para apoiar essa investigação, Couto construiu visões estáticas e dinâmicas complementares da BSN. A visão estática expõe relações de implementação, como hierarquias de classes, composições, implementações de interfaces, chamadas de métodos e dependências. Na BSN, essa visão foi obtida a partir do código-fonte utilizando Doxygen e sua integração com Graphviz~\cite{tgsamuelcouto}.
 
-Sob essa perspectiva, é possível examinar o funcionamento de alguns dos principais componentes da BSN ligados ao módulo \textit{target system}. A Figura~\ref{fig:sensor} apresenta o grafo de chamadas do componente Sensor, gerado com GraphViz, em que podemos identificar interações entre os métodos. Ao iniciar sua execução com \texttt{run}, a instância de um sensor chama uma série de métodos associados à comunicação com a parte adaptativa do sistema, como \textit{sendEnergyStatus}, \textit{sendStatus} e \textit{sendEvent}; ao gerenciamento de energia, como \textit{recharge} e \textit{generate}; e ao fluxo de coleta, processamento e transferência de dados para o Bodyhub, composto por \textit{collect}, \textit{process} e \textit{transfer}.
+Sob essa perspectiva, é possível examinar o funcionamento de alguns dos principais componentes da BSN ligados ao módulo \textit{target system}. A Figura~\ref{fig:sensor} apresenta o grafo de chamadas do componente Sensor, gerado com Graphviz, em que podemos identificar interações entre os métodos. Ao iniciar sua execução com \texttt{run}, a instância de um sensor chama uma série de métodos associados à comunicação com a parte adaptativa do sistema, como \textit{sendEnergyStatus}, \textit{sendStatus} e \textit{sendEvent}; ao gerenciamento de energia, como \textit{recharge} e \textit{generate}; e ao fluxo de coleta, processamento e transferência de dados para o Bodyhub, composto por \textit{collect}, \textit{process} e \textit{transfer}.
 
 \begin{figure}[H]
     \centering
@@ -42,7 +42,7 @@ A visão estática contribui com evidências sobre a estrutura de implementaçã
 \section{Especificação Comportamental na BSN}
 \label{sec:resultados-especificacao-bsn}
 
-A  Especificação Comportamental da BSN foi reconstruída a partir das propriedades do sistema descritas por Rodrigues et al.~\cite{Rodrigues_2018} dos cenários BDD disponíveis para a implementação legada em ROS~1 do aprimoramento e da documentação de sua organização e rastreabilidade no repositório de BSN\_TRACES~\cite{Viana}. O objetivo desta análise é identificar os comportamentos selecionados e apresentar como suas expectativas foram expressas em cenários Gherkin. A análise considera os artefatos do repositório \texttt{richardjlv/bsn\_} \cite{BSN_ROS1_BDD}. 
+A Especificação Comportamental da BSN foi reconstruída a partir das propriedades do sistema descritas por Rodrigues et al.~\cite{Rodrigues_2018}, dos cenários BDD disponíveis para a implementação legada em ROS~1, do aprimoramento e da documentação de sua organização e rastreabilidade no repositório de BSN\_TRACES~\cite{Viana}. O objetivo desta análise é identificar os comportamentos selecionados e apresentar como suas expectativas foram expressas em cenários Gherkin. A análise considera os artefatos do repositório \texttt{richardjlv/bsn\_} \cite{BSN_ROS1_BDD}.
 
 \paragraph{Origem e delimitação dos comportamentos:}
 
@@ -97,14 +97,14 @@ correspondência direta com os cenários BDD relativos
 
 \par\smallskip
 {\footnotesize
-mapeamento das propriedade de \cite{Rodrigues_2018}.
+Mapeamento das propriedades de \cite{Rodrigues_2018}.
 }
 
 \end{table}
 
 \paragraph{Cenários BDD recuperados.}
 
-O levantamento apresentado no repositório~\cite{Viana} organiza a suíte em oito famílias de arquivos \texttt{.feature} e cataloga 24 definições de cenários, identificadas documentalmente como \texttt{BDD01}--\texttt{BDD24} e quinze critérios complementares, \texttt{BSN-C01}--\texttt{BSN-C15}.
+O levantamento apresentado no repositório~\cite{Viana} organiza a suíte em oito famílias de arquivos \texttt{.feature} e cataloga 24 definições de cenários, identificadas documentalmente como \texttt{BDD01}--\texttt{BDD24}, além de quinze critérios complementares, \texttt{BSN-C01}--\texttt{BSN-C15}.
 
 O requisito temporal de emergência está representado no arquivo \texttt{BSN-\allowbreak P03.feature}. O arquivo \texttt{check\_\allowbreak bsn.feature} reúne cenários de recepção e classificação de leituras, o \texttt{data\_\allowbreak persistance.feature} aborda persistência e \texttt{health\_\allowbreak status.feature} especifica o estado de saúde do paciente. Outros arquivos \texttt{.feature} registram contratos de monitoramento, adaptação e comunicação. Em conjunto, esses artefatos documentam expectativas comportamentais para a BSN legada.
 
@@ -723,7 +723,7 @@ Foram selecionadas três transformações relacionadas às responsabilidades ide
 No ROS~1, \texttt{Sensor::body()} e \texttt{CentralHub::body()} utilizam verificações internas de atividade e bateria para controlar a execução de suas operações. No ROS~2, \texttt{Sensor} e \texttt{CentralHub} especializam \texttt{RosComponent}, classe derivada de \texttt{LifecycleNode}, e implementam callbacks como \texttt{on\_configure()}, \texttt{on\_activate()} e \texttt{on\_deactivate()}. O componente \texttt{LifecycleManager} complementa essa infraestrutura ao gerenciar as transições de estado e considerar as condições operacionais dos nós.
 
 
-Essa transformação representa uma adaptação ao modelo de ciclo de vida do ROS~2, acompanhada por uma refatoração das funcionalidades e é caracterizada como uma adaptação tecnológica do controle de atividade dos componentes ao modelo de ciclo de vida do ROS~2.
+Essa transformação representa uma adaptação ao modelo de ciclo de vida do ROS~2, acompanhada por uma refatoração das funcionalidades, e é caracterizada como uma adaptação tecnológica do controle de atividade dos componentes ao modelo de ciclo de vida do ROS~2.
 
 
 
@@ -870,7 +870,7 @@ A reconstrução utiliza os resultados os resultados preservados no repositório
 
 Os cenários BDD apresentados na etapa de Especificação Comportamental possuem definições de passos que preparam as condições de execução e observam o comportamento da BSN por meio das interfaces ROS. Neste trabalho, as execuções foram realizadas utilizando as infraestruturas de testes disponíveis nas duas plataformas. O ROS~1 utiliza \texttt{pytest-bdd} integrado ao \texttt{rostest}, enquanto o ROS~2 utiliza \texttt{pytest-bdd} integrado ao \texttt{launch\_testing}. Os arquivos de inicialização do ROS~1 e os executores de teste do ROS~2 permitem executar os grupos de cenários separadamente, com a inicialização dos componentes necessários a cada grupo. Os relatórios internos dos executores registram os resultados por caso BDD, e os procedimentos de replicação estão disponíveis nos repositórios experimentais da BSN~\cite{BSN_ROS1_EXPERIMENTOS,BSN_ROS2_EXPERIMENTOS}.
 
-As execuções dos testes propõe comparar o comportamento entre as implementações e obter métricas de cobertura de código. Para a análise de cobertura, foram consideradas execuções instrumentadas da amostra selecionada, da suíte BDD e dos testes de pacotes.
+As execuções dos testes propõem comparar o comportamento entre as implementações e obter métricas de cobertura de código. Para a análise de cobertura, foram consideradas execuções instrumentadas da amostra selecionada, da suíte BDD e dos testes de pacotes.
 
 % Preparação ROS 1: metrics + pytest-bdd; procedimentos em https://github.com/gabrielbfranca/bsn/blob/4157025a4647bc2a47b83ad0a8432798f110f218/README.md
 % Preparação ROS 2: integração metrics + unit_tests em 4efc19bf1f8ba2c331e0457e469bb1f54af4b36b; referência em 9c7a955a287320a49717a63f4093c5284e528f67; reexecução em 6dc0b4eaa9eae05efef04734ff92f0ea86a4c54f.

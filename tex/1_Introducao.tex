@@ -10,7 +10,7 @@
 
 O \textit{Robot Operating System} (ROS) é um dos \textit{frameworks} mais difundidos para o desenvolvimento de sistemas robóticos e ciberfísicos~\cite{ros1}, com ampla adoção em ambientes acadêmicos e industriais. Segundo o relatório de métricas da Open Robotics mais recente, mais de 1.500 empresas utilizam o ROS no desenvolvimento de produtos e serviços~\cite{OpenRoboticsMetrics2025}.
 % NOTA: é o relatório mais recente, não achei um de 2026
-Entretanto, a última distribuição Noetic do ROS1 teve seu suporte oficial encerrado em maio de 2025,\footnote{\href{https://www.ros.org/blog/noetic-eol/}{https://www.ros.org/blog/noetic-eol/}} expondo os sistemas que ainda dependem dessa geração ao risco de obsolescência. Apesar do encerramento do suporte, aproximadamente 11,6 milhões de downloads de pacotes ROS~1 foram registrados em outubro de 2025~\cite{OpenRoboticsMetrics2025}, indicando a continuidade da utilização dessa plataforma e reforçando a relevância da migração dos sistemas legados.
+Entretanto, a última distribuição Noetic do ROS~1 teve seu suporte oficial encerrado em maio de 2025,\footnote{\href{https://www.ros.org/blog/noetic-eol/}{https://www.ros.org/blog/noetic-eol/}} expondo os sistemas que ainda dependem dessa geração ao risco de obsolescência. Apesar do encerramento do suporte, aproximadamente 11,6 milhões de downloads de pacotes ROS~1 foram registrados em outubro de 2025~\cite{OpenRoboticsMetrics2025}, indicando a continuidade da utilização dessa plataforma e reforçando a relevância da migração dos sistemas legados.
 
 % NOTA: frase original dividida em duas; a alegação de falta de documentação
 % precisa de respaldo. Citar fonte ou reformular como observação do autor. (feito)
@@ -23,13 +23,13 @@ A migração de sistemas legados é difícil porque a mudança de plataforma pod
 \section{Lacuna de pesquisa}
 
 % NOTA: parágrafo novo. Torna explícita a lacuna que justifica a contribuição.
-Esforços recentes aplicam princípios de Engenharia de Software a arquitetura de sistemas ROS~\cite{malavolta2020}, verificação em tempo de execução e aos testes em campo~\cite{caldas2024runtime}, bem como análise estática e verificação de propriedades desses sistemas~\cite{santos2021high}.
+Esforços recentes aplicam princípios de Engenharia de Software em arquitetura de sistemas ROS~\cite{malavolta2020},  verificação em tempo de execução e aos testes em campo~\cite{caldas2024runtime}, bem como análise estática e verificação de propriedades desses sistemas~\cite{santos2021high}.
 % TODO: ajustar conforme o que esses trabalhos de fato tratam. (feito)
 Embora essas contribuições auxiliem no desenvolvimento e na verificação de sistemas ciberfísicos, elas não têm como foco a migração de sistemas legados. Nesse contexto, este trabalho investiga a integração de atividades de compreensão dos comportamentos existentes, identificação de suas realizações na implementação legada e verificação de sua preservação na plataforma de destino.
 
 \section{Estudo de caso}
 
-Para esse desafio, adotamos como estudo de caso a \textit{Body Sensor Network} (BSN)~\cite{Gil2021BodySN}, um sistema auto-adaptativo de monitoramento médico desenvolvido pela equipe do Laboratório de Dependabilidade do Departamento de Ciência de Computação (LADECIC).
+Para esse desafio, adotamos como estudo de caso a \textit{Body Sensor Network} (BSN)~\cite{Gil2021BodySN}, um sistema autoadaptativo de monitoramento médico desenvolvido pela equipe do Laboratório de Dependabilidade do Departamento de Ciência de Computação (LADECIC).
 % TODO: expandir a sigla LADECIC na primeira ocorrência. (feito)
 Originalmente implementada em ROS~1, a BSN integra sensores como termômetro, oxímetro e eletrocardiograma em um \textit{bodyhub} central, que classifica o estado de saúde do paciente em níveis de risco.
 % TODO: justificar em 1-2 frases por que a BSN é representativa (criticidade,

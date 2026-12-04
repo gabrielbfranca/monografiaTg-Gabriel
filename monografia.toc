@@ -15,7 +15,7 @@
 \contentsline {subsubsection}{Diferenças entre ROS 1 e ROS 2}{7}{section*.8}%
 \contentsline {section}{\numberline {2.2}Recuperação de \textit {Ground Truth} Comportamental}{7}{section.2.2}%
 \contentsline {section}{\numberline {2.3}Compreensão de Programas}{8}{section.2.3}%
-\contentsline {section}{\numberline {2.4}Behavior Driven Development (BDD)}{9}{section.2.4}%
+\contentsline {section}{\numberline {2.4}Behavior-Driven Development (BDD)}{9}{section.2.4}%
 \contentsline {section}{\numberline {2.5}Testes de Caracterização e Oráculos de Teste}{11}{section.2.5}%
 \contentsline {section}{\numberline {2.6}Migração e Transformação de Software}{11}{section.2.6}%
 \contentsline {section}{\numberline {2.7}Rastreabilidade entre Comportamentos e Implementação}{13}{section.2.7}%
