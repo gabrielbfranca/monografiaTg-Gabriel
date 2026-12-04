@@ -1,5 +1,5 @@
 \label{cap:resultados}
-Este capítulo apresenta os resultados da reconstrução retrospectiva da migração da BSN do ROS 1 para o ROS 2, organizados segundo as atividades da metodologia proposta. São examinadas as evidências de compreensão do sistema legado, a recuperação das especificações comportamentais, a identificação das responsabilidades associadas aos comportamentos selecionados, a caracterização das transformações de migração e a comparação das evidências comportamentais disponíveis nas duas implementações.
+Este capítulo apresenta os resultados da sistematização parcialmente retrospectiva da migração da BSN do ROS~1 para o ROS~2, organizados segundo as atividades da abordagem proposta. Os artefatos e as evidências de realização dessas atividades fundamentam a avaliação da aplicabilidade da abordagem (RQ1). A identificação das realizações dos comportamentos e a análise das implementações fundamentam a caracterização das transformações de migração (RQ3), enquanto a comparação dos oráculos e dos resultados de execução fundamenta a avaliação da preservação comportamental (RQ2).
 
 \section{Compreensão de Programas na BSN}
 \label{sec:compreensao-res}
@@ -870,11 +870,15 @@ A reconstrução utiliza os resultados os resultados preservados no repositório
 
 Os cenários BDD apresentados na etapa de Especificação Comportamental possuem definições de passos que preparam as condições de execução e observam o comportamento da BSN por meio das interfaces ROS. Neste trabalho, as execuções foram realizadas utilizando as infraestruturas de testes disponíveis nas duas plataformas. O ROS~1 utiliza \texttt{pytest-bdd} integrado ao \texttt{rostest}, enquanto o ROS~2 utiliza \texttt{pytest-bdd} integrado ao \texttt{launch\_testing}. Os arquivos de inicialização do ROS~1 e os executores de teste do ROS~2 permitem executar os grupos de cenários separadamente, com a inicialização dos componentes necessários a cada grupo. Os relatórios internos dos executores registram os resultados por caso BDD, e os procedimentos de replicação estão disponíveis nos repositórios experimentais da BSN~\cite{BSN_ROS1_EXPERIMENTOS,BSN_ROS2_EXPERIMENTOS}.
 
+As execuções dos testes propõe comparar o comportamento entre as implementações e obter métricas de cobertura de código. Para a análise de cobertura, foram consideradas execuções instrumentadas da amostra selecionada, da suíte BDD e dos testes de pacotes.
+
 % Preparação ROS 1: metrics + pytest-bdd; procedimentos em https://github.com/gabrielbfranca/bsn/blob/4157025a4647bc2a47b83ad0a8432798f110f218/README.md
 % Preparação ROS 2: integração metrics + unit_tests em 4efc19bf1f8ba2c331e0457e469bb1f54af4b36b; referência em 9c7a955a287320a49717a63f4093c5284e528f67; reexecução em 6dc0b4eaa9eae05efef04734ff92f0ea86a4c54f.
 % Procedimentos e preservação das asserções: https://github.com/rdinizcal/bsn2/blob/425ebe974e4b263111aed35845c346e0b681327c/README.md
 
 A amostra foi delimitada aos grupos \texttt{check\_bsn} e \texttt{health\_status} e ao cenário BDD15 do grupo \texttt{managing\_system}. Os cenários selecionados abrangem a transmissão de leituras, a propagação de risco, a disponibilização do estado de saúde do paciente, a indisponibilidade do CentralHub e a comunicação entre os componentes de monitoramento e registro. A seleção considera as responsabilidades de implementação associadas às transformações T1, T2 e T3. Em particular, BDD15 investiga as interfaces de encaminhamento dos registros de eventos, estados operacionais e energia, associadas ao \texttt{Probe} no ROS~1 e ao \texttt{SystemMonitor} no ROS~2. A Tabela~\ref{tab:cenarios-amostra-comportamental} apresenta os contratos selecionados.
+
+A amostra compreende seis cenários BDD, totalizando treze casos de teste em cada plataforma devido às parametrizações de BDD03 e BDD15. A execução no ROS~1 constitui a referência para a comparação comportamental com o ROS~2.
 
 \begin{table}[htbp]
 \centering
@@ -1158,7 +1162,7 @@ A comparação evidencia que a correspondência entre cenários das duas impleme
 
 A referência comportamental é constituída pelos resultados observados no ROS~1 para os cenários selecionados. A comparação com o ROS~2 considera as especificações comportamentais e os critérios de verificação apresentados na Tabela~\ref{tab:gt-validacao-oraculos}. Os relatórios internos JUnit/XML registram os resultados das asserções e, quando disponíveis, os valores capturados nas interfaces ROS.
 
-A Tabela~\ref{tab:gt-validacao-amostra} reúne as evidências de execução dos seis cenários selecionados. BDD03 é parametrizado pelos seis sensores da BSN e BDD15 pelos três canais de registro, totalizando treze casos de teste em cada plataforma. A tabela apresenta exemplos dos valores observados, a presença ou ausência das saídas investigadas e os resultados das verificações das interfaces de comunicação.
+A Tabela~\ref{tab:gt-validacao-amostra} reúne as evidências de execução dos casos selecionados, apresentando exemplos dos valores observados, a presença ou ausência das saídas investigadas e os resultados das verificações das interfaces de comunicação.
 
 \begin{comment}
 Fontes históricas dos resultados anteriormente apresentados na tabela, preservadas para consulta; não são fontes dos novos valores (caminhos relativos à raiz de https://github.com/richardjlv/bsn_traces):
@@ -1195,6 +1199,7 @@ campanhas_traces/ros2_20261025T054442Z_l7kfhjkk/managing_system/internal_junit/t
 campanhas_traces/ros2_20261025T054442Z_l7kfhjkk/manifest.json
 Os três casos parametrizados acima são aprovados. Os outros três casos do XML não pertencem à amostra de BDD15. A interpretação das aprovações considera a implementação do passo system_log_subscribes_to_collector_topic, em features/steps/test_managing_system.py, no branch campanhas/traces-features-2026-10-21 de https://github.com/richardjlv/bsn2.
 \end{comment}
+
 
 \begin{table}[htbp]
 \centering

@@ -21,7 +21,8 @@
 \contentsline {section}{\numberline {2.7}Rastreabilidade entre Comportamentos e Implementação}{13}{section.2.7}%
 \contentsline {section}{\numberline {2.8}Testes de Regressão e Preservação Comportamental}{14}{section.2.8}%
 \contentsline {chapter}{\numberline {3}Caracterização do estudo de caso}{16}{chapter.3}%
-\contentsline {subsection}{\numberline {3.0.1} Body Sensor Network (BSN)}{16}{subsection.3.0.1}%
+\contentsline {section}{\numberline {3.1}Body Sensor Network (BSN)}{16}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Contexto do estudo de caso}{17}{section.3.2}%
 \contentsline {chapter}{\numberline {4}Metodologia}{18}{chapter.4}%
 \contentsline {section}{\numberline {4.1}Fase de \textit {Ground Truth} Comportamental}{18}{section.4.1}%
 \contentsline {subsection}{\numberline {4.1.1}Compreensão de Programas}{20}{subsection.4.1.1}%
@@ -33,23 +34,26 @@
 \contentsline {subsection}{\numberline {4.2.3}Implementação}{28}{subsection.4.2.3}%
 \contentsline {subsection}{\numberline {4.2.4}Validação Comportamental}{28}{subsection.4.2.4}%
 \contentsline {section}{\numberline {4.3}Especificação da Avaliação}{30}{section.4.3}%
+\contentsline {paragraph}{RQ1 -- Aplicabilidade e limitações.}{30}{section*.9}%
+\contentsline {paragraph}{RQ2 -- Preservação comportamental.}{31}{section*.10}%
+\contentsline {paragraph}{RQ3 -- Caracterização das transformações de migração.}{31}{section*.11}%
 \contentsline {chapter}{\numberline {5}Resultados}{32}{chapter.5}%
 \contentsline {section}{\numberline {5.1}Compreensão de Programas na BSN}{32}{section.5.1}%
 \contentsline {section}{\numberline {5.2}Especificação Comportamental na BSN}{35}{section.5.2}%
-\contentsline {paragraph}{Origem e delimitação dos comportamentos:}{35}{section*.9}%
-\contentsline {paragraph}{Cenários BDD recuperados.}{36}{section*.10}%
-\contentsline {paragraph}{Exemplo de requisito temporal: detecção de emergência.}{37}{section*.11}%
-\contentsline {paragraph}{Exemplo de contrato entre componentes}{37}{section*.12}%
-\contentsline {paragraph}{Síntese dos resultados da etapa.}{38}{section*.13}%
+\contentsline {paragraph}{Origem e delimitação dos comportamentos:}{35}{section*.12}%
+\contentsline {paragraph}{Cenários BDD recuperados.}{36}{section*.13}%
+\contentsline {paragraph}{Exemplo de requisito temporal: detecção de emergência.}{37}{section*.14}%
+\contentsline {paragraph}{Exemplo de contrato entre componentes}{37}{section*.15}%
+\contentsline {paragraph}{Síntese dos resultados da etapa.}{38}{section*.16}%
 \contentsline {section}{\numberline {5.3}Resultados da Identificação das Realizações dos Comportamentos}{38}{section.5.3}%
 \contentsline {subsection}{\numberline {5.3.1}Comportamentos e interfaces selecionadas}{38}{subsection.5.3.1}%
 \contentsline {subsection}{\numberline {5.3.2}Localização das realizações no ROS~1}{39}{subsection.5.3.2}%
 \contentsline {subsection}{\numberline {5.3.3}Delimitação das responsabilidades para o planejamento}{41}{subsection.5.3.3}%
 \contentsline {section}{\numberline {5.4}Reconstrução das Transformações de Migração e Implementação em ROS~2}{41}{section.5.4}%
 \contentsline {subsection}{\numberline {5.4.1}Transformações identificadas}{42}{subsection.5.4.1}%
-\contentsline {paragraph}{T1 -- Gerenciamento de ciclo de vida.}{42}{section*.14}%
-\contentsline {paragraph}{T2 -- Ampliação do monitoramento.}{42}{section*.15}%
-\contentsline {paragraph}{T3 -- Adaptação da comunicação e reorganização funcional.}{43}{section*.16}%
+\contentsline {paragraph}{T1 -- Gerenciamento de ciclo de vida.}{42}{section*.17}%
+\contentsline {paragraph}{T2 -- Ampliação do monitoramento.}{42}{section*.18}%
+\contentsline {paragraph}{T3 -- Adaptação da comunicação e reorganização funcional.}{43}{section*.19}%
 \contentsline {subsection}{\numberline {5.4.2}Registro das Transformações de Migração}{43}{subsection.5.4.2}%
 \contentsline {section}{\numberline {5.5}Estabelecimento da \textit {Ground Truth} e Validação Comportamental da BSN}{46}{section.5.5}%
 \contentsline {subsection}{\numberline {5.5.1}Preparação dos testes e delimitação dos comportamentos}{46}{subsection.5.5.1}%
@@ -57,27 +61,27 @@
 \contentsline {subsection}{\numberline {5.5.3}Confronto das evidências de execução}{50}{subsection.5.5.3}%
 \contentsline {chapter}{\numberline {6}Avaliação e discussão}{52}{chapter.6}%
 \contentsline {section}{\numberline {6.1}RQ1 -- Aplicabilidade e Limitações}{52}{section.6.1}%
-\contentsline {paragraph}{C1 -- Viabilidade das atividades.}{52}{section*.17}%
-\contentsline {paragraph}{C2 -- Utilidade dos artefatos e resultados.}{53}{section*.18}%
-\contentsline {paragraph}{C3 -- Limitações identificadas.}{53}{section*.19}%
-\contentsline {paragraph}{Síntese da RQ1.}{54}{section*.20}%
+\contentsline {paragraph}{C1 -- Viabilidade das atividades.}{52}{section*.20}%
+\contentsline {paragraph}{C2 -- Utilidade dos artefatos e resultados.}{52}{section*.21}%
+\contentsline {paragraph}{C3 -- Limitações identificadas.}{53}{section*.22}%
+\contentsline {paragraph}{Síntese da RQ1.}{54}{section*.23}%
 \contentsline {section}{\numberline {6.2}RQ2 -- Preservação Comportamental}{54}{section.6.2}%
-\contentsline {paragraph}{Correspondência entre os contratos.}{54}{section*.21}%
-\contentsline {paragraph}{Alcance das evidências de preservação.}{55}{section*.22}%
-\contentsline {paragraph}{Abrangência estrutural dos testes comportamentais.}{55}{section*.23}%
-\contentsline {paragraph}{Limitações da comparação.}{55}{section*.24}%
-\contentsline {paragraph}{Síntese da RQ2.}{57}{section*.25}%
+\contentsline {paragraph}{Correspondência entre os contratos.}{54}{section*.24}%
+\contentsline {paragraph}{Alcance das evidências de preservação.}{55}{section*.25}%
+\contentsline {paragraph}{Abrangência estrutural dos testes comportamentais.}{55}{section*.26}%
+\contentsline {paragraph}{Limitações da comparação.}{55}{section*.27}%
+\contentsline {paragraph}{Síntese da RQ2.}{57}{section*.28}%
 \contentsline {section}{\numberline {6.3}RQ3 -- Caracterização das Transformações de Migração}{57}{section.6.3}%
-\contentsline {paragraph}{Delimitação das responsabilidades analisadas.}{58}{section*.26}%
-\contentsline {paragraph}{Métricas estruturais das classes selecionadas.}{58}{section*.27}%
-\contentsline {paragraph}{Interpretação das transformações.}{58}{section*.28}%
-\contentsline {paragraph}{Limites da comparação estrutural.}{61}{section*.29}%
-\contentsline {paragraph}{Síntese da RQ3.}{61}{section*.30}%
+\contentsline {paragraph}{Delimitação das responsabilidades analisadas.}{58}{section*.29}%
+\contentsline {paragraph}{Métricas estruturais das classes selecionadas.}{58}{section*.30}%
+\contentsline {paragraph}{Interpretação das transformações.}{58}{section*.31}%
+\contentsline {paragraph}{Limites da comparação estrutural.}{61}{section*.32}%
+\contentsline {paragraph}{Síntese da RQ3.}{61}{section*.33}%
 \contentsline {section}{\numberline {6.4}Ameaças à Validade}{61}{section.6.4}%
 \contentsline {chapter}{\numberline {7}Conclusão}{63}{chapter.7}%
 \contentsline {section}{\numberline {7.1}Contribuições do Trabalho}{64}{section.7.1}%
 \contentsline {section}{\numberline {7.2}Trabalhos Futuros}{64}{section.7.2}%
-\contentsline {chapter}{Refer\^encias}{66}{section*.31}%
+\contentsline {chapter}{Refer\^encias}{66}{section*.34}%
 \babel@toc {american}{}\relax 
 \babel@toc {american}{}\relax 
 \babel@toc {english}{}\relax 

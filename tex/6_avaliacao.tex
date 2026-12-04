@@ -9,15 +9,66 @@ A RQ1 examina a aplicabilidade da abordagem proposta a partir da reconstrução 
 
 \paragraph{C1 -- Viabilidade das atividades.}
 
-Os resultados do Capítulo~5 mostram que foi possível recuperar e reconstruir evidências correspondentes às atividades da abordagem. A Compreensão de Programas foi apoiada pelas visões estáticas e dinâmicas produzidas em trabalhos anteriores sobre a BSN, enquanto a Especificação Comportamental utilizou propriedades documentadas e cenários BDD disponíveis no legado. O Estabelecimento da \textit{Ground Truth} Comportamental foi realizado a partir dos testes disponíveis e das execuções realizadas neste trabalho no ROS~1, considerando seus critérios de aceitação e os resultados observados.
+A Tabela~\ref{tab:avaliacao-c1} relaciona os artefatos esperados das etapas da abordagem às evidências disponíveis no estudo de caso, permitindo examinar a viabilidade de sua realização ou reconstrução.
 
-Na fase de migração, a Identificação das Realizações dos Comportamentos foi sistematizada retrospectivamente por meio da inspeção do código-fonte, dos grafos de chamadas e das interfaces de comunicação, complementada pelas contagens de execução dos métodos no ROS~1. Essas informações permitiram relacionar cenários BDD com entidades e responsabilidades da implementação legada. A partir desse mapeamento, foram caracterizadas as transformações T1--T3, apresentadas na Seção~\ref{sec:resultados-planejamento-transformacoes}. A implementação existente no ROS~2 forneceu as evidências das mudanças realizadas, enquanto a Validação Comportamental foi realizada pela comparação dos testes, oráculos e resultados das execuções realizadas neste trabalho nas duas versões.
+\begin{table}[htbp]
+\centering
+\small
+\caption{Evidências da viabilidade das atividades da abordagem}
+\label{tab:avaliacao-c1}
+\begin{tabularx}{\textwidth}{@{}p{0.27\textwidth}XX@{}}
+\toprule
+\textbf{Etapa} & \textbf{Artefato esperado} & \textbf{Evidência disponível} \\
+\midrule
 
-Entretanto, a viabilidade observada não corresponde à execução prospectiva de todas as atividades conforme a abordagem proposta, uma vez que a identificação das realizações e a caracterização das transformações foram sistematizadas posteriormente. Assim, os resultados demonstram a possibilidade de reconstruir e relacionar essas atividades no estudo de caso, mas não que tenham orientado a migração original.
+Compreensão de Programas &
+Visões estáticas e dinâmicas &
+Grafos de chamadas e de comunicação da BSN. \\
+
+\addlinespace
+
+Especificação Comportamental &
+Cenários BDD revisados &
+Propriedades documentadas e cenários BDD disponíveis. \\
+
+\addlinespace
+
+\textit{Ground Truth} Comportamental &
+Referência comportamental &
+Oráculos e registros de execução dos testes no ROS~1. \\
+
+\addlinespace
+
+Identificação das Realizações &
+\textit{Scenario Realization Mapping} &
+Mapeamento entre cenários, entidades e responsabilidades, apoiado pelas contagens de execução dos métodos. \\
+
+\addlinespace
+
+Planejamento das Transformações &
+\textit{Migration Transformation Record} &
+Registro retrospectivo das transformações T1--T3. \\
+
+\addlinespace
+
+Implementação &
+Sistema migrado &
+Implementação da BSN em ROS~2. \\
+
+\addlinespace
+
+Validação Comportamental &
+Testes adaptados e evidências comportamentais &
+Oráculos e resultados das execuções no ROS~1 e no ROS~2. \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
 
 \paragraph{C2 -- Utilidade dos artefatos e resultados.}
 
-A principal contribuição observada está nas relações estabelecidas entre os resultados das diferentes etapas. O conhecimento recuperado na Compreensão de Programas forneceu informações sobre a organização e as interfaces da BSN, utilizadas na interpretação dos comportamentos e na identificação de suas realizações. Os cenários BDD, por sua vez, estabeleceram contratos comportamentais que serviram tanto para construção da referência no ROS~1 quanto à delimitação das responsabilidades examinadas na implementação.
+A utilidade dos artefatos é examinada a partir das informações utilizadas nas atividades posteriores e dos resultados que elas auxiliam a obter. As visões estáticas e dinâmicas da BSN forneceram informações sobre suas entidades e interfaces de comunicação, utilizadas na localização das realizações comportamentais. Os cenários BDD permitiram delimitar os comportamentos e as responsabilidades investigadas na caracterização das transformações, além de estabelecer a referência para a validação comportamental.
 
 O cenário BDD03 exemplifica essa relação. A especificação da recepção de leituras permitiu orientar a identificação das entidades envolvidas na comunicação entre sensores e \texttt{CentralHub}. O mapeamento resultante, complementado pelas contagens de execução dos métodos no ROS~1, relacionou esse contrato com as responsabilidades de transmissão e recepção, posteriormente examinadas na transformação T3. Na análise comportamental, o mesmo contrato forneceu uma referência para comparar os oráculos e os resultados de execução nas duas implementações.
 
@@ -49,7 +100,7 @@ Entretanto, os resultados sustentam a aplicabilidade da abordagem como procedime
 \section{RQ2 -- Preservação Comportamental}
 \label{sec:avaliacao-rq2}
 
-A RQ2 examina quais evidências recuperadas permitem avaliar a preservação dos contratos comportamentais selecionados durante a migração da BSN. A análise considera a correspondência entre os contratos, os oráculos implementados e os resultados de execução apresentados na Seção~\ref{sec:resultados-validacao-bsn}.
+A RQ2 utiliza como referência as especificações comportamentais e as evidências obtidas nas execuções dos treze casos de teste no ROS~1. Sua avaliação considera a correspondência dos critérios efetivamente verificados pelos oráculos e os resultados observados no ROS~2. Essa comparação permite examinar a preservação dos comportamentos sem exigir que suas realizações internas permaneçam inalteradas durante a migração.
 
 
 
@@ -262,7 +313,7 @@ Entretanto, a persistência das leituras fisiológicas, a recuperação integrad
 \section{RQ3 -- Caracterização das Transformações de Migração}
 \label{sec:avaliacao-rq3}
 
-A RQ3 examina como as responsabilidades de implementação associadas aos contratos comportamentais selecionados foram transformadas durante a migração da BSN do ROS~1 para o ROS~2. A análise parte das responsabilidades delimitadas na Tabela~\ref{tab:res-escopo-identificado} e das transformações T1--T3 apresentadas na Seção~\ref{sec:resultados-planejamento-transformacoes}, examinando a distribuição das responsabilidades, os mecanismos de organização e as características estruturais das classes envolvidas.
+A RQ3 examina como as responsabilidades de implementação associadas aos comportamentos selecionados foram transformadas durante a migração da BSN. A partir das associações estabelecidas entre os cenários BDD e as responsabilidades identificadas no ROS~1, são examinadas suas realizações na implementação ROS~2. Essa comparação fundamenta a caracterização das transformações T1--T3, complementada pelas métricas estruturais das entidades envolvidas.
 
 \paragraph{Delimitação das responsabilidades analisadas.}
 

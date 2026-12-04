@@ -6,7 +6,7 @@
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {2.1}{\ignorespaces figura do artigo \cite {ros2} mostrando as interfaces do ROS}}{7}{figure.2.1}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces Arquitetura da BSN \cite {Gil2021BodySN}}}{16}{figure.3.1}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Arquitetura da BSN~\cite {Gil2021BodySN}}}{16}{figure.3.1}%
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {4.1}{\ignorespaces \textit {pipeline} da metodologia}}{19}{figure.4.1}%
 \contentsline {figure}{\numberline {4.2}{\ignorespaces procedimento da especificação}}{22}{figure.4.2}%
