@@ -42,7 +42,7 @@ A visão estática contribui com evidências sobre a estrutura de implementaçã
 \section{Especificação Comportamental na BSN}
 \label{sec:resultados-especificacao-bsn}
 
-A Especificação Comportamental da BSN foi reconstruída a partir das propriedades do sistema descritas por Rodrigues et al.~\cite{Rodrigues_2018}, dos cenários BDD disponíveis para a implementação legada em ROS~1, do aprimoramento e da documentação de sua organização e rastreabilidade no repositório de \texttt{bsn\_traces}~\cite{Viana}. O objetivo desta análise é identificar os comportamentos selecionados e apresentar como suas expectativas foram expressas em cenários Gherkin. A análise considera os artefatos do repositório \texttt{richardjlv/bsn\_} \cite{BSN_ROS1_BDD}.
+A Especificação Comportamental da BSN foi reconstruída a partir das propriedades do sistema descritas por Rodrigues et al.~\cite{Rodrigues_2018} e dos cenários BDD da implementação legada em ROS~1, com suas anotações de rastreabilidade, disponíveis na branch \texttt{metrics-bdd} do repositório \texttt{gabrielbfranca/bsn}~\cite{BSN_ROS1_EXPERIMENTOS}. O objetivo desta análise é identificar os comportamentos selecionados e apresentar como suas expectativas foram expressas em cenários Gherkin.
 
 \paragraph{Origem e delimitação dos comportamentos:}
 
@@ -97,14 +97,14 @@ correspondência direta com os cenários BDD relativos
 
 \par\smallskip
 {\footnotesize
-Mapeamento das propriedades de \cite{Rodrigues_2018}.
+\textbf{Fonte:} propriedades de Rodrigues et al.~\cite{Rodrigues_2018} e cenários BDD do ROS~1~\cite{BSN_ROS1_EXPERIMENTOS}.
 }
 
 \end{table}
 
 \paragraph{Cenários BDD recuperados.}
 
-O levantamento de \texttt{bsn\_traces}~\cite{Viana} organiza a suíte em oito famílias de arquivos \texttt{.feature} e cataloga 24 definições de cenários, identificadas documentalmente como \texttt{BDD01}--\texttt{BDD24}, além de quinze critérios complementares, \texttt{BSN-C01}--\texttt{BSN-C15}. Os identificadores \texttt{BSN-Pxx} remetem às propriedades de origem.
+Os oito arquivos \texttt{.feature} examinados no ROS~1 contêm 24 definições de cenários, identificadas nas anotações de rastreabilidade como \texttt{BDD01}--\texttt{BDD24}. Essas anotações registram 15 critérios complementares, de \texttt{BSN-C01} a \texttt{BSN-C15}, e usam \texttt{BSN-Pxx} para remeter às propriedades de origem~\cite{BSN_ROS1_EXPERIMENTOS}.
 
 O requisito temporal de emergência está representado no arquivo \texttt{BSN-\allowbreak P03.feature}. O arquivo \texttt{check\_\allowbreak bsn.feature} reúne cenários de recepção e classificação de leituras, o \texttt{data\_\allowbreak persistance.feature} aborda persistência e \texttt{health\_\allowbreak status.feature} especifica o estado de saúde do paciente. Outros arquivos \texttt{.feature} registram contratos de monitoramento, adaptação e comunicação. Em conjunto, esses artefatos documentam expectativas comportamentais para a BSN legada.
 
@@ -899,7 +899,7 @@ BDD15 / BSN-C07 & Sistema de registro em execução. & Consulta às interfaces d
 \bottomrule
 \end{tabularx}
 \par\smallskip
-{\footnotesize\textbf{Fonte:} elaboração própria a partir dos cenários BDD da BSN e de seus identificadores documentados~\cite{Viana}.}
+{\footnotesize\textbf{Fonte:} elaboração própria a partir dos cenários do ROS~1 e do mapeamento da amostra no ROS~2, disponíveis nas branches \texttt{metrics-bdd}~\cite{BSN_ROS1_EXPERIMENTOS,BSN_ROS2_EXPERIMENTOS}.}
 \end{table}
 
 Como exemplo da preparação dos testes no ROS~1, o cenário BDD03, apresentado na Listagem~\ref{lst:bsn-c01-ros1}, foi relacionado ao arquivo \texttt{check\_bsn.feature} e às definições de passos em \texttt{test\_check\_bsn.py}. A verificação utiliza valores capturados nos tópicos do sensor e do CentralHub, comparados pela função \path{count_and_get_matching_elements_with_time}. A Figura~\ref{fig:gt-instrumentacao-bdd03} apresenta a relação entre os artefatos de teste identificados na inspeção. No ROS~2, os executores em \texttt{features/test} inicializam o sistema, verificam a disponibilidade operacional dos nós e acionam as definições de passos em \texttt{features/steps}. Os relatórios internos JUnit/XML registram os resultados por caso de teste, independentemente do resultado do executor externo. O cenário BDD15 é especificado em \texttt{managing\_system.feature} nas duas plataformas e possui três casos parametrizados, correspondentes aos tópicos \texttt{/log\_event}, \texttt{/log\_status} e \texttt{/log\_energy\_status}.

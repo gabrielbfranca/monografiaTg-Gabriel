@@ -37,6 +37,11 @@
 \btxnamefont {\btxlastnamefont {Portugal}, David}, \btxnamefont {Rui\btxfnamespacelong P. \btxlastnamefont {Rocha}}\btxandcomma {} \btxandlong {}\ \btxnamefont {João\btxfnamespacelong P. \btxlastnamefont {Castilho}}\btxauthorcolon\ \btxjtitlefont {\btxifchangecase {Inquiring the robot operating system community on the state of adoption of the {ROS 2} robotics middleware}{Inquiring the robot operating system community on the state of adoption of the {ROS 2} robotics middleware}}.
 \newblock \btxjournalfont {International Journal of Intelligent Robotics and Applications}, 9:454--479, 2025.
 
+\bibitem {BSN_DEFEITO_B7}
+\btxtitlefont {\btxifchangecase {Classificação de risco na suíte regular {ROS 1}}{Classificação de risco na suíte regular {ROS 1}}}.
+\newblock Relatório experimental de reprodução do defeito B7, 2026.
+\newblock {\latintext \btxurlfont{https://github.com/richardjlv/bsn_traces/blob/main/diagnosticos/b7_suite_ros1_2026-11-02/README.md}}, Acesso em: 4 dez. 2026.
+
 \bibitem {malavolta2020}
 \btxnamefont {\btxlastnamefont {Malavolta}, Ivano}, \btxnamefont {Grace \btxlastnamefont {Lewis}}, \btxnamefont {Bradley \btxlastnamefont {Schmerl}}, \btxnamefont {Patricia \btxlastnamefont {Lago}}\btxandcomma {} \btxandlong {}\ \btxnamefont {David \btxlastnamefont {Garlan}}\btxauthorcolon\ \btxtitlefont {\btxifchangecase {How do you architect your robots? state of the practice and guidelines for ros-based systems}{How do you architect your robots? State of the practice and guidelines for ROS-based systems}}.
 \newblock \Btxinlong {}\ \btxtitlefont {Proceedings of the ACM/IEEE 42nd International Conference on Software Engineering: Software Engineering in Practice}, \btxpageslong {}\ 31--40, 2020.
@@ -176,16 +181,6 @@
 \bibitem {Insa2018}
 \btxnamefont {\btxlastnamefont {Insa}, David}, \btxnamefont {Sergio \btxlastnamefont {P{\'e}rez}}, \btxnamefont {Josep \btxlastnamefont {Silva}}\btxandcomma {} \btxandlong {}\ \btxnamefont {Salvador \btxlastnamefont {Tamarit}}\btxauthorcolon\ \btxjtitlefont {\btxifchangecase {Behaviour preservation across code versions in erlang}{Behaviour Preservation across Code Versions in Erlang}}.
 \newblock \btxjournalfont {Scientific Programming}, 2018:9251762, 2018.
-
-\bibitem {Viana}
-\btxtitlefont {\btxifchangecase {Bsn traces: registros e evidências de testes da body sensor network}{BSN Traces: registros e evidências de testes da Body Sensor Network}}.
-\newblock Repositório de artefatos de pesquisa no GitHub, 2026.
-\newblock {\latintext \btxurlfont{https://github.com/richardjlv/bsn_traces}}, Acesso em: 24 nov. 2026.
-
-\bibitem {BSN_ROS1_BDD}
-\btxnamefont {\btxlastnamefont {Gabriel~França}, Richard\btxfnamespacelong Junio\btxfnamespacelong Lima~e}\btxauthorcolon\ \btxtitlefont {\btxifchangecase {Fork da sa-bsn: implementação de cenários bdd da implementação ros 1}{Fork da SA-BSN: implementação de cenários BDD da implementação ROS 1}}.
-\newblock Repositório de código-fonte no GitHub, 2026.
-\newblock {\latintext \btxurlfont{https://github.com/richardjlv/bsn_}}, Branch pytest-bdd.
 
 \bibitem {BSN_ROS1_EXPERIMENTOS}
 \btxtitlefont {\btxifchangecase {Body sensor network --- implementação ros 1 e resultados experimentais}{Body Sensor Network --- Implementação ROS 1 e resultados experimentais}}.

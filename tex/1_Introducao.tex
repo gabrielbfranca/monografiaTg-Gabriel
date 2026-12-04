@@ -18,8 +18,8 @@ A migração para o ROS~2~\cite{ros2} é, portanto, necessária. Essa nova gera�
 
 % NOTA: exemplo concreto adicionado para ilustrar o risco de perda de comportamento.
 
-Além das dificuldades de adoção do ROS~2, a mudança de plataforma pode alterar comportamentos de forma silenciosa ou preservar defeitos da implementação de origem. Na \textit{Body Sensor Network} (BSN), adotada como estudo de caso neste trabalho, foi identificado um defeito na implementação ROS~1 que utilizava intervalos fisiológicos para classificar índices de risco, em vez das faixas percentuais correspondentes. Embora o índice de risco fosse calculado corretamente, sua categoria poderia ser determinada incorretamente. Esse caso evidencia a importância de estabelecer uma \textit{Ground Truth} comportamental fundamentada nos requisitos do sistema, evitando que comportamentos defeituosos sejam adotados como referência para a validação da implementação migrada.
-
+Além das dificuldades de adoção do ROS~2, a mudança de plataforma pode alterar comportamentos de forma silenciosa ou preservar defeitos da implementação de origem. Na \textit{Body Sensor Network} (BSN), adotada como estudo de caso neste trabalho, foi identificado um defeito na implementação ROS~1 que utilizava intervalos fisiológicos para classificar índices de risco, em vez das faixas percentuais correspondentes~\cite{BSN_DEFEITO_B7}. Em um dos testes que reproduziram o defeito, o erro afetou apenas a categoria atribuída ao índice de risco, cujo valor foi calculado corretamente. Esse caso evidencia a importância de estabelecer uma \textit{Ground Truth} comportamental fundamentada nos requisitos do sistema, evitando que comportamentos defeituosos sejam adotados como referência para a validação da implementação migrada.
+% impossível não citar defeitos sem mencionar a contribuição do richard pois isso vai além do que está em meus resultados.
 \section{Lacuna de pesquisa}
 
 % NOTA: parágrafo novo. Torna explícita a lacuna que justifica a contribuição.

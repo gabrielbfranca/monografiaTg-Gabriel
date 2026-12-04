@@ -5,6 +5,7 @@
 \backcite {OpenRoboticsMetrics2025}{{1}{1.1}{section.1.1}}
 \backcite {ros2}{{1}{1.1}{section.1.1}}
 \backcite {Portugal2025ROS2Adoption}{{1}{1.1}{section.1.1}}
+\backcite {BSN_DEFEITO_B7}{{1}{1.1}{section.1.1}}
 \backcite {malavolta2020}{{2}{1.2}{section.1.2}}
 \backcite {caldas2024runtime}{{2}{1.2}{section.1.2}}
 \backcite {santos2021high}{{2}{1.2}{section.1.2}}
@@ -63,14 +64,14 @@
 \backcite {tgsamuelcouto}{{32}{5.1}{section.5.1}}
 \backcite {tgsamuelcouto}{{34}{5.1}{figure.5.2}}
 \backcite {Rodrigues_2018}{{35}{5.2}{section.5.2}}
-\backcite {Viana}{{35}{5.2}{section.5.2}}
-\backcite {BSN_ROS1_BDD}{{35}{5.2}{section.5.2}}
+\backcite {BSN_ROS1_EXPERIMENTOS}{{35}{5.2}{section.5.2}}
 \backcite {Rodrigues_2018}{{35}{5.2}{section*.12}}
 \backcite {Rodrigues_2018}{{36}{5.1}{table.5.1}}
-\backcite {Viana}{{36}{5.2}{section*.13}}
+\backcite {BSN_ROS1_EXPERIMENTOS}{{36}{5.1}{table.5.1}}
+\backcite {BSN_ROS1_EXPERIMENTOS}{{36}{5.2}{section*.13}}
 \backcite {BSN_ROS1_EXPERIMENTOS}{{40}{5.3}{table.5.3}}
 \backcite {BSN_ROS1_EXPERIMENTOS,BSN_ROS2_EXPERIMENTOS}{{46}{5.5.1}{subsection.5.5.1}}
-\backcite {Viana}{{47}{5.7}{table.5.7}}
+\backcite {BSN_ROS1_EXPERIMENTOS,BSN_ROS2_EXPERIMENTOS}{{47}{5.7}{table.5.7}}
 \backcite {BSN_ROS1_EXPERIMENTOS,BSN_ROS2_EXPERIMENTOS}{{49}{5.8}{table.5.8}}
 \backcite {BSN_ROS1_EXPERIMENTOS,BSN_ROS2_EXPERIMENTOS}{{50}{5.9}{table.5.9}}
 \backcite {BSN_ROS1_EXPERIMENTOS,BSN_ROS2_EXPERIMENTOS}{{57}{6.3}{table.6.3}}
