@@ -1,8 +1,42 @@
 \label{cap:avaliacao}
 
-Este capítulo discute os resultados apresentados no Capítulo~\ref{cap:resultados} em relação às questões de pesquisa definidas na Introdução e aos critérios de avaliação descritos na Seção~\ref{sec:delineamento-avaliacao}.
 
-\section{RQ1 -- Aplicabilidade e Limitações}
+Este capítulo avalia a abordagem proposta a partir dos resultados apresentados no Capítulo~\ref{cap:resultados}. A avaliação é organizada segundo as três questões de pesquisa apresentadas na Introdução, combinando a análise qualitativa dos artefatos, a comparação dos resultados comportamentais e a análise das transformações nas implementações da BSN.
+
+\section{Especificação da Avaliação}
+\label{sec:delineamento-avaliacao}
+
+A avaliação considera as três questões de pesquisa apresentadas na Introdução e examina as evidências das atividades realizadas durante a migração e de sua sistematização posterior. A avaliação combina a análise qualitativa dos artefatos, a comparação dos resultados comportamentais e a análise das transformações nas implementações da BSN.
+
+\paragraph{RQ1 -- Aplicabilidade e limitações.}
+
+A avaliação considera três critérios qualitativos:
+
+\begin{itemize}
+    \item \textbf{C1 -- Viabilidade das atividades:} verificar a correspondência entre os procedimentos propostos, as atividades realizadas ou reconstruídas e os artefatos obtidos. A viabilidade é sustentada pela existência de evidências da realização dos procedimentos e da obtenção dos artefatos esperados, considerando também os procedimentos contemplados.
+
+    \item \textbf{C2 -- Utilidade dos artefatos e resultados:} examinar as relações entre os artefatos das diferentes etapas. A utilidade é evidenciada quando as informações de um artefato são utilizadas na realização de uma atividade posterior ou na obtenção de seus resultados.
+
+    \item \textbf{C3 -- Limitações identificadas:} identificar as restrições técnicas, metodológicas e documentais a partir dos procedimentos não contemplados, das dificuldades encontradas e das limitações dos artefatos obtidos, examinando suas consequências para os resultados da abordagem.
+\end{itemize}
+
+Esses critérios permitem examinar tanto a viabilidade das atividades individualmente quanto sua integração no processo de migração.
+
+\paragraph{RQ2 -- Preservação comportamental.}
+
+A avaliação utiliza como referência a \textit{Ground Truth} comportamental da BSN no ROS~1. A comparação considera os critérios de aceitação dos cenários BDD associados às responsabilidades investigadas durante a migração.
+
+A avaliação utiliza os resultados das execuções dos casos de teste correspondentes nas duas implementações e a inspeção de seus oráculos. A utilização de testes orientados às interfaces ROS permite examinar os comportamentos observáveis sem exigir a manutenção de suas realizações internas. A inspeção dos oráculos, por sua vez, permite delimitar quais aspectos dos comportamentos são efetivamente comparáveis.
+
+Complementarmente, a cobertura de linhas e ramos permite caracterizar a abrangência estrutural das execuções da amostra BDD, da suíte BDD e dos testes de pacotes.
+
+\paragraph{RQ3 -- Caracterização das transformações de migração.}
+
+A avaliação parte da associação entre os comportamentos selecionados e as responsabilidades de implementação identificadas no ROS~1. Essa associação delimita as responsabilidades cujas realizações são comparadas entre as duas implementações, permitindo caracterizar as transformações de migração no contexto dos comportamentos investigados.
+
+A comparação considera os mecanismos utilizados para realizar essas responsabilidades, sua distribuição entre as entidades de implementação e sua eventual ampliação. As métricas de complexidade ciclomática e \textit{Weighted Methods per Class} (WMC) complementam a caracterização estrutural das transformações, considerando as diferenças de linguagem e de decomposição das responsabilidades entre as implementações.
+
+\section{Avaliação da Aplicabilidade e Limitações (RQ1)}
 \label{sec:avaliacao-rq1}
 
 A RQ1 examina a aplicabilidade da abordagem proposta a partir da reconstrução retrospectiva parcial da migração da BSN. A avaliação considera a viabilidade das atividades (C1), a utilidade dos artefatos e resultados para as etapas posteriores (C2) e as limitações identificadas (C3), conforme os critérios estabelecidos na Seção~\ref{sec:delineamento-avaliacao}.
@@ -65,6 +99,9 @@ Oráculos e resultados das execuções no ROS~1 e no ROS~2. \\
 \end{tabularx}
 \end{table}
 
+As evidências apresentadas sustentam a viabilidade das atividades da abordagem no contexto da BSN. Entretanto, essa viabilidade foi observada tanto pela realização dos procedimentos quanto pela recuperação e sistematização retrospectiva de seus artefatos, como no caso da identificação das realizações dos comportamentos e da caracterização das transformações de migração.
+
+
 
 \paragraph{C2 -- Utilidade dos artefatos e resultados.}
 
@@ -97,7 +134,7 @@ Entretanto, os resultados sustentam a aplicabilidade da abordagem como procedime
 
 
 
-\section{RQ2 -- Preservação Comportamental}
+\section{Avaliação da Preservação Comportamental (RQ2)}
 \label{sec:avaliacao-rq2}
 
 A RQ2 utiliza como referência as especificações comportamentais e as evidências obtidas nas execuções dos treze casos de teste no ROS~1. Sua avaliação considera a correspondência dos critérios efetivamente verificados pelos oráculos e os resultados observados no ROS~2. Essa comparação permite examinar a preservação dos comportamentos sem exigir que suas realizações internas permaneçam inalteradas durante a migração.
@@ -310,7 +347,7 @@ Em resposta à RQ2, as evidências recuperadas permitiram identificar correspond
 Entretanto, a persistência das leituras fisiológicas, a recuperação integrada da adaptação e a equivalência integral dos comportamentos permanecem não demonstradas. Assim, a avaliação permitiu estabelecer conclusões delimitadas sobre a preservação dos contratos selecionados, considerando o alcance dos oráculos e das evidências disponíveis.
 \end{comment}
 
-\section{RQ3 -- Caracterização das Transformações de Migração}
+\section{Avaliação das Transformações de Migração (RQ3)}
 \label{sec:avaliacao-rq3}
 
 A RQ3 examina como as responsabilidades de implementação associadas aos comportamentos selecionados foram transformadas durante a migração da BSN. A partir das associações estabelecidas entre os cenários BDD e as responsabilidades identificadas no ROS~1, são examinadas suas realizações na implementação ROS~2. Essa comparação fundamenta a caracterização das transformações T1--T3, complementada pelas métricas estruturais das entidades envolvidas.

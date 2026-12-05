@@ -286,37 +286,3 @@ As divergências já presentes na implementação legada não devem ser classifi
 
 Os artefatos esperados desta etapa são a suíte de testes comportamentais adaptada à implementação migrada e seus resultados, acompanhados do registro das discrepâncias e limitações da comparação. Em estudos retrospectivos, a suíte e suas evidências podem ser recuperadas a partir dos artefatos existentes. A automação dos cenários BDD na plataforma de destino pode utilizar ferramentas como \texttt{pytest-bdd}, associadas aos mecanismos de inicialização, comunicação e observação disponíveis no ROS~2.
 
-
-\section{Especificação da Avaliação}
-\label{sec:delineamento-avaliacao}
-
-A avaliação considera as três questões de pesquisa apresentadas na Introdução e examina as evidências das atividades realizadas durante a migração e de sua sistematização posterior. A avaliação combina a análise qualitativa dos artefatos, a comparação dos resultados comportamentais e a análise das transformações nas implementações da BSN.
-
-\paragraph{RQ1 -- Aplicabilidade e limitações.}
-
-A avaliação considera três critérios qualitativos:
-
-\begin{itemize}
-    \item \textbf{C1 -- Viabilidade das atividades:} verificar a correspondência entre os procedimentos propostos, as atividades realizadas ou reconstruídas e os artefatos obtidos. A viabilidade é sustentada pela existência de evidências da realização dos procedimentos e da obtenção dos artefatos esperados, considerando também os procedimentos contemplados.
-
-    \item \textbf{C2 -- Utilidade dos artefatos e resultados:} examinar as relações entre os artefatos das diferentes etapas. A utilidade é evidenciada quando as informações de um artefato são utilizadas na realização de uma atividade posterior ou na obtenção de seus resultados.
-
-    \item \textbf{C3 -- Limitações identificadas:} identificar as restrições técnicas, metodológicas e documentais a partir dos procedimentos não contemplados, das dificuldades encontradas e das limitações dos artefatos obtidos, examinando suas consequências para os resultados da abordagem.
-\end{itemize}
-
-Esses critérios permitem examinar tanto a viabilidade das atividades individualmente quanto sua integração no processo de migração.
-
-\paragraph{RQ2 -- Preservação comportamental.}
-
-A avaliação utiliza como referência a \textit{Ground Truth} comportamental da BSN no ROS~1. A comparação considera os critérios de aceitação dos cenários BDD associados às responsabilidades investigadas durante a migração.
-
-A avaliação utiliza os resultados das execuções dos casos de teste correspondentes nas duas implementações e a inspeção de seus oráculos. A utilização de testes orientados às interfaces ROS permite examinar os comportamentos observáveis sem exigir a manutenção de suas realizações internas. A inspeção dos oráculos, por sua vez, permite delimitar quais aspectos dos comportamentos são efetivamente comparáveis.
-
-Complementarmente, a cobertura de linhas e ramos permite caracterizar a abrangência estrutural das execuções da amostra BDD, da suíte BDD e dos testes de pacotes.
-
-\paragraph{RQ3 -- Caracterização das transformações de migração.}
-
-A avaliação parte da associação entre os comportamentos selecionados e as responsabilidades de implementação identificadas no ROS~1. Essa associação delimita as responsabilidades cujas realizações são comparadas entre as duas implementações, permitindo caracterizar as transformações de migração no contexto dos comportamentos investigados.
-
-A comparação considera os mecanismos utilizados para realizar essas responsabilidades, sua distribuição entre as entidades de implementação e sua eventual ampliação. As métricas de complexidade ciclomática e \textit{Weighted Methods per Class} (WMC) complementam a caracterização estrutural das transformações, considerando as diferenças de linguagem e de decomposição das responsabilidades entre as implementações.
-
