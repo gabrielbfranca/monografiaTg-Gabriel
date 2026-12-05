@@ -6,21 +6,21 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {5.1}{\ignorespaces Relação entre as propriedades comportamentais da BSN e os cenários BDD do ROS 1}}{36}{table.5.1}%
-\contentsline {table}{\numberline {5.2}{\ignorespaces Interfaces associadas aos comportamentos selecionados no ROS~1}}{39}{table.5.2}%
-\contentsline {table}{\numberline {5.3}{\ignorespaces Contagens de execução dos métodos associados a BDD03 no ROS~1}}{40}{table.5.3}%
-\contentsline {table}{\numberline {5.4}{\ignorespaces Mapeamento entre cenários BDD, entidades e responsabilidades no ROS~1}}{41}{table.5.4}%
-\contentsline {table}{\numberline {5.5}{\ignorespaces Delimitação retrospectiva das responsabilidades de implementação}}{42}{table.5.5}%
-\contentsline {table}{\numberline {5.6}{\ignorespaces Registro retrospectivo das transformações de migração da BSN}}{44}{table.5.6}%
-\contentsline {table}{\numberline {5.7}{\ignorespaces Cenários BDD selecionados para a análise comportamental da BSN}}{47}{table.5.7}%
-\contentsline {table}{\numberline {5.8}{\ignorespaces Comparação dos oráculos da amostra no ROS~1 e no ROS~2}}{49}{table.5.8}%
-\contentsline {table}{\numberline {5.9}{\ignorespaces Comparação dos resultados comportamentais no ROS~1 e no ROS~2}}{50}{table.5.9}%
+\contentsline {table}{\numberline {5.1}{\ignorespaces Relação entre as propriedades comportamentais da BSN e os cenários BDD do ROS 1}}{35}{table.5.1}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Interfaces associadas aos comportamentos selecionados no ROS~1}}{38}{table.5.2}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Contagens de execução dos métodos associados a BDD03 no ROS~1}}{38}{table.5.3}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces Mapeamento entre cenários BDD, entidades e responsabilidades no ROS~1}}{40}{table.5.4}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces Delimitação retrospectiva das responsabilidades de implementação}}{41}{table.5.5}%
+\contentsline {table}{\numberline {5.6}{\ignorespaces Registro retrospectivo das transformações de migração da BSN}}{43}{table.5.6}%
+\contentsline {table}{\numberline {5.7}{\ignorespaces Cenários BDD selecionados para a análise comportamental da BSN}}{46}{table.5.7}%
+\contentsline {table}{\numberline {5.8}{\ignorespaces Comparação dos oráculos da amostra no ROS~1 e no ROS~2}}{48}{table.5.8}%
+\contentsline {table}{\numberline {5.9}{\ignorespaces Comparação dos resultados comportamentais no ROS~1 e no ROS~2}}{49}{table.5.9}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {6.1}{\ignorespaces Evidências da viabilidade das atividades da abordagem}}{53}{table.6.1}%
-\contentsline {table}{\numberline {6.2}{\ignorespaces Alcance das evidências de preservação comportamental na amostra selecionada}}{56}{table.6.2}%
-\contentsline {table}{\numberline {6.3}{\ignorespaces Cobertura estrutural das execuções de testes da BSN}}{57}{table.6.3}%
-\contentsline {table}{\numberline {6.4}{\ignorespaces Complexidade das classes selecionadas na implementação ROS~1}}{59}{table.6.4}%
-\contentsline {table}{\numberline {6.5}{\ignorespaces Complexidade das classes selecionadas na implementação ROS~2}}{59}{table.6.5}%
+\contentsline {table}{\numberline {6.1}{\ignorespaces Evidências da viabilidade das atividades da abordagem}}{52}{table.6.1}%
+\contentsline {table}{\numberline {6.2}{\ignorespaces Alcance das evidências de preservação comportamental na amostra selecionada}}{55}{table.6.2}%
+\contentsline {table}{\numberline {6.3}{\ignorespaces Cobertura estrutural das execuções de testes da BSN}}{56}{table.6.3}%
+\contentsline {table}{\numberline {6.4}{\ignorespaces Complexidade das classes selecionadas na implementação ROS~1}}{58}{table.6.4}%
+\contentsline {table}{\numberline {6.5}{\ignorespaces Complexidade das classes selecionadas na implementação ROS~2}}{58}{table.6.5}%
 \addvspace {10\p@ }
 \babel@toc {american}{}\relax 
 \babel@toc {american}{}\relax 

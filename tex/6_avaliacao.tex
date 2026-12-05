@@ -326,7 +326,7 @@ Recorte anterior com ParamAdapter, associado aos cenários complementares fora d
 Em T3, foram examinadas as responsabilidades de coleta, processamento, comunicação e avaliação de risco dos sensores e do \texttt{CentralHub}. A classe \texttt{ParamAdapter} foi incluída como recorte complementar da reconfiguração, relacionada aos contratos BDD17, BDD18 e BDD23, sem constituir uma quarta transformação selecionada.
 \end{comment}
 
-As associações aos contratos BDD, registradas na Tabela~\ref{tab:res-migration-record}, fornecem o contexto comportamental para examinar essas responsabilidades. Entretanto, essas relações não demonstram que os contratos tenham orientado as decisões originais de migração nem que as transformações identificadas assegurem a preservação dos comportamentos.
+As associações aos contratos BDD, registradas na Tabela~\ref{tab:res-migration-record}, fornecem o contexto comportamental para examinar essas responsabilidades.Entretanto, essas relações não demonstram que os contratos tenham orientado as decisões originais de migração nem que as transformações identificadas assegurem a preservação dos comportamentos.
 
 \paragraph{Métricas estruturais das classes selecionadas.}
 
@@ -413,7 +413,7 @@ Em T3, a transformação caracteriza-se pela redistribuição das responsabilida
 
 A reorganização de T3 também envolve a criação dos gerenciadores. Para isso, os métodos \path{_create_config_manager()} e \path{_create_publisher_manager()} são declarados em \texttt{RosComponent} e especializados por \texttt{Sensor} e \texttt{CentralHub}. Essa estrutura corresponde ao padrão \textit{Factory Method}, permitindo a criação de gerenciadores específicos a partir de uma infraestrutura compartilhada.
 
-As métricas complementam essa caracterização. Nas classes homônimas, o WMC de \texttt{Sensor} passa de 31 para 29 e o de \texttt{CentralHub} de 21 para 31, enquanto a CC máxima permanece em 7. Entretanto, essas diferenças não correspondem à variação da complexidade funcional completa, uma vez que parte das operações passou a ser realizada por classes auxiliares. A comparação entre \texttt{G3T1\_3} e \texttt{G4T1} e seus componentes correspondentes no ROS~2 apresenta a mesma limitação, devido à alteração na distribuição das responsabilidades.
+Nas classes homônimas, o WMC de \texttt{Sensor} passa de 31 para 29 e o de \texttt{CentralHub} de 21 para 31, enquanto a CC máxima permanece em 7. Parte das operações dessas classes passou a ser realizada por classes auxiliares no ROS~2.
 
 \begin{comment}
 Interpretação das métricas do recorte complementar de ParamAdapter, mantida para consulta.
@@ -429,13 +429,9 @@ Medições exploratórias de coesão e acoplamento. Mantidas para consulta, sem 
 Também foram examinadas medições de coesão e acoplamento disponíveis nos repositórios. Na amostra de T3, o LCOM4 bruto reportado pelo \texttt{cpplcom} foi 3 para \texttt{G3T1\_3} e 2 para \texttt{G4T1}, enquanto o \texttt{pyscn} reportou LCOM4 igual a 1 para \texttt{DataProcessor}, \texttt{RiskManager}, \texttt{RiskEvaluator} e \texttt{SensorDataHandler}.\footnote{Resultados nativos de LCOM4: ROS~1, \url{https://github.com/gabrielbfranca/bsn/blob/metrics/reports/ros1_static/native/cpplcom-native.txt}; ROS~2, \url{https://github.com/rdinizcal/bsn2/blob/metrics/reports/lcom4/pyscn.json}.} Entretanto, esses valores não são diretamente comparáveis devido às diferenças nos critérios utilizados pelas ferramentas. A mesma restrição se aplica ao CBO, calculado pelo CCCC no ROS~1 e pelo \texttt{pyscn} no ROS~2.\footnote{Resultados nativos de acoplamento: ROS~1, \url{https://github.com/gabrielbfranca/bsn/blob/metrics/reports/ros1_static/native/cccc/cccc.xml}; ROS~2, \url{https://github.com/rdinizcal/bsn2/blob/metrics/reports/class_modularity/pyscn.json}.}
 \end{comment}
 
-Dessa forma, a avaliação estrutural permite caracterizar a distribuição das responsabilidades e os mecanismos utilizados nas implementações, mas não demonstrar uma melhoria quantitativa global da qualidade estrutural do sistema.
-
 \paragraph{Síntese da RQ3.}
 
 Em resposta à RQ3, a análise permitiu caracterizar três formas de transformação das responsabilidades associadas aos contratos comportamentais selecionados: adaptação tecnológica do controle de execução ao modelo de ciclo de vida do ROS~2 (T1), manutenção e ampliação funcional do monitoramento (T2) e redistribuição das operações de processamento, comunicação e avaliação de risco entre componentes especializados (T3).
-
-A inspeção das implementações e as métricas estruturais complementaram a caracterização dessas mudanças, enquanto as relações com os contratos BDD permitiram situá-las em relação aos comportamentos investigados. Os resultados descrevem as transformações identificadas retrospectivamente, sem demonstrar que a abordagem proposta tenha orientado as decisões originais da migração ou que as mudanças estruturais impliquem, por si só, preservação comportamental.
 
 \section{Ameaças à Validade}
 
