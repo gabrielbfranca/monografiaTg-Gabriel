@@ -4,7 +4,7 @@
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {1.1}{\ignorespaces Visão geral da abordagem proposta, da fase 1 (\textit {Ground Truth} Comportamental) à fase 2 (Migração).}}{4}{figure.1.1}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {2.1}{\ignorespaces Figura do artigo \cite {ros2} mostrando as interfaces do ROS}}{7}{figure.2.1}%
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Interfaces de comunicação do ROS~2. Adaptado de~\cite {ros2}.}}{7}{figure.2.1}%
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {3.1}{\ignorespaces Arquitetura da BSN~\cite {Gil2021BodySN}}}{16}{figure.3.1}%
 \addvspace {10\p@ }

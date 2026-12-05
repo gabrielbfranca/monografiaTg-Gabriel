@@ -513,11 +513,11 @@ INPUT ./tex/2_fundamentacao.tex
 INPUT ./tex/2_fundamentacao.tex
 INPUT ./tex/2_fundamentacao.tex
 INPUT tex/2_fundamentacao.tex
-INPUT ./img/ros2/architeturaROS.drawio.jpg
-INPUT ./img/ros2/architeturaROS.drawio.jpg
-INPUT ./img/ros2/architeturaROS.drawio.jpg
-INPUT ./img/ros2/architeturaROS.drawio.jpg
-INPUT ./img/ros2/architeturaROS.drawio.jpg
+INPUT ./img/ros2/arquiteturaROS2.drawio.png
+INPUT ./img/ros2/arquiteturaROS2.drawio.png
+INPUT ./img/ros2/arquiteturaROS2.drawio.png
+INPUT ./img/ros2/arquiteturaROS2.drawio.png
+INPUT ./img/ros2/arquiteturaROS2.drawio.png
 INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmbxi10.tfm
 INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmr10.tfm
 INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmtt10.tfm
