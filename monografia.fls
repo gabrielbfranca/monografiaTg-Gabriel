@@ -582,7 +582,6 @@ INPUT /usr/share/texmf/fonts/tfm/public/lm/rm-lmr10.tfm
 INPUT /usr/share/texmf/fonts/tfm/public/lm/lmmi10.tfm
 INPUT /usr/share/texmf/fonts/tfm/public/lm/lmsy10.tfm
 INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmbx10.tfm
-INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmtt10.tfm
 INPUT ./img/ros2/sensor_tg.png
 INPUT ./img/ros2/sensor_tg.png
 INPUT ./img/ros2/sensor_tg.png
@@ -594,6 +593,7 @@ INPUT ./img/ros2/central_hub_tg.png
 INPUT ./img/ros2/central_hub_tg.png
 INPUT ./img/ros2/central_hub_tg.png
 INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmri8.tfm
+INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmtt10.tfm
 INPUT ./tex/6_avaliacao.tex
 INPUT ./tex/6_avaliacao.tex
 INPUT ./tex/6_avaliacao.tex

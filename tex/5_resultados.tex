@@ -446,7 +446,7 @@ A partir das responsabilidades identificadas, foram examinadas suas dependência
 \scriptsize
 \begin{tabularx}{\linewidth}{@{}p{0.23\linewidth}XX@{}}
 \toprule
-\textbf{Responsabilidade} & \textbf{Dependência ou característica da implementação legada} & \textbf{Relação com a transformação analisada} \\
+\textbf{Responsabilidade} & \textbf{Dependência ou característica da implementação legada} & \textbf{Relação com a transformação definida na seção \ref{sec:resultados-planejamento-transformacoes}} \\
 \midrule
 Controlar a execução e o estado operacional dos componentes. & \texttt{Sensor} e \texttt{CentralHub}: laços de execução ROS, controle de atividade e gerenciamento de bateria. & T1 -- Adaptação do controle da execução ao gerenciamento de ciclo de vida do ROS~2. \\
 \addlinespace
@@ -707,7 +707,7 @@ e Implementação em ROS~2}
 
 
 
-A partir das responsabilidades delimitadas na Seção~\ref{subsec:res-identificacao-delimitacao}, foram examinadas suas realizações na implementação ROS~2 da BSN\footnote{\url{https://github.com/rdinizcal/bsn2/tree/data-persistance-testing}}. A reconstrução retrospectiva buscou identificar como essas responsabilidades foram mantidas, adaptadas, reorganizadas ou ampliadas diante das diferenças entre as plataformas.
+A partir das responsabilidades delimitadas na Seção~\ref{subsec:res-identificacao-delimitacao}, foram examinadas suas realizações na implementação ROS~2 da BSN. A reconstrução retrospectiva buscou identificar como essas responsabilidades foram mantidas, adaptadas, reorganizadas ou ampliadas diante das diferenças entre as plataformas.
 
 Foram selecionadas três transformações relacionadas às responsabilidades identificadas no ROS~1: (T1) gerenciamento do ciclo de vida dos nós, (T2) ampliação do monitoramento e (T3) adaptação da comunicação e reorganização interna. As transformações abrangem adaptação tecnológica, reorganização interna e evolução funcional, permitindo caracterizar diferentes mudanças realizadas na implementação migrada.
 
