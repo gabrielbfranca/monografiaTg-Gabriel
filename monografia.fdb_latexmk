@@ -1,17 +1,17 @@
 # Fdb version 4
-["bibtex monografia"] 1796496023.54578 "monografia.aux" "monografia.bbl" "monografia" 1796497363.21161 0
+["bibtex monografia"] 1796496023.54578 "monografia.aux" "monografia.bbl" "monografia" 1796497693.3082 0
   "./bibliografia.bib" 1796404210.46017 45487 eac5705f9037509bad80877fe6b656b1 ""
   "/usr/share/texlive/texmf-dist/bibtex/bst/babelbib/babunsrt.bst" 1610057112 25258 5676363a009d917405b271fe05aa55ce ""
-  "monografia.aux" 1796497363.04442 34710 cca8fa26e647821975e49a5d97beaa26 "pdflatex"
+  "monografia.aux" 1796497693.13219 34710 cca8fa26e647821975e49a5d97beaa26 "pdflatex"
   (generated)
   "monografia.bbl"
   "monografia.blg"
   (rewritten before read)
-["pdflatex"] 1796497361.26335 "/home/gabri/projetos/monografiaTg-Gabriel/monografia.tex" "monografia.pdf" "monografia" 1796497363.21179 0
+["pdflatex"] 1796497691.13978 "/home/gabri/projetos/monografiaTg-Gabriel/monografia.tex" "monografia.pdf" "monografia" 1796497693.30843 0
   "/etc/texmf/web2c/texmf.cnf" 1796329528.65616 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/home/gabri/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1000.600pk" 1796329601.61847 23784 09390812bc4f700854e6864018838e6c ""
   "/home/gabri/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm2074.600pk" 1796329601.89642 53712 17895d2cdc3a172beed5024a65b390d5 ""
-  "/home/gabri/projetos/monografiaTg-Gabriel/monografia.tex" 1796495991.59045 2573 36bc00028047e046ce891433ddac4126 ""
+  "/home/gabri/projetos/monografiaTg-Gabriel/monografia.tex" 1796497690.86799 2576 b2e53d543cabbe35692e7db6d90715bd ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecrm1000.tfm" 1136768653 3584 adb004a0c8e7c46ee66cad73671f37b4 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecrm1200.tfm" 1136768653 3584 f80ddd985bd00e29e9a6047ebd9d4781 ""
@@ -282,17 +282,17 @@
   "img/rqtgraph.png" 1796329188.76649 188081 e8c7f39631e9fba299621b550db2a2b6 ""
   "img/sensorBSN.png" 1796329188.76649 75261 8d16b959d98d61a070a4ec009322b043 ""
   "monografia.acr" 0 -1 0 ""
-  "monografia.aux" 1796497363.04442 34710 cca8fa26e647821975e49a5d97beaa26 "pdflatex"
+  "monografia.aux" 1796497693.13219 34710 cca8fa26e647821975e49a5d97beaa26 "pdflatex"
   "monografia.bbl" 1796496023.56919 25886 0d62984feb5852bf9a93f4d00243b683 "bibtex monografia"
-  "monografia.brf" 1796497363.06074 4326 6e7fc7d2c570bcb363c90bc2d9ccd9a4 "pdflatex"
-  "monografia.glsdefs" 1796497362.99775 3383 15979cb523604b0c8d16e287098c64fd "pdflatex"
-  "monografia.lof" 1796497363.06087 2094 3d2376f3c3f3bcba3948f083b6301770 "pdflatex"
-  "monografia.lot" 1796497363.06087 2400 6a5b067774e5da81523a972bfbcb1835 "pdflatex"
-  "monografia.out" 1796497363.05605 12948 310732054a36fb3d85bc342cecdd1d59 "pdflatex"
-  "monografia.tex" 1796495991.59045 2573 36bc00028047e046ce891433ddac4126 ""
-  "monografia.toc" 1796497363.06087 7777 d3826201a7084e21a546089c4edb9a34 "pdflatex"
+  "monografia.brf" 1796497693.14897 4326 6e7fc7d2c570bcb363c90bc2d9ccd9a4 "pdflatex"
+  "monografia.glsdefs" 1796497693.08146 3383 15979cb523604b0c8d16e287098c64fd "pdflatex"
+  "monografia.lof" 1796497693.14931 2094 3d2376f3c3f3bcba3948f083b6301770 "pdflatex"
+  "monografia.lot" 1796497693.14931 2400 6a5b067774e5da81523a972bfbcb1835 "pdflatex"
+  "monografia.out" 1796497693.14398 12948 310732054a36fb3d85bc342cecdd1d59 "pdflatex"
+  "monografia.tex" 1796497690.86799 2576 b2e53d543cabbe35692e7db6d90715bd ""
+  "monografia.toc" 1796497693.14931 7777 d3826201a7084e21a546089c4edb9a34 "pdflatex"
   "tex/1_Introducao.tex" 1796496347.45398 12460 6b2154670c57bf4fe15203b1fcd6003d ""
-  "tex/2_fundamentacao.tex" 1796497361.05232 24147 70b206487143490f2a84a2827108bef5 ""
+  "tex/2_fundamentacao.tex" 1796497364.26817 24147 70b206487143490f2a84a2827108bef5 ""
   "tex/3_caracterizacao.tex" 1796361688.24795 3631 49519e616fb1d0fdaffe9e68e0504877 ""
   "tex/4_metodologia.tex" 1796493906.52157 28929 fc9ea92d148b8890c89f3800bf1c4598 ""
   "tex/5_resultados.tex" 1796430614.07546 90038 c7ad87d767b22a3ea6e481be59630d69 ""
